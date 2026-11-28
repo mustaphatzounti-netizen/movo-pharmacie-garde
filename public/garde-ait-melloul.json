@@ -1,7 +1,7 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-11-28T05:00:42.135Z",
+  "genere_le": "2026-11-28T16:58:54.935Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-11-28",
@@ -112,48 +112,48 @@
       "date": "2026-11-28",
       "pharmacies": [
         {
-          "id": "alhayat",
-          "nom": "Pharmacie Al Hayat",
+          "id": "aitmelloul",
+          "nom": "Pharmacie Aït Melloul",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "Hay Chouhada bloc 2 n°329, Aït Melloul",
-          "telephone": "+212528247852",
-          "garde": "24h/24",
-          "lat": 30.341867,
-          "lng": -9.486783
+          "adresse": "1 bd AlMassira, Aït Melloul",
+          "telephone": null,
+          "garde": "Jour",
+          "lat": 30.343867,
+          "lng": -9.5025
         },
         {
-          "id": "alhilalalakhdar",
-          "nom": "Pharmacie Alhilal Alakhdar",
+          "id": "elfarah",
+          "nom": "Pharmacie ElFarah",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "340 rte Biougra, Aït Melloul",
-          "telephone": "+212528247475",
-          "garde": "24h/24",
-          "lat": 30.342133,
-          "lng": -9.4972
+          "adresse": "lot. ElFarah n°1 Agdal II, Aït Melloul",
+          "telephone": "+212528248109",
+          "garde": "Jour",
+          "lat": 30.333583,
+          "lng": -9.499983
         },
         {
-          "id": "latlas",
-          "nom": "Pharmacie de l'Atlas",
+          "id": "granada",
+          "nom": "Pharmacie Granada",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "26 Avenue de la Marche Verte, Aït Melloul",
-          "telephone": "+212528241987",
-          "garde": "24h/24",
-          "lat": 30.3457,
-          "lng": -9.5028
+          "adresse": "av. AlMoukaouma, Aït Melloul",
+          "telephone": "+212528240995",
+          "garde": "Jour",
+          "lat": 30.345433,
+          "lng": -9.495667
         },
         {
-          "id": "nouri",
-          "nom": "Pharmacie Nouri",
+          "id": "moderne",
+          "nom": "Pharmacie Moderne",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "106 bd Hassan II rte de Tiznit, Aït Melloul",
-          "telephone": "+212528243636",
-          "garde": "24h/24",
-          "lat": 30.337417,
-          "lng": -9.504183
+          "adresse": "Rue Du Pont, Près Du Pont Oued Souss",
+          "telephone": "+212528249165",
+          "garde": "Nuit",
+          "lat": 30.349,
+          "lng": -9.506
         }
       ]
     }
