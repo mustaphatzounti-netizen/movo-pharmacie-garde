@@ -1,98 +1,16 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2026-12-01T05:00:36.171Z",
+  "genere_le": "2026-12-02T05:00:33.870Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-01",
+  "aujourdhui": "2026-12-02",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone-jour/agadir/1/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-agadir.html",
     "https://lematin.ma/pharmacie-garde/agadir/jour/agadir"
   ],
   "jours": [
-    {
-      "date": "2026-11-29",
-      "pharmacies": [
-        {
-          "id": "agadiroufella",
-          "nom": "Pharmacie Agadir Oufella",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "6 bd Mohammed V imm. Sabri Rte du Port, Agadir",
-          "telephone": "+212528828165",
-          "garde": "24h/24",
-          "lat": 30.424467,
-          "lng": -9.611617
-        },
-        {
-          "id": "bachouch",
-          "nom": "Pharmacie Bachouch",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "445 Extention Dakhla, Agadir",
-          "telephone": "+212528238207",
-          "garde": "24h/24",
-          "lat": 30.405933,
-          "lng": -9.560533
-        },
-        {
-          "id": "jardinsdesouss",
-          "nom": "Pharmacie Jardins de Souss",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "Bd Marrakech. Hay Mohammadi, Résid. Des Jardins Du Souss A Coté D'islane",
-          "telephone": "+212528228427",
-          "garde": "24h/24",
-          "lat": 30.436264,
-          "lng": -9.569809
-        },
-        {
-          "id": "lesamicales",
-          "nom": "Pharmacie les Amicales",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "rue Imam Malik cité les Amicales, Agadir",
-          "telephone": "+212528228890",
-          "garde": "24h/24",
-          "lat": 30.430917,
-          "lng": -9.58025
-        },
-        {
-          "id": "paris",
-          "nom": "Pharmacie Paris",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "rue Talaâ résid. Darna imm.6 q. Adrar, Agadir",
-          "telephone": "+212528262720",
-          "garde": "24h/24",
-          "lat": 30.387623,
-          "lng": -9.507548
-        },
-        {
-          "id": "rady",
-          "nom": "Pharmacie Rady",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "150 bd Ibn Khaldoun, Agadir",
-          "telephone": "+212528283163",
-          "garde": "24h/24",
-          "lat": 30.390787,
-          "lng": -9.573632
-        },
-        {
-          "id": "soukelhad",
-          "nom": "Pharmacie Souk El Had",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "13 Bis, Lotiss. Kasbah, En Face Du Porte 13",
-          "telephone": "+212528226584",
-          "garde": "24h/24",
-          "lat": 30.41345,
-          "lng": -9.58175
-        }
-      ]
-    },
     {
       "date": "2026-11-30",
       "pharmacies": [
@@ -177,6 +95,88 @@
     },
     {
       "date": "2026-12-01",
+      "pharmacies": [
+        {
+          "id": "agadiroufella",
+          "nom": "Pharmacie Agadir Oufella",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "6 bd Mohammed V imm. Sabri Rte du Port, Agadir",
+          "telephone": "+212528828165",
+          "garde": "24h/24",
+          "lat": 30.424467,
+          "lng": -9.611617
+        },
+        {
+          "id": "bachouch",
+          "nom": "Pharmacie Bachouch",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "445 Extention Dakhla, Agadir",
+          "telephone": "+212528238207",
+          "garde": "24h/24",
+          "lat": 30.405933,
+          "lng": -9.560533
+        },
+        {
+          "id": "jardinsdesouss",
+          "nom": "Pharmacie Jardins de Souss",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Bd Marrakech. Hay Mohammadi, Résid. Des Jardins Du Souss A Coté D'islane",
+          "telephone": "+212528228427",
+          "garde": "24h/24",
+          "lat": 30.436264,
+          "lng": -9.569809
+        },
+        {
+          "id": "lesamicales",
+          "nom": "Pharmacie les Amicales",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "rue Imam Malik cité les Amicales, Agadir",
+          "telephone": "+212528228890",
+          "garde": "24h/24",
+          "lat": 30.430917,
+          "lng": -9.58025
+        },
+        {
+          "id": "paris",
+          "nom": "Pharmacie Paris",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "rue Talaâ résid. Darna imm.6 q. Adrar, Agadir",
+          "telephone": "+212528262720",
+          "garde": "24h/24",
+          "lat": 30.387623,
+          "lng": -9.507548
+        },
+        {
+          "id": "rady",
+          "nom": "Pharmacie Rady",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "150 bd Ibn Khaldoun, Agadir",
+          "telephone": "+212528283163",
+          "garde": "24h/24",
+          "lat": 30.390787,
+          "lng": -9.573632
+        },
+        {
+          "id": "soukelhad",
+          "nom": "Pharmacie Souk El Had",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "13 Bis, Lotiss. Kasbah, En Face Du Porte 13",
+          "telephone": "+212528226584",
+          "garde": "24h/24",
+          "lat": 30.41345,
+          "lng": -9.58175
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "pharmacies": [
         {
           "id": "agadiroufella",
