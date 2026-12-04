@@ -37,6 +37,30 @@ export const cle = (nom) => sansAccents(latin(nom)).toLowerCase()
   .replace(/\bpharmacie\b/g, ' ').trim()
   .replace(/^(de|du|des)\s+|^d['’]\s*/, '')
   .replace(/[^a-z0-9]/g, '');
+// Clé « souple », utilisée seulement pour le vote entre sources (l'id publié reste cle(nom)).
+// Les sites n'écrivent pas tous le même nom de la même façon : « Agharass » / « AGHARAS »,
+// « Agadir Oufella » / « AGADIR OUFFELA », « Bachouch » / « BACHOUCHE », « les Amicales » /
+// « Des Amicales », « ElHassania » / « Al Hassania ». Sans ce rapprochement, une pharmacie
+// confirmée par deux sites était écartée comme si chacun l'avait seul.
+export const cleSouple = (nom) => {
+  let k = sansAccents(latin(nom)).toLowerCase()
+    .replace(/\bpharmacie\b/g, ' ').trim()
+    .replace(/^(de|du|des)\s+|^d['’]\s*/, '')
+    .replace(/^(les|le|la)\s+|^l['’]\s*/, '')
+    .replace(/\b(al|el)[\s-]*/g, 'el') // « Al Houda », « AlHouda », « El Houda » -> elhouda
+    .replace(/[^a-z0-9]/g, '')
+    .replace(/([a-z])\1+/g, '$1'); // lettres doublées : ss -> s, ff -> f, ll -> l
+  if (k.length > 4) k = k.replace(/e$/, ''); // « e » final muet : bachouche -> bachouch
+  return k;
+};
+// Nom affiché quand plusieurs sources citent la même pharmacie : celui de Telecontact
+// (casse soignée, c'est aussi lui qui donne téléphone et position), sinon annuaire-gratuit,
+// sinon le plus long (lematin.ma écrit souvent tout en majuscules).
+const PRIORITE_NOM = ['telecontact.ma', 'annuaire-gratuit'];
+const nomAffiche = (e) => {
+  for (const s of PRIORITE_NOM) if (e.recs.has(s)) return e.recs.get(s).nom;
+  return e.nomLong;
+};
 const titreAdresse = (s) => s.replace(/(^|[\s,(-])([a-zà-ÿ])/g, (m, a, b) => a + b.toUpperCase());
 
 export function dateFr(texte) {
@@ -152,7 +176,9 @@ export function fusionnerPlusieurs(sources, jour) {
   const comptes = new Map(); // cle -> { nom, count, recs: Map(sourceNom -> pharmacie) }
   for (const s of valides) {
     for (const p of s.data.pharmacies) {
-      const k = cle(p.nom);
+      let k = cleSouple(p.nom);
+      // Deux noms d'une même source qui se ressemblent sont deux pharmacies différentes : on ne les fusionne pas.
+      while (comptes.has(k) && comptes.get(k).recs.has(s.nom)) k += '+';
       if (!comptes.has(k)) comptes.set(k, { nom: p.nom, count: 0, recs: new Map() });
       const e = comptes.get(k);
       e.count++;
@@ -170,7 +196,7 @@ export function fusionnerPlusieurs(sources, jour) {
   }
 
   const pharmacies = retenues
-    .map((e) => construireRecord(e.nomLong, e.recs))
+    .map((e) => construireRecord(nomAffiche(e), e.recs))
     .sort((x, y) => x.nom.localeCompare(y.nom, 'fr'));
   return { erreurs: [], avertissements: erreurs, pharmacies };
 }

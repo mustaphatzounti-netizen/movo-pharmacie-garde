@@ -102,3 +102,53 @@ test('refuse si aucune pharmacie n\'est confirmée par au moins 2 sources', () =
   assert.ok(r.erreurs.length >= 1);
   assert.equal(r.pharmacies, undefined);
 });
+
+test('clé souple : variantes d\'orthographe d\'une même pharmacie entre sites', async () => {
+  const { cleSouple } = await import('./scrape.mjs');
+  // Cas réels du 4 décembre 2026 (Telecontact / annuaire-gratuit / lematin.ma)
+  assert.equal(cleSouple('Pharmacie Agharass'), cleSouple('Pharmacie AGHARAS'));
+  assert.equal(cleSouple('Pharmacie Agadir Oufella'), cleSouple('Pharmacie AGADIR OUFFELA'));
+  assert.equal(cleSouple('Pharmacie Bachouch'), cleSouple('Pharmacie BACHOUCHE'));
+  assert.equal(cleSouple('Pharmacie les Amicales'), cleSouple('Pharmacie Des Amicales'));
+  assert.equal(cleSouple('Pharmacie ElHassania'), cleSouple('Pharmacie Al Hassania'));
+  assert.equal(cleSouple('Pharmacie Riad AlHouda'), cleSouple('Pharmacie Riad Al Houda'));
+  assert.equal(cleSouple('Pharmacie AL OUMАНАТЕ'), cleSouple('Pharmacie Al Oumahate'));
+  // Des pharmacies différentes restent différentes
+  assert.notEqual(cleSouple('Pharmacie Riad AlHouda'), cleSouple('Pharmacie Bayane Al Houda'));
+  assert.notEqual(cleSouple('Pharmacie Anza'), cleSouple('Pharmacie Arrahma'));
+  assert.notEqual(cleSouple('Pharmacie Salam'), cleSouple('Pharmacie Souk El Had'));
+  assert.notEqual(cleSouple('Pharmacie Attadamoun'), cleSouple('Pharmacie Attawhid'));
+});
+
+test('vote : une pharmacie écrite différemment sur deux sites est bien confirmée, nom de Telecontact affiché', () => {
+  const j = '2026-12-04';
+  const sources = [
+    { nom: 'telecontact.ma', data: { date: j, pharmacies: [
+      { nom: 'Pharmacie Agharass', adresse: 'Hay Agharass', telephone: '+212528000001', type: '24h/24', lat: 30.41, lng: -9.58 },
+      { nom: 'Pharmacie Seule TC', adresse: '', telephone: '+212528000002', type: '24h/24', lat: null, lng: null },
+    ] } },
+    { nom: 'annuaire-gratuit', data: { date: j, pharmacies: [
+      { nom: 'Pharmacie Seule AG', adresse: '', quartier: '', garde: '24h/24' },
+    ] } },
+    { nom: 'lematin.ma', data: { date: j, pharmacies: [{ nom: 'Pharmacie AGHARAS' }] } },
+  ];
+  const r = fusionnerPlusieurs(sources, j);
+  assert.equal(r.erreurs.length, 0);
+  assert.deepEqual(r.pharmacies.map((p) => p.nom), ['Pharmacie Agharass']);
+  assert.equal(r.pharmacies[0].telephone, '+212528000001');
+  assert.equal(r.pharmacies[0].lat, 30.41);
+  // Les pharmacies citées par un seul site restent écartées (règle de sécurité inchangée)
+  assert.match(r.avertissements.join(), /Seule TC.*1\/3/);
+  assert.match(r.avertissements.join(), /Seule AG.*1\/3/);
+});
+
+test('vote : deux noms proches dans une même source ne sont pas fusionnés', () => {
+  const j = '2026-12-04';
+  const sources = [
+    { nom: 'telecontact.ma', data: { date: j, pharmacies: [{ nom: 'Pharmacie Salam', adresse: '', telephone: '+212528000003', type: '', lat: null, lng: null }, { nom: 'Pharmacie Sallam', adresse: '', telephone: '+212528000004', type: '', lat: null, lng: null }] } },
+    { nom: 'annuaire-gratuit', data: { date: j, pharmacies: [{ nom: 'Pharmacie Salam', adresse: '', quartier: '', garde: '' }] } },
+  ];
+  const r = fusionnerPlusieurs(sources, j);
+  assert.deepEqual(r.pharmacies.map((p) => p.nom), ['Pharmacie Salam']);
+  assert.equal(r.pharmacies[0].telephone, '+212528000003');
+});
