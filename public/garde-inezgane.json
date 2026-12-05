@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-05T05:30:32.715Z",
+  "genere_le": "2026-12-05T11:30:33.840Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-05",
@@ -90,37 +90,48 @@
       "date": "2026-12-05",
       "pharmacies": [
         {
-          "id": "almassira",
-          "nom": "Pharmacie AlMassira",
+          "id": "almoggar",
+          "nom": "Pharmacie Al Moggar",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "95 av. Mohammed V, Inezgane",
-          "telephone": "+212528834420",
-          "garde": "Jour",
-          "lat": 30.3551,
-          "lng": -9.533467
+          "adresse": "45 av Mokhtar Soussi, Inezgane",
+          "telephone": "+212528834848",
+          "garde": "Nuit",
+          "lat": 30.356567,
+          "lng": -9.531883
         },
         {
-          "id": "alwafa",
-          "nom": "Pharmacie AlWafa",
+          "id": "argana",
+          "nom": "Pharmacie Argana",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "rte. principale Tarrast, Inezgane",
-          "telephone": "+212528835032",
+          "adresse": "193 bd. My Abdellah, Inezgane",
+          "telephone": "+212528336830",
           "garde": "Jour",
-          "lat": 30.352183,
-          "lng": -9.550433
+          "lat": 30.357817,
+          "lng": -9.538033
         },
         {
-          "id": "souk",
-          "nom": "Pharmacie du Souk",
+          "id": "manar",
+          "nom": "Pharmacie Manar",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "53 bd Mokhtar Soussi lot. Erac, Inezgane",
-          "telephone": "+212528832275",
+          "adresse": "59 place Ali Ouahmane, Inezgane",
+          "telephone": "+212528836634",
           "garde": "Jour",
-          "lat": 30.358517,
-          "lng": -9.531317
+          "lat": 30.347267,
+          "lng": -9.550717
+        },
+        {
+          "id": "nassjorf",
+          "nom": "Pharmacie Nass Jorf",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "18 Jorf Inezgane rue 442, Inezgane",
+          "telephone": "+212528337474",
+          "garde": "Jour",
+          "lat": 30.344283,
+          "lng": -9.53932
         }
       ]
     }

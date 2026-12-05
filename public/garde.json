@@ -1,7 +1,7 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2026-12-05T10:30:30.442Z",
+  "genere_le": "2026-12-05T11:30:32.426Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-05",
@@ -190,6 +190,17 @@
       "date": "2026-12-05",
       "pharmacies": [
         {
+          "id": "adlouni",
+          "nom": "Pharmacie Adlouni",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Al Houda bloc K n°370, Agadir",
+          "telephone": "+212528321112",
+          "garde": "24h/24",
+          "lat": 30.39095,
+          "lng": -9.538817
+        },
+        {
           "id": "agadiroufella",
           "nom": "Pharmacie Agadir Oufella",
           "zone": "Agadir",
@@ -216,7 +227,7 @@
           "nom": "Pharmacie Ait Souss",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "Hay Mohammadi n°2934, Agadir",
+          "adresse": "N°2934, A L'entrée Hay Mohammadi (Continuité Quartier Erac), 1er Rondpoint À Droite",
           "telephone": "+212528292576",
           "garde": "24h/24",
           "lat": 30.429133,
@@ -238,7 +249,7 @@
           "nom": "Pharmacie AlManzah",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "bd Cheikh Saadi ang. av des Far, Agadir",
+          "adresse": "Bd Cheikh Saadi Ang. Av Des Far, Entrée Charaf - Aswak Salam Et Belvie Talborjt",
           "telephone": "+212528844443",
           "garde": "24h/24",
           "lat": 30.4273,
@@ -267,11 +278,22 @@
           "lng": -9.560533
         },
         {
+          "id": "bensergao",
+          "nom": "Pharmacie Bensergao",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "50, Hay Bensergao, Bloc 1, Rte Principale, En Face Salle Des Fêtes Al Firdaous",
+          "telephone": "+212528280677",
+          "garde": "24h/24",
+          "lat": 30.385583,
+          "lng": -9.572067
+        },
+        {
           "id": "chellaoui",
           "nom": "Pharmacie Chellaoui",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "Pl. des Taxis q.i., Agadir",
+          "adresse": "Pl. Des Taxis, Q.i., En Face Cinéma Salam, El Batoire",
           "telephone": "+212528820552",
           "garde": "24h/24",
           "lat": 30.410983,
@@ -300,6 +322,17 @@
           "lng": -9.569809
         },
         {
+          "id": "lecorailsalam",
+          "nom": "Pharmacie le Corail Salam",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Essalam rue 914 n°554, Agadir",
+          "telephone": "+212528228866",
+          "garde": "24h/24",
+          "lat": 30.41645,
+          "lng": -9.552167
+        },
+        {
           "id": "lesamicales",
           "nom": "Pharmacie les Amicales",
           "zone": "Agadir",
@@ -309,6 +342,17 @@
           "garde": "24h/24",
           "lat": 30.430917,
           "lng": -9.58025
+        },
+        {
+          "id": "nouvelleadrar",
+          "nom": "Pharmacie Nouvelle Adrar",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "1183 quartier Adrar - Autre ville rue 9 bloc 2, Agadir",
+          "telephone": "+212528266933",
+          "garde": "24h/24",
+          "lat": 30.393409,
+          "lng": -9.502685
         },
         {
           "id": "soukelhad",
