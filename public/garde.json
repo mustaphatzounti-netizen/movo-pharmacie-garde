@@ -1,7 +1,7 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2026-12-05T10:00:30.337Z",
+  "genere_le": "2026-12-05T10:30:30.442Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-05",
@@ -212,6 +212,50 @@
           "lng": -9.567833
         },
         {
+          "id": "aitsouss",
+          "nom": "Pharmacie Ait Souss",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Mohammadi n°2934, Agadir",
+          "telephone": "+212528292576",
+          "garde": "24h/24",
+          "lat": 30.429133,
+          "lng": -9.553633
+        },
+        {
+          "id": "almansoureddahbi",
+          "nom": "Pharmacie AlMansour Eddahbi",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "61 bd Mansour Eddahbi cité Dakhla, Agadir",
+          "telephone": "+212528220145",
+          "garde": "24h/24",
+          "lat": 30.414183,
+          "lng": -9.5512
+        },
+        {
+          "id": "almanzah",
+          "nom": "Pharmacie AlManzah",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "bd Cheikh Saadi ang. av des Far, Agadir",
+          "telephone": "+212528844443",
+          "garde": "24h/24",
+          "lat": 30.4273,
+          "lng": -9.592767
+        },
+        {
+          "id": "annasr",
+          "nom": "Pharmacie Annasr",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "102 bd Mohamed Belhassan El Ouazzani Khiam II, Agadir",
+          "telephone": "+212528220307",
+          "garde": "24h/24",
+          "lat": 30.41965,
+          "lng": -9.570817
+        },
+        {
           "id": "bachouch",
           "nom": "Pharmacie Bachouch",
           "zone": "Agadir",
@@ -221,6 +265,28 @@
           "garde": "24h/24",
           "lat": 30.405933,
           "lng": -9.560533
+        },
+        {
+          "id": "chellaoui",
+          "nom": "Pharmacie Chellaoui",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Pl. des Taxis q.i., Agadir",
+          "telephone": "+212528820552",
+          "garde": "24h/24",
+          "lat": 30.410983,
+          "lng": -9.589083
+        },
+        {
+          "id": "erraji",
+          "nom": "Pharmacie Erraji",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "12 bd Aboujihad cité AlMassira, Agadir",
+          "telephone": "+212528236273",
+          "garde": "24h/24",
+          "lat": 30.41235,
+          "lng": -9.570933
         },
         {
           "id": "jardinsdesouss",
