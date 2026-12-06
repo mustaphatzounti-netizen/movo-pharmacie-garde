@@ -1,7 +1,7 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2026-12-06T05:30:32.111Z",
+  "genere_le": "2026-12-06T16:44:36.853Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-06",
@@ -297,7 +297,8 @@
           "telephone": "+212528321112",
           "garde": "24h/24",
           "lat": 30.39095,
-          "lng": -9.538817
+          "lng": -9.538817,
+          "secteur": "Al Houda"
         },
         {
           "id": "aitsouss",
@@ -308,7 +309,8 @@
           "telephone": "+212528292576",
           "garde": "24h/24",
           "lat": 30.429133,
-          "lng": -9.553633
+          "lng": -9.553633,
+          "secteur": "Hay Mohammadi"
         },
         {
           "id": "almansoureddahbi",
@@ -319,7 +321,8 @@
           "telephone": "+212528220145",
           "garde": "24h/24",
           "lat": 30.414183,
-          "lng": -9.5512
+          "lng": -9.5512,
+          "secteur": "Dakhla"
         },
         {
           "id": "almanzah",
@@ -330,7 +333,8 @@
           "telephone": "+212528844443",
           "garde": "24h/24",
           "lat": 30.4273,
-          "lng": -9.592767
+          "lng": -9.592767,
+          "secteur": ""
         },
         {
           "id": "annasr",
@@ -341,7 +345,8 @@
           "telephone": "+212528220307",
           "garde": "24h/24",
           "lat": 30.41965,
-          "lng": -9.570817
+          "lng": -9.570817,
+          "secteur": "Khiam"
         },
         {
           "id": "bensergao",
@@ -352,7 +357,8 @@
           "telephone": "+212528280677",
           "garde": "24h/24",
           "lat": 30.385583,
-          "lng": -9.572067
+          "lng": -9.572067,
+          "secteur": "Bensergao"
         },
         {
           "id": "chellaoui",
@@ -363,7 +369,8 @@
           "telephone": "+212528820552",
           "garde": "24h/24",
           "lat": 30.410983,
-          "lng": -9.589083
+          "lng": -9.589083,
+          "secteur": "Quartier industriel"
         },
         {
           "id": "erraji",
@@ -374,7 +381,8 @@
           "telephone": "+212528236273",
           "garde": "24h/24",
           "lat": 30.41235,
-          "lng": -9.570933
+          "lng": -9.570933,
+          "secteur": "Al Massira"
         },
         {
           "id": "lecorailsalam",
@@ -385,7 +393,8 @@
           "telephone": "+212528228866",
           "garde": "24h/24",
           "lat": 30.41645,
-          "lng": -9.552167
+          "lng": -9.552167,
+          "secteur": "Hay Salam"
         },
         {
           "id": "nouvelleadrar",
@@ -396,7 +405,55 @@
           "telephone": "+212528266933",
           "garde": "24h/24",
           "lat": 30.393409,
-          "lng": -9.502685
+          "lng": -9.502685,
+          "secteur": "Adrar"
+        }
+      ],
+      "a_confirmer": [
+        {
+          "id": "attawhid",
+          "nom": "Pharmacie Attawhid",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "348 X hay Al Houda sect. E, Agadir",
+          "telephone": "+212528320002",
+          "garde": "24h/24",
+          "lat": 30.394917,
+          "lng": -9.5379,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Al Houda"
+        },
+        {
+          "id": "centrale",
+          "nom": "Pharmacie Centrale",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "101 bd Moukaouama, Agadir",
+          "telephone": "+212528822101",
+          "garde": "24h/24",
+          "lat": 30.412867,
+          "lng": -9.588717,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": ""
+        },
+        {
+          "id": "elhassania",
+          "nom": "Pharmacie ElHassania",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "56 lotiss. Hassania Bloc B, Agadir",
+          "telephone": "+212528205244",
+          "garde": "24h/24",
+          "lat": 30.457328,
+          "lng": -9.660423,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Hassania"
         }
       ]
     }
