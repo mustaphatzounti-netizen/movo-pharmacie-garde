@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Positions GPS vérifiées à la main sur Google Maps (fiche de la pharmacie). Elles remplacent la position donnée par les annuaires (Telecontact), parfois fausse de plusieurs centaines de mètres. Une position n'est ajoutée que si la fiche Google a le même téléphone que le planning officiel, ou à défaut le même nom à la même adresse (verifie l'indique). Clé de correspondance : les 9 derniers chiffres du téléphone. Utilisé par scripts/scrape.mjs et scripts/scrape-villes.mjs.",
+  "_lisez_moi": "Positions GPS vérifiées à la main sur Google Maps (fiche de la pharmacie). Elles remplacent la position donnée par les annuaires (Telecontact), parfois fausse de plusieurs centaines de mètres. Une position n'est ajoutée que si la fiche Google a le même téléphone que le planning officiel, ou à défaut le même nom à la même adresse (verifie l'indique). Exception : quand la pharmacie est introuvable sur Google Maps, la dernière position Telecontact est gardée ici (verifie le dit), car Telecontact bloque souvent le serveur GitHub (HTTP 403) et la pharmacie perdrait son point sur la carte. Clé de correspondance : les 9 derniers chiffres du téléphone. Utilisé par scripts/scrape.mjs et scripts/scrape-villes.mjs.",
   "positions": [
     { "nom": "Pharmacie Adlouni", "telephone": "0528321112", "lat": 30.3924369, "lng": -9.5409375, "verifie": "téléphone", "le": "2026-12-06" },
     { "nom": "Pharmacie Annasr", "telephone": "0528220307", "lat": 30.419685, "lng": -9.5644887, "verifie": "téléphone", "le": "2026-12-06" },
@@ -7,6 +7,8 @@
     { "nom": "Pharmacie Chellaoui", "telephone": "0528820552", "lat": 30.4107661, "lng": -9.5890907, "verifie": "téléphone", "le": "2026-12-06" },
     { "nom": "Pharmacie Erraji", "telephone": "0528236273", "lat": 30.4121512, "lng": -9.5711195, "verifie": "téléphone", "le": "2026-12-06" },
     { "nom": "Pharmacie Nouvelle Adrar", "telephone": "0528266933", "lat": 30.3931213, "lng": -9.5024647, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie AlMansour Eddahbi", "telephone": "0528220145", "lat": 30.414183, "lng": -9.5512, "verifie": "position Telecontact gardée (pharmacie introuvable sur Google Maps) — à vérifier sur place", "le": "2026-12-06" },
+    { "nom": "Pharmacie le Corail Salam", "telephone": "0528228866", "lat": 30.41645, "lng": -9.552167, "verifie": "position Telecontact gardée (introuvable sur Google Maps ; « Le Coreil » Av. Mohamed El Fassi est une autre pharmacie) — à vérifier sur place", "le": "2026-12-06" },
     { "nom": "Pharmacie Ait Souss", "telephone": "0528292576", "lat": 30.4289826, "lng": -9.5536557, "verifie": "nom + adresse (Hay Mohammadi), à 20 m de Telecontact", "le": "2026-12-06" },
     { "nom": "Pharmacie AlManzah", "telephone": "0528844443", "lat": 30.4272087, "lng": -9.5928347, "verifie": "nom + adresse (Av. des FAR), à 15 m de Telecontact", "le": "2026-12-06" },
     { "nom": "Pharmacie Argana", "telephone": "0528336830", "lat": 30.3584166, "lng": -9.5386588, "verifie": "téléphone", "le": "2026-12-06" },
