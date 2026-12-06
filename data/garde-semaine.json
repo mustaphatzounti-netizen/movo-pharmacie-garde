@@ -1,0 +1,42 @@
+{
+  "_lisez_moi": "Planning hebdomadaire OFFICIEL du syndicat des pharmaciens d'officine de la Wilaya d'Agadir, publié chaque samedi en images sur la page Facebook « Pharmacies De Garde Agadir Et Region ». Recopié à la main (aucune collecte automatique sur Facebook). Une semaine s'applique aux jours du..au (au exclu) : la garde commence le samedi à 13h00 et finit le samedi suivant à 09h00. Téléphones tels qu'écrits sur le planning. Utilisé par scripts/scrape.mjs et scripts/scrape-villes.mjs comme source de confiance.",
+  "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+  "url": "https://www.facebook.com/gardagadir",
+  "semaines": [
+    {
+      "du": "2026-12-05",
+      "au": "2026-12-12",
+      "saisi_le": "2026-12-06",
+      "agadir": [
+        { "nom": "Pharmacie Chellaoui", "telephone": "0528820552", "adresse": "Place des Taxis (Anza, Aourir), en face cinéma Salam, El Batoire" },
+        { "nom": "Pharmacie AlManzah", "telephone": "0528844443", "adresse": "Angle Av. des F.A.R et Bd Cheikh Saâdi, entrée Charaf - Assouak Assalam et Belvie Talborjt" },
+        { "nom": "Pharmacie Erraji", "telephone": "0528236273", "adresse": "Bd Abou Jihad, près de la Bibliothèque Municipale Al Massira, Q. Al Massira" },
+        { "nom": "Pharmacie Annasr", "telephone": "0528220307", "adresse": "102 C Khiam II, à côté de Jamaa Lakhyam" },
+        { "nom": "Pharmacie AlMansour Eddahbi", "telephone": "0528220145", "adresse": "61, Avenue Al Mansour Eddahbi, en face de Pullman du Sud, près de la Mosquée Abou Baker, cité Dakhla" },
+        { "nom": "Pharmacie Ait Souss", "telephone": "0528292576", "adresse": "À côté de Masjid El Mohamadi" },
+        { "nom": "Pharmacie Nouvelle Adrar", "telephone": "0528266933", "adresse": "Rue 9 bloc 2 N° 1183 Adrar, Agadir" },
+        { "nom": "Pharmacie Bensergao", "telephone": "0528280677", "adresse": "Route principale Ben Sergao, en face salle des fêtes Al Firdaouss, Ben Sergao" },
+        { "nom": "Pharmacie le Corail Salam", "telephone": "0528228866", "adresse": "Jet Sakane 1 N° 2, Salam" },
+        { "nom": "Pharmacie Adlouni", "telephone": "0528321112", "adresse": "Cité El Houda, Bloc K N° 370, près Hammam Riad Souss et Mosquée Outman Ibn Affan" },
+        { "nom": "Pharmacie Bir Anzarane", "telephone": "0528290919", "adresse": "Bloc 12, N° 10, Quartier Bir Anzarane", "zone": "Tikiouine" }
+      ],
+      "inezgane": [
+        { "nom": "Pharmacie Argana", "telephone": "0528336830", "adresse": "Av. Mly Abdellah, près de la Station Total", "garde": "Jour" },
+        { "nom": "Pharmacie Nass Jorf", "telephone": "0528337474", "adresse": "Rue N°442, N° 18, Jorf, près de la mosquée Maouida, Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie Manar", "telephone": "0528836634", "adresse": "Place Ali Ouhmane, n°59, Tarrast", "garde": "Jour" },
+        { "nom": "Pharmacie Al Moggar", "telephone": "0528834848", "adresse": "45, Bd Mokhtar Soussi", "garde": "Nuit" }
+      ],
+      "ait-melloul": [
+        { "nom": "Pharmacie Chifa", "telephone": "0528240586", "adresse": "Rue Tiznit", "garde": "Jour" },
+        { "nom": "Pharmacie Alhakim", "telephone": "0528243703", "adresse": "N° 90 Bloc 04 Hay Lahrachi, Rte Biougra, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie El Amal", "telephone": "0528242326", "adresse": "Hay Al Amal, à côté de la Mosquée El Amal (Aït Oujerar), Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Assafa", "telephone": "0528245276", "adresse": "N° 197, Lot. Al Houda, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Agdal", "telephone": "0528246754", "adresse": "335, Hay Agdal 1, en face de la Mosquée Agdal, Rte Tiznit, Aït Melloul", "garde": "Nuit" }
+      ],
+      "horaires": {
+        "inezgane": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" },
+        "ait-melloul": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" }
+      }
+    }
+  ]
+}

@@ -73,3 +73,22 @@ test('JSON-LD : page de type MedicalWebPage avec lastReviewed', () => {
   assert.deepEqual(w['@type'], ['WebPage', 'MedicalWebPage']);
   assert.equal(w.lastReviewed, AUJ);
 });
+
+test('planning officiel : phrase de vérification et horaires de garde', () => {
+  const d = donnees(AUJ);
+  d.planning = { source: 'Planning officiel', url: 'https://example.org', du: '2026-12-05', au: '2026-12-12' };
+  d.jours[0].pharmacies[1].horaires = '22h00–9h00';
+  const html = P.render(d);
+  assert.match(html, /<p class="pg-officiel">✅ Liste vérifiée avec le planning officiel [^<]*samedi 5 décembre, 13h, au samedi 12 décembre, 9h\)\.<\/p>/);
+  assert.match(html, /Garde Nuit \(22h00–9h00\)/);
+  assert.ok(!P.render(donnees(AUJ)).includes('pg-officiel'), 'sans planning : pas de phrase');
+});
+
+test('planning officiel : texte des sources adapté (FR, AR, EN)', () => {
+  const d = donnees(AUJ);
+  d.planning = { source: 'x', url: 'x', du: '2026-12-05', au: '2026-12-12' };
+  assert.match(P.render(d), /Source principale : le planning officiel/);
+  assert.match(P.renderAr(d), /المصدر الرئيسي: اللائحة الرسمية/);
+  assert.match(P.renderEn(d), /Main source: the official on-call rota/);
+  assert.match(P.render(donnees(AUJ)), /au moins deux sources/);
+});

@@ -216,7 +216,7 @@ function carte(p, cfg) {
       `<h3 class="pg-nom">${esc(p.nom)}</h3>` +
       (p.secteur ? `<p class="pg-secteur">${esc(libelleSecteur(p.secteur))}</p>` : '') +
       `<p class="pg-adr">${esc(adr)}</p>` +
-      (p.garde ? `<p class="pg-type">Garde ${esc(p.garde)}</p>` : '') +
+      (p.garde ? `<p class="pg-type">Garde ${esc(p.garde)}${p.horaires ? ' (' + esc(p.horaires) + ')' : ''}</p>` : '') +
       `<div class="pg-actions">${telBtn}${mapBtn}${livrerBtn}</div>` +
     `</li>`
   );
@@ -288,6 +288,12 @@ function periode(jour, data) {
   return t + '.';
 }
 
+// "Liste vérifiée avec le planning officiel des pharmaciens (garde du samedi 5 décembre, 13h, au samedi 12 décembre, 9h)."
+function phrasePlanning(planning) {
+  if (!planning || !planning.du || !planning.au) return '';
+  return `Liste vérifiée avec le planning officiel des pharmaciens de la région d'Agadir (garde du ${dateLisible(planning.du)}, 13h, au ${dateLisible(planning.au)}, 9h).`;
+}
+
 // Delivery offer above the list (the page's main goal: medicine delivery orders on WhatsApp).
 // Same wording as the delivery note already on the page; no price or delivery time.
 const TARIFS_URL = 'https://www.agadir-livraison.com/p/tarifs-livraison-agadir.html';
@@ -334,6 +340,8 @@ function render(data, cfg = CFG_AGADIR) {
     out += `<p class="pg-resume">${esc(resume(pharmacies, date, data.ville || cfg.ville))}</p>`;
     const pq = parQuartier(pharmacies);
     if (pq) out += `<p class="pg-quartiers">${esc(pq)}</p>`;
+    const pp = phrasePlanning(data.planning);
+    if (pp) out += `<p class="pg-officiel">✅ ${esc(pp)}</p>`;
   }
 
   if (data.exemple) {
@@ -353,7 +361,8 @@ function render(data, cfg = CFG_AGADIR) {
   }
 
   const majTxt = new Date(data.genere_le).toLocaleString('fr-FR', { timeZone: data.fuseau });
-  out += `<p class="pg-maj">${esc(cfg.sourcesTxt)} Mis à jour le ${esc(majTxt)}. Appelez la pharmacie avant de vous déplacer.</p>`;
+  const srcTxt = data.planning ? "Source principale : le planning officiel des pharmaciens de garde de la région d'Agadir ; adresses et positions d'après Telecontact et Annuaire Gratuit." : cfg.sourcesTxt;
+  out += `<p class="pg-maj">${esc(srcTxt)} Mis à jour le ${esc(majTxt)}. Appelez la pharmacie avant de vous déplacer.</p>`;
   out += `<p class="pg-urgence">Urgences : SAMU 141 · Protection civile 150 · Police 19</p>`;
 
   return out;
@@ -501,7 +510,8 @@ function renderAr(data) {
   }
 
   const majTxt = new Date(data.genere_le).toLocaleString('fr-FR', { timeZone: data.fuseau });
-  out += `<p class="pg-maj">حسب Telecontact وAnnuaire Gratuit وLe Matin (نعرض فقط الصيدليات التي يذكرها مصدران على الأقل). آخر تحديث: <span dir="ltr">${esc(majTxt)}</span>. اتصل بالصيدلية قبل أن تتنقل.</p>`;
+  const srcAr = data.planning ? 'المصدر الرئيسي: اللائحة الرسمية لصيدليات الحراسة بجهة أكادير، والعناوين والمواقع حسب Telecontact وAnnuaire Gratuit.' : 'حسب Telecontact وAnnuaire Gratuit وLe Matin (نعرض فقط الصيدليات التي يذكرها مصدران على الأقل).';
+  out += `<p class="pg-maj">${srcAr} آخر تحديث: <span dir="ltr">${esc(majTxt)}</span>. اتصل بالصيدلية قبل أن تتنقل.</p>`;
   out += `<p class="pg-urgence">الطوارئ: الإسعاف 141 · الوقاية المدنية 150 · الشرطة 19</p>`;
 
   return out;
@@ -627,7 +637,8 @@ function renderEn(data) {
   }
 
   const majTxt = new Date(data.genere_le).toLocaleString('en-GB', { timeZone: data.fuseau, dateStyle: 'medium', timeStyle: 'short' });
-  out += `<p class="pg-maj">Sources: Telecontact, Annuaire Gratuit and Le Matin (only pharmacies listed by at least two sources are shown). Updated on ${esc(majTxt)} (Morocco time). Call the pharmacy before you go.</p>`;
+  const srcEn = data.planning ? 'Main source: the official on-call rota of the Agadir-region pharmacists; addresses and locations from Telecontact and Annuaire Gratuit.' : 'Sources: Telecontact, Annuaire Gratuit and Le Matin (only pharmacies listed by at least two sources are shown).';
+  out += `<p class="pg-maj">${srcEn} Updated on ${esc(majTxt)} (Morocco time). Call the pharmacy before you go.</p>`;
   out += `<p class="pg-urgence">Emergencies: ambulance (SAMU) 141 · Civil protection 150 · Police 19</p>`;
 
   return out;

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur } from './scrape.mjs';
+import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur, semaineDuPlanning, avecPlanning } from './scrape.mjs';
 
 const TC = `<html><body><p>Gardes du mercredi 19 octobre 2026</p>
 <article class="pharma-carte">
@@ -172,4 +172,81 @@ test('quartier lu dans l\'adresse : un seul quartier reconnu, sinon rien', () =>
   assert.equal(secteur('Bd Cheikh Saadi, Entrée Charaf - Aswak Salam Et Belvie Talborjt'), '', 'plusieurs quartiers : ambigu');
   assert.equal(secteur('101 bd Moukaouama, Agadir'), '');
   assert.equal(secteur(''), '');
+});
+
+const PLANNING = {
+  source: 'Planning officiel', url: 'https://example.org',
+  semaines: [{
+    du: '2026-12-05', au: '2026-12-12',
+    agadir: [
+      { nom: 'Pharmacie Alpha', telephone: '0528-11-11-11' },
+      { nom: 'Pharmacie Beta', telephone: '0528222222' },
+      { nom: 'Pharmacie Gamma Nouvelle', telephone: '0528333333', adresse: 'Bloc 1', zone: 'Tikiouine' },
+    ],
+    'ait-melloul': [{ nom: 'Pharmacie Delta', telephone: '0528444444', garde: 'Nuit' }],
+    horaires: { 'ait-melloul': { Nuit: '22h00–9h00' } },
+  }],
+};
+
+test('planning officiel : semaine valable du samedi (inclus) au samedi suivant (exclu)', () => {
+  assert.equal(semaineDuPlanning(PLANNING, 'agadir', '2026-12-04'), null);
+  assert.equal(semaineDuPlanning(PLANNING, 'agadir', '2026-12-05').du, '2026-12-05');
+  assert.equal(semaineDuPlanning(PLANNING, 'agadir', '2026-12-11').pharmacies.length, 3);
+  assert.equal(semaineDuPlanning(PLANNING, 'agadir', '2026-12-12'), null);
+  assert.equal(semaineDuPlanning(PLANNING, 'inezgane', '2026-12-06'), null, 'ville absente du planning');
+});
+
+test('planning officiel : recoupe les annuaires, ajoute, confirme et écarte', () => {
+  const s = semaineDuPlanning(PLANNING, 'agadir', '2026-12-06');
+  const r = avecPlanning({
+    pharmacies: [
+      { nom: 'Pharmacie Alpha (TC)', telephone: '+212528111111', garde: '24h/24', lat: 30.4, lng: -9.5, zone: 'Agadir' },
+      { nom: 'Pharmacie Omega', telephone: '+212528999999', garde: '24h/24', zone: 'Agadir' },
+    ],
+    aConfirmer: [
+      { nom: 'Pharmacie Beta', telephone: '+212528222222', garde: '', sources: ['Telecontact'], zone: 'Agadir' },
+      { nom: 'Pharmacie Seule', telephone: '+212528555555', garde: '24h/24', sources: ['Telecontact'], zone: 'Agadir' },
+    ],
+  }, s, 'Agadir');
+  const parNom = Object.fromEntries(r.pharmacies.map((p) => [p.nom, p]));
+  assert.equal(parNom['Pharmacie Alpha (TC)'].lat, 30.4, 'trouvée par téléphone : garde le GPS des annuaires');
+  assert.equal(parNom['Pharmacie Alpha (TC)'].officiel, true);
+  assert.equal(parNom['Pharmacie Beta'].officiel, true, 'une seule source + planning = publiée');
+  assert.equal(parNom['Pharmacie Beta'].sources, undefined);
+  assert.equal(parNom['Pharmacie Gamma Nouvelle'].zone, 'Tikiouine');
+  assert.equal(parNom['Pharmacie Gamma Nouvelle'].telephone, '+212528333333');
+  assert.equal(parNom['Pharmacie Gamma Nouvelle'].lat, null, 'pas de GPS inventé');
+  assert.ok(parNom['Pharmacie Omega'] && !parNom['Pharmacie Omega'].officiel, '2 annuaires : gardée');
+  assert.ok(!parNom['Pharmacie Seule'], 'une seule source et absente du planning : écartée');
+  assert.deepEqual(r.aConfirmer, []);
+  assert.ok(r.notes.some((n) => /Omega.*absente du planning/.test(n)));
+});
+
+test('planning officiel : garde et horaires des villes', () => {
+  const s = semaineDuPlanning(PLANNING, 'ait-melloul', '2026-12-06');
+  const r = avecPlanning({ pharmacies: [{ nom: 'Pharmacie Delta', telephone: '+212528444444', garde: 'Jour' }] }, s, 'Aït Melloul');
+  assert.equal(r.pharmacies[0].garde, 'Nuit', 'le planning officiel fait foi');
+  assert.equal(r.pharmacies[0].horaires, '22h00–9h00');
+});
+
+test('sans planning : rien ne change', () => {
+  const entree = { pharmacies: [{ nom: 'X' }], aConfirmer: [{ nom: 'Y' }] };
+  const r = avecPlanning(entree, null, 'Agadir');
+  assert.deepEqual([r.pharmacies, r.aConfirmer], [entree.pharmacies, entree.aConfirmer]);
+});
+
+test('data/garde-semaine.json (saisie manuelle) est cohérent', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const p = JSON.parse(await readFile(new URL('../data/garde-semaine.json', import.meta.url), 'utf8'));
+  for (const s of p.semaines) {
+    assert.equal(new Date(s.du + 'T12:00:00Z').getUTCDay(), 6, `${s.du} doit être un samedi`);
+    assert.equal((new Date(s.au) - new Date(s.du)) / 864e5, 7, `${s.du} → ${s.au} : 7 jours`);
+    for (const v of ['agadir', 'inezgane', 'ait-melloul']) {
+      for (const e of s[v] || []) {
+        assert.match(e.nom, /^Pharmacie \S/, `${v} : nom « ${e.nom} »`);
+        assert.equal(String(e.telephone).replace(/\D/g, '').length, 10, `${v} : téléphone de ${e.nom}`);
+        assert.ok(['Jour', 'Nuit', '24h/24', undefined].includes(e.garde), `${v} : garde de ${e.nom}`);
+      }
+    }
+  }
 });

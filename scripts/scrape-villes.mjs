@@ -6,7 +6,7 @@
 // jamais inventée. Si une ville échoue, son fichier n'est pas modifié (la page garde la liste
 // précédente et affiche l'avertissement « liste d'hier »). Ce script ne touche pas à garde.json.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { parseTelecontact, parseAg, fusionnerPlusieurs, aujourdhui } from './scrape.mjs';
+import { parseTelecontact, parseAg, fusionnerPlusieurs, aujourdhui, lirePlanning, avecPlanning } from './scrape.mjs';
 
 const FUSEAU = 'Africa/Casablanca';
 
@@ -32,35 +32,47 @@ async function telecharger(url) {
 }
 
 // Construit le contenu du fichier JSON d'une ville (même format que public/garde.json).
-export function construireSortie(v, jour, pharmacies, ancien, maintenant = new Date()) {
+export function construireSortie(v, jour, pharmacies, ancien, maintenant = new Date(), semaine = null) {
   const jours = (ancien.jours || []).filter((j) => j.date < jour).slice(-2);
   jours.push({ date: jour, pharmacies: pharmacies.map((p) => ({ ...p, zone: v.ville })) });
   return {
     ville: v.ville, exemple: false, genere_le: maintenant.toISOString(), fuseau: FUSEAU,
     heure_bascule: '00:00', aujourdhui: jour,
     sources: [v.tc, v.ag], jours,
+    planning: semaine ? { source: semaine.source, url: semaine.url, du: semaine.du, au: semaine.au } : null,
   };
 }
 
 async function traiterVille(v, jour) {
-  const [tc, ag] = await Promise.all([telecharger(v.tc).then(parseTelecontact), telecharger(v.ag).then(parseAg)]);
+  // Une source injoignable (ex. HTTP 403 sur le serveur GitHub) compte comme vide : le planning officiel peut suffire.
+  const lire = (nom, url, parse) => telecharger(url).then(parse).catch((e) => {
+    console.log(`::warning::[${v.id}] ${nom} injoignable : ${e.message}`);
+    return { date: null, pharmacies: [] };
+  });
+  const [tc, ag] = await Promise.all([lire('telecontact.ma', v.tc, parseTelecontact), lire('annuaire-gratuit', v.ag, parseAg)]);
   console.log(`[${v.id}] telecontact.ma : ${tc.date}, ${tc.pharmacies.length} pharmacies`);
   console.log(`[${v.id}] annuaire-gratuit : ${ag.date}, ${ag.pharmacies.length} pharmacies`);
 
-  const { erreurs, avertissements, pharmacies } = fusionnerPlusieurs(
+  const fusion = fusionnerPlusieurs(
     [{ nom: 'telecontact.ma', data: tc }, { nom: 'annuaire-gratuit', data: ag }], jour);
-  (avertissements || []).forEach((w) => console.log(`::warning::[${v.id}] ${w}`));
-  if (erreurs.length) {
-    erreurs.forEach((e) => console.log(`::warning::[${v.id}] ${e}`));
-    console.log(`[${v.id}] Rien publié : la page garde la liste précédente.`);
-    return false;
+  const semaine = await lirePlanning(v.id, jour);
+  (fusion.avertissements || []).forEach((w) => console.log(`::warning::[${v.id}] ${w}`));
+  if (fusion.erreurs.length) {
+    fusion.erreurs.forEach((e) => console.log(`::warning::[${v.id}] ${e}`));
+    if (!semaine) {
+      console.log(`[${v.id}] Rien publié : la page garde la liste précédente.`);
+      return false;
+    }
+    console.log(`[${v.id}] Annuaires insuffisants : planning officiel de la semaine seul.`);
   }
+  const { pharmacies, notes } = avecPlanning(fusion.erreurs.length ? {} : fusion, semaine, v.ville);
+  notes.forEach((n) => console.log(`::notice::[${v.id}] ${n}`));
 
   const fichier = new URL(`../public/garde-${v.id}.json`, import.meta.url);
   let ancien = { jours: [] };
   try { ancien = JSON.parse(await readFile(fichier, 'utf8')); } catch {}
   const avant = JSON.stringify((ancien.jours || []).find((j) => j.date === jour)?.pharmacies);
-  const sortie = construireSortie(v, jour, pharmacies, ancien);
+  const sortie = construireSortie(v, jour, pharmacies, ancien, new Date(), semaine);
   if (avant === JSON.stringify(sortie.jours[sortie.jours.length - 1].pharmacies)) {
     console.log(`[${v.id}] Déjà à jour.`);
     return true;

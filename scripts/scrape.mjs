@@ -255,6 +255,70 @@ export function fusionnerPlusieurs(sources, jour) {
   return { erreurs: [], avertissements: erreurs, pharmacies, aConfirmer };
 }
 
+// ---- Planning hebdomadaire officiel (data/garde-semaine.json, recopié à la main chaque samedi) ----
+const PLANNING = new URL('../data/garde-semaine.json', import.meta.url);
+
+// La semaine qui couvre `jour` (du <= jour < au) pour une ville, ou null.
+export function semaineDuPlanning(planning, villeId, jour) {
+  const s = ((planning && planning.semaines) || []).find((x) => x.du <= jour && jour < x.au && Array.isArray(x[villeId]) && x[villeId].length);
+  if (!s) return null;
+  return {
+    source: planning.source, url: planning.url, du: s.du, au: s.au,
+    pharmacies: s[villeId], horaires: (s.horaires || {})[villeId] || {},
+  };
+}
+
+export async function lirePlanning(villeId, jour) {
+  try { return semaineDuPlanning(JSON.parse(await readFile(PLANNING, 'utf8')), villeId, jour); } catch { return null; }
+}
+
+const chiffres9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
+const telIntl = (t) => { const c = chiffres9(t); return c.length === 9 ? '+212' + c : null; };
+
+// Le planning officiel est la référence de la semaine :
+// - une pharmacie du planning déjà trouvée par les annuaires garde leurs données (GPS, téléphone) ;
+// - une pharmacie « à confirmer » (une seule source) présente au planning passe dans la liste ;
+// - une pharmacie du planning absente des annuaires est ajoutée (sans GPS) ;
+// - les « à confirmer » absentes du planning sont écartées (le planning officiel ne les cite pas).
+// Les pharmacies confirmées par 2 annuaires mais absentes du planning restent (règle des 2 sources), avec un avertissement.
+export function avecPlanning({ pharmacies = [], aConfirmer = [] }, semaine, zoneDefaut) {
+  const notes = [];
+  if (!semaine) return { pharmacies, aConfirmer, notes };
+  const pool = [...pharmacies.map((p) => ({ p, conf: true })), ...aConfirmer.map((p) => ({ p, conf: false }))];
+  const pris = new Set();
+  const liste = [];
+  for (const e of semaine.pharmacies) {
+    const tel = chiffres9(e.telephone);
+    let m = pool.find((x) => !pris.has(x) && tel && chiffres9(x.p.telephone) === tel);
+    if (!m) m = pool.find((x) => !pris.has(x) && cleSouple(x.p.nom) === cleSouple(e.nom));
+    let r;
+    if (m) {
+      pris.add(m);
+      r = { ...m.p };
+      delete r.sources;
+      if (!m.conf) notes.push(`${r.nom} : une seule source, confirmée par le planning officiel`);
+    } else {
+      r = { id: cle(e.nom), nom: e.nom, zone: zoneDefaut, quartier: '', adresse: e.adresse || '', telephone: telIntl(e.telephone), garde: '', lat: null, lng: null };
+      notes.push(`${e.nom} : ajoutée depuis le planning officiel (absente des annuaires)`);
+    }
+    if (!r.telephone) r.telephone = telIntl(e.telephone);
+    if (!r.adresse && e.adresse) r.adresse = e.adresse;
+    if (e.zone) r.zone = e.zone;
+    if (e.garde) r.garde = e.garde;
+    else if (!r.garde) r.garde = '24h/24'; // planning d'Agadir : garde continue du samedi 13h au samedi 9h
+    if (semaine.horaires[r.garde]) r.horaires = semaine.horaires[r.garde];
+    r.officiel = true;
+    liste.push(r);
+  }
+  for (const x of pool) {
+    if (pris.has(x)) continue;
+    if (x.conf) { liste.push(x.p); notes.push(`${x.p.nom} : confirmée par 2 annuaires mais absente du planning officiel`); }
+    else notes.push(`${x.p.nom} : écartée (une seule source, absente du planning officiel)`);
+  }
+  liste.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  return { pharmacies: liste, aConfirmer: [], notes };
+}
+
 async function telecharger(url) {
   const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; movo-pharmacie-garde; +https://www.agadir-livraison.com/)', 'accept-language': 'fr' } });
   if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`);
@@ -263,7 +327,12 @@ async function telecharger(url) {
 
 async function main() {
   const jour = process.argv.includes('--date') ? process.argv[process.argv.indexOf('--date') + 1] : aujourdhui();
-  const [tc, ag] = await Promise.all([telecharger(SOURCES.tc).then(parseTelecontact), telecharger(SOURCES.ag).then(parseAg)]);
+  // Une source injoignable (ex. HTTP 403 sur le serveur GitHub) ne bloque plus tout : elle compte comme vide.
+  const lire = (nom, url, parse) => telecharger(url).then(parse).catch((e) => {
+    console.log(`::warning::${nom} injoignable : ${e.message}`);
+    return { date: null, pharmacies: [] };
+  });
+  const [tc, ag] = await Promise.all([lire('telecontact.ma', SOURCES.tc, parseTelecontact), lire('annuaire-gratuit', SOURCES.ag, parseAg)]);
   console.log(`telecontact.ma : ${tc.date}, ${tc.pharmacies.length} pharmacies`);
   console.log(`annuaire-gratuit : ${ag.date}, ${ag.pharmacies.length} pharmacies`);
 
@@ -276,13 +345,20 @@ async function main() {
     console.log('::warning::lematin.ma injoignable, vote à 2 sources seulement : ' + e.message);
   }
 
-  const { erreurs, avertissements, pharmacies, aConfirmer = [] } = fusionnerPlusieurs(sources, jour);
-  (avertissements || []).forEach((w) => console.log('::warning::' + w));
-  if (erreurs.length) {
-    erreurs.forEach((e) => console.log('::warning::' + e));
-    console.log('Rien publié : la page garde la liste précédente et affichera un avertissement.');
-    process.exit(3);
+  const fusion = fusionnerPlusieurs(sources, jour);
+  const semaine = await lirePlanning('agadir', jour);
+  (fusion.avertissements || []).forEach((w) => console.log('::warning::' + w));
+  if (fusion.erreurs.length) {
+    fusion.erreurs.forEach((e) => console.log('::warning::' + e));
+    if (!semaine) {
+      console.log('Rien publié : la page garde la liste précédente et affichera un avertissement.');
+      process.exit(3);
+    }
+    console.log('Annuaires insuffisants : publication du planning officiel de la semaine seul.');
   }
+  console.log(semaine ? `Planning officiel : semaine du ${semaine.du} au ${semaine.au}, ${semaine.pharmacies.length} pharmacies` : 'Planning officiel : aucune semaine saisie pour ce jour.');
+  const { pharmacies, aConfirmer, notes } = avecPlanning(fusion.erreurs.length ? {} : fusion, semaine, 'Agadir');
+  notes.forEach((n) => console.log('::notice::' + n));
 
   let ancien = { jours: [] };
   try { ancien = JSON.parse(await readFile(SORTIE, 'utf8')); } catch {}
@@ -297,6 +373,7 @@ async function main() {
     ville: 'Agadir', exemple: false, genere_le: new Date().toISOString(), fuseau: FUSEAU,
     heure_bascule: '00:00', aujourdhui: jour,
     sources: [SOURCES.tc, SOURCES.ag, SOURCES.lm], jours,
+    planning: semaine ? { source: semaine.source, url: semaine.url, du: semaine.du, au: semaine.au } : null,
   };
   await mkdir(new URL('../public/', import.meta.url), { recursive: true });
   await writeFile(SORTIE, JSON.stringify(sortie, null, 2) + '\n');
