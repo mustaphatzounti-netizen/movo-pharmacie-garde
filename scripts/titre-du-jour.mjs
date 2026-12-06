@@ -3,5 +3,5 @@
 // Sinon (liste de la veille en secours, ou pas de liste) : le titre fixe habituel.
 export function titreDuJour(jour, fabrique, titreFixe) {
   if (!jour || !jour.pharmacies || !jour.pharmacies.length || jour.veille) return titreFixe;
-  return fabrique(jour.date);
+  return fabrique(jour.date, jour);
 }

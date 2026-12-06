@@ -1,0 +1,55 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+process.env.PG_NO_MAIN = '1';
+const P = await import('./publish-to-blogger.mjs');
+
+function donnees(jour) {
+  return {
+    ville: 'Agadir', exemple: false, genere_le: '2026-12-06T05:30:00Z', fuseau: 'Africa/Casablanca', heure_bascule: '00:00', aujourdhui: jour,
+    jours: [{
+      date: jour,
+      pharmacies: [
+        { nom: 'Pharmacie A', zone: 'Agadir', quartier: '', adresse: 'hay Al Houda', telephone: '+212500000001', garde: '24h/24', lat: 30.4, lng: -9.5, secteur: 'Al Houda' },
+        { nom: 'Pharmacie B', zone: 'Agadir', quartier: '', adresse: 'bd X', telephone: '+212500000002', garde: 'Nuit', lat: 30.41, lng: -9.51, secteur: '' },
+      ],
+      a_confirmer: [{ nom: 'Pharmacie C', zone: 'Agadir', quartier: '', adresse: 'bd Y', telephone: '+212500000003', garde: '24h/24', lat: 30.42, lng: -9.52, secteur: '', sources: ['Telecontact'] }],
+    }],
+  };
+}
+const AUJ = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Casablanca' }).format(new Date());
+
+test('rendu : quartier sur la carte, phrase par quartier, section à confirmer séparée', () => {
+  const html = P.render(donnees(AUJ));
+  assert.match(html, /<p class="pg-secteur">Quartier : Al Houda<\/p>/);
+  assert.match(html, /Par quartier : Pharmacie A \(Al Houda\)\./);
+  const [principal, ac] = html.split('<div class="pg-ac">');
+  assert.ok(ac, 'section à confirmer présente');
+  assert.ok(!principal.includes('Pharmacie C'), 'pas dans la liste principale');
+  assert.match(ac, /Signalée par Telecontact uniquement/);
+  assert.ok(!ac.includes('pg-btn-livrer'));
+});
+
+test('JSON-LD : horaires seulement pour 24h/24, rien pour les pharmacies à confirmer', () => {
+  const ld = P.renderLd(donnees(AUJ));
+  const g = JSON.parse(ld.replace(/^<script[^>]*>|<\/script>$/g, ''))['@graph'][1];
+  assert.equal(g.numberOfItems, 2);
+  const [a, b] = g.itemListElement.map((x) => x.item);
+  assert.deepEqual(a.specialOpeningHoursSpecification, { '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '23:59', validFrom: AUJ, validThrough: AUJ });
+  assert.equal(b.specialOpeningHoursSpecification, undefined);
+  assert.ok(!ld.includes('Pharmacie C'));
+});
+
+test('titre : nombre de pharmacies', () => {
+  assert.equal(P.compteTitre([{ garde: '24h/24' }, { garde: '24h/24' }]), '2 ouvertes 24h/24');
+  assert.equal(P.compteTitre([{ garde: '24h/24' }, { garde: 'Nuit' }]), '2 pharmacies');
+  assert.equal(P.compteTitre([{ garde: '24h/24' }]), '1 ouverte 24h/24');
+});
+
+test('liste de la veille en secours : pas de section à confirmer', () => {
+  const d = donnees('2000-01-01');
+  d.jours[0].date = new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'Africa/Casablanca' });
+  const html = P.render(d);
+  assert.match(html, /garde d'hier/);
+  assert.ok(!html.includes('class="pg-ac"'));
+});

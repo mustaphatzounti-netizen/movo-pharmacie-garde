@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui } from './scrape.mjs';
+import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur } from './scrape.mjs';
 
 const TC = `<html><body><p>Gardes du mercredi 19 octobre 2026</p>
 <article class="pharma-carte">
@@ -151,4 +151,25 @@ test('vote : deux noms proches dans une même source ne sont pas fusionnés', ()
   const r = fusionnerPlusieurs(sources, j);
   assert.deepEqual(r.pharmacies.map((p) => p.nom), ['Pharmacie Salam']);
   assert.equal(r.pharmacies[0].telephone, '+212528000003');
+});
+
+test('à confirmer : une pharmacie citée par une seule source est gardée à part, avec sa source', () => {
+  const tc = parseTelecontact(TC), ag = parseAg(AG), lm = parseLematin(LM);
+  const sources = [{ nom: 'telecontact.ma', data: tc }, { nom: 'annuaire-gratuit', data: ag }, { nom: 'lematin.ma', data: lm }];
+  const r = fusionnerPlusieurs(sources, '2026-10-19');
+  assert.deepEqual(r.aConfirmer.map((p) => p.nom), ['Pharmacie Ag Seule']);
+  assert.deepEqual(r.aConfirmer[0].sources, ['Annuaire Gratuit']);
+  assert.equal(r.aConfirmer[0].garde, '', 'pas de type de garde inventé');
+  assert.ok(!r.pharmacies.some((p) => p.nom === 'Pharmacie Ag Seule'));
+});
+
+test('quartier lu dans l\'adresse : un seul quartier reconnu, sinon rien', () => {
+  assert.equal(secteur('hay Al Houda bloc K n°370, Agadir'), 'Al Houda');
+  assert.equal(secteur('Pl. Des Taxis, Q.i., En Face Cinéma Salam, El Batoire'), 'Quartier industriel');
+  assert.equal(secteur('hay Essalam rue 914 n°554, Agadir'), 'Hay Salam');
+  assert.equal(secteur('Riad Salam, Agadir'), 'Riad Salam');
+  assert.equal(secteur('12 bd Aboujihad cité AlMassira, Agadir'), 'Al Massira');
+  assert.equal(secteur('Bd Cheikh Saadi, Entrée Charaf - Aswak Salam Et Belvie Talborjt'), '', 'plusieurs quartiers : ambigu');
+  assert.equal(secteur('101 bd Moukaouama, Agadir'), '');
+  assert.equal(secteur(''), '');
 });

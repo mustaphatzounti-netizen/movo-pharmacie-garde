@@ -137,6 +137,47 @@ export function parseLematin(html) {
   return { date, pharmacies };
 }
 
+// Quartier d'Agadir déduit de l'adresse (mots-clés). Les repères (« en face de… ») sont ignorés.
+// Un seul quartier reconnu -> son nom ; aucun ou plusieurs (adresse ambiguë) -> '' : on n'affiche rien plutôt qu'un quartier faux.
+const QUARTIERS = [
+  ['Quartier industriel', /\bq\.?\s?i\b\.?|quartier industriel/],
+  ['Riad Salam', /\briad (es)?salam\b/],
+  ['Hay Salam', /\b(hay )?(es)?salam\b/],
+  ['Al Houda', /\b((al|el)[\s-]?)?houda\b/],
+  ['Dakhla', /\bdakhla\b/],
+  ['Al Massira', /massira\b/],
+  ['Hay Mohammadi', /\bmohammadi\b/],
+  ['Talborjt', /\btalborjt\b/],
+  ['Charaf', /\bcharaf\b/],
+  ['Bensergao', /\bbensergaou?\b/],
+  ['Tilila', /\btilila\b/],
+  ['Adrar', /\badrar\b/],
+  ['Founty', /\bfounty\b/],
+  ['Anza', /\banza\b/],
+  ['Khiam', /\bkhiam\b/],
+  ['Hassania', /\bhassania\b/],
+  ['Bouargane', /\bbouargane\b/],
+  ['Ihchach', /\bihchach\b/],
+  ['Tikiouine', /\btikiouine\b/],
+  ['Les Amicales', /\bamicales\b/],
+  ['Hay Hassani', /\bhay hassani\b/],
+  ['Al Wifaq', /\bwifaq\b/],
+  ['Al Qods', /\b(qods|kods)\b/],
+  ['Iligh', /\biligh\b/],
+  ['Sonaba', /\bsonaba\b/],
+];
+export function secteur(adresse) {
+  let t = sansAccents(String(adresse || '')).toLowerCase()
+    .replace(/\b(en face|a cote|pres|face a|derriere|a proximite)\b.*$/, '');
+  const trouves = new Set();
+  for (const [nom, re] of QUARTIERS) {
+    if (re.test(t)) { trouves.add(nom); t = t.replace(re, ' '); }
+  }
+  return trouves.size === 1 ? [...trouves][0] : '';
+}
+
+const NOM_SOURCE = { 'telecontact.ma': 'Telecontact', 'annuaire-gratuit': 'Annuaire Gratuit', 'lematin.ma': 'Le Matin' };
+
 function construireRecord(nom, recs) {
   const tc = recs.get('telecontact.ma');
   const ag = recs.get('annuaire-gratuit');
@@ -198,7 +239,20 @@ export function fusionnerPlusieurs(sources, jour) {
   const pharmacies = retenues
     .map((e) => construireRecord(nomAffiche(e), e.recs))
     .sort((x, y) => x.nom.localeCompare(y.nom, 'fr'));
-  return { erreurs: [], avertissements: erreurs, pharmacies };
+  // Pharmacies citées par une seule source : publiées à part, « à confirmer par téléphone ».
+  // Seulement si la source donne une adresse ou un téléphone (Le Matin seul ne donne que le nom).
+  const aConfirmer = [...comptes.values()]
+    .filter((e) => e.count < seuil && (e.recs.has('telecontact.ma') || e.recs.has('annuaire-gratuit')))
+    .map((e) => {
+      const r = construireRecord(nomAffiche(e), e.recs);
+      const tc = e.recs.get('telecontact.ma'), ag = e.recs.get('annuaire-gratuit');
+      if (!((tc && tc.type) || (ag && ag.garde))) r.garde = ''; // type inconnu : on n'invente pas « Jour »
+      r.sources = [...e.recs.keys()].map((k) => NOM_SOURCE[k] || k);
+      return r;
+    })
+    .filter((r) => r.adresse || r.telephone)
+    .sort((x, y) => x.nom.localeCompare(y.nom, 'fr'));
+  return { erreurs: [], avertissements: erreurs, pharmacies, aConfirmer };
 }
 
 async function telecharger(url) {
@@ -222,7 +276,7 @@ async function main() {
     console.log('::warning::lematin.ma injoignable, vote à 2 sources seulement : ' + e.message);
   }
 
-  const { erreurs, avertissements, pharmacies } = fusionnerPlusieurs(sources, jour);
+  const { erreurs, avertissements, pharmacies, aConfirmer = [] } = fusionnerPlusieurs(sources, jour);
   (avertissements || []).forEach((w) => console.log('::warning::' + w));
   if (erreurs.length) {
     erreurs.forEach((e) => console.log('::warning::' + e));
@@ -233,9 +287,11 @@ async function main() {
   let ancien = { jours: [] };
   try { ancien = JSON.parse(await readFile(SORTIE, 'utf8')); } catch {}
   const jours = (ancien.exemple ? [] : ancien.jours || []).filter((j) => j.date < jour).slice(-2);
-  jours.push({ date: jour, pharmacies });
-  const avant = JSON.stringify((ancien.jours || []).find((j) => j.date === jour)?.pharmacies);
-  if (avant === JSON.stringify(pharmacies) && !ancien.exemple && ancien.heure_bascule === '00:00') { console.log('Déjà à jour.'); return; }
+  for (const p of [...pharmacies, ...aConfirmer]) p.secteur = secteur(p.adresse);
+  jours.push({ date: jour, pharmacies, a_confirmer: aConfirmer });
+  const ancienJour = (ancien.jours || []).find((j) => j.date === jour);
+  const avant = ancienJour ? JSON.stringify([ancienJour.pharmacies, ancienJour.a_confirmer || null]) : '';
+  if (avant === JSON.stringify([pharmacies, aConfirmer]) && !ancien.exemple && ancien.heure_bascule === '00:00') { console.log('Déjà à jour.'); return; }
 
   const sortie = {
     ville: 'Agadir', exemple: false, genere_le: new Date().toISOString(), fuseau: FUSEAU,
@@ -245,7 +301,8 @@ async function main() {
   await mkdir(new URL('../public/', import.meta.url), { recursive: true });
   await writeFile(SORTIE, JSON.stringify(sortie, null, 2) + '\n');
   console.log(`public/garde.json : ${pharmacies.length} pharmacies pour le ${jour}`);
-  pharmacies.forEach((p) => console.log(` - ${p.nom} | ${p.quartier} | ${p.telephone}`));
+  pharmacies.forEach((p) => console.log(` - ${p.nom} | ${p.secteur} | ${p.telephone}`));
+  aConfirmer.forEach((p) => console.log(` ? ${p.nom} (à confirmer : ${p.sources.join(' + ')}) | ${p.secteur} | ${p.telephone}`));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(e); process.exit(1); });

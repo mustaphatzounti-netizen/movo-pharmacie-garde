@@ -47,7 +47,7 @@ const CFG_AGADIR = {
   ville: 'Agadir',
   titreAr: 'صيدليات الحراسة بأكادير',
   attenteTxt: "La liste de garde d'aujourd'hui n'est pas encore mise à jour. Vérifiez sur agadir.pharmacieenpermanence.ma ou appelez le 141 (SAMU) en cas d'urgence.",
-  sourcesTxt: "D'après Telecontact, Annuaire Gratuit et Le Matin : seules les pharmacies citées par au moins deux sources sont affichées.",
+  sourcesTxt: "D'après Telecontact, Annuaire Gratuit et Le Matin : la liste principale ne contient que les pharmacies citées par au moins deux sources.",
 };
 const CFG_VILLES = [
   {
@@ -149,6 +149,32 @@ function resume(pharmacies, date, ville) {
   return `Aujourd'hui, ${dateLisible(date)} ${date.slice(0, 4)}, ${n} pharmacie${n > 1 ? 's sont' : ' est'} de garde à ${ville} : ${listeNoms(pharmacies.map((p) => p.nom), 'et')}${fin}.`;
 }
 
+// Card label: "Quartier : Al Houda" (but "Quartier industriel" as is).
+function libelleSecteur(s) {
+  return /^quartier/i.test(s) ? s : "Quartier : " + s;
+}
+
+// "Par quartier : Pharmacie X (Al Houda), ..." — only pharmacies whose quartier was read from the address.
+function parQuartier(pharmacies) {
+  const avec = pharmacies.filter((p) => p.secteur);
+  return avec.length ? 'Par quartier : ' + avec.map((p) => `${p.nom} (${p.secteur})`).join(', ') + '.' : '';
+}
+
+// Count for the dated title: "10 ouvertes 24h/24" or "10 pharmacies".
+function compteTitre(pharmacies) {
+  const n = pharmacies.length;
+  return pharmacies.every((p) => p.garde === '24h/24')
+    ? `${n} ouverte${n > 1 ? 's' : ''} 24h/24`
+    : `${n} pharmacie${n > 1 ? 's' : ''}`;
+}
+
+// Opening hours for the JSON-LD: only for pharmacies listed as open 24h/24 that day (never guessed for Jour/Nuit).
+function horaires24(p, date) {
+  return p.garde === '24h/24'
+    ? { '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '23:59', validFrom: date, validThrough: date }
+    : null;
+}
+
 function resumeAr(pharmacies, date) {
   const n = pharmacies.length;
   const tous24 = pharmacies.every((p) => p.garde === '24h/24');
@@ -188,10 +214,41 @@ function carte(p, cfg) {
   return (
     `<li class="pg-carte">` +
       `<h3 class="pg-nom">${esc(p.nom)}</h3>` +
+      (p.secteur ? `<p class="pg-secteur">${esc(libelleSecteur(p.secteur))}</p>` : '') +
       `<p class="pg-adr">${esc(adr)}</p>` +
       (p.garde ? `<p class="pg-type">Garde ${esc(p.garde)}</p>` : '') +
       `<div class="pg-actions">${telBtn}${mapBtn}${livrerBtn}</div>` +
     `</li>`
+  );
+}
+
+// Pharmacies cited by one source only: shown apart, never in the main list, the map, the count or the JSON-LD.
+function carteAConfirmer(p, cfg) {
+  const adr = [p.quartier, p.adresse].filter(Boolean).join(' — ');
+  const telBtn = p.telephone
+    ? `<a class="pg-btn pg-btn-tel" href="tel:${esc(p.telephone.replace(/\s+/g, ''))}">📞 ${esc(p.telephone)}</a>`
+    : '';
+  const mapBtn = `<a class="pg-btn pg-btn-carte" href="${esc(lienCarte(p, cfg.ville))}" target="_blank" rel="noopener">Itinéraire</a>`;
+  const src = (p.sources || []).join(' + ') || 'une seule source';
+  return (
+    `<li class="pg-carte pg-carte-ac">` +
+      `<h3 class="pg-nom">${esc(p.nom)}</h3>` +
+      (p.secteur ? `<p class="pg-secteur">${esc(libelleSecteur(p.secteur))}</p>` : '') +
+      (adr ? `<p class="pg-adr">${esc(adr)}</p>` : '') +
+      `<p class="pg-type">Signalée par ${esc(src)} uniquement${p.garde ? ' (garde ' + esc(p.garde) + ')' : ''}</p>` +
+      `<div class="pg-actions">${telBtn}${mapBtn}</div>` +
+    `</li>`
+  );
+}
+
+function sectionAConfirmer(aConfirmer, cfg) {
+  if (!aConfirmer || !aConfirmer.length) return '';
+  return (
+    `<div class="pg-ac">` +
+      `<h2 class="pg-titre pg-titre-ac">Autres pharmacies signalées aujourd'hui (à confirmer)</h2>` +
+      `<p class="pg-alerte">Ces pharmacies ne sont citées que par une seule de nos sources : elles sont peut-être de garde, mais appelez-les avant de vous déplacer.</p>` +
+      `<ul class="pg-liste">${aConfirmer.map((p) => carteAConfirmer(p, cfg)).join('')}</ul>` +
+    `</div>`
   );
 }
 
@@ -227,10 +284,11 @@ function listeDuJour(data) {
     ? addDays(maintenant.date, -1)
     : maintenant.date;
   const parDate = {};
-  (data.jours || []).forEach((j) => { parDate[j.date] = j.pharmacies; });
+  const aConfirmerParDate = {};
+  (data.jours || []).forEach((j) => { parDate[j.date] = j.pharmacies; aConfirmerParDate[j.date] = j.a_confirmer || []; });
   const liste = parDate[aujourdhui];
   const hier = parDate[addDays(aujourdhui, -1)];
-  if (liste && liste.length) return { aujourdhui, pharmacies: liste, date: aujourdhui, veille: false };
+  if (liste && liste.length) return { aujourdhui, pharmacies: liste, date: aujourdhui, veille: false, aConfirmer: aConfirmerParDate[aujourdhui] };
   if (hier && hier.length) return { aujourdhui, pharmacies: hier, date: addDays(aujourdhui, -1), veille: true };
   return { aujourdhui, pharmacies: null, date: aujourdhui, veille: false };
 }
@@ -238,13 +296,17 @@ function listeDuJour(data) {
 // Mirrors the client-side afficher() function exactly (initial state, before
 // "nearest pharmacy" sorting), but returns an HTML string instead of manipulating the DOM.
 function render(data, cfg = CFG_AGADIR) {
-  const { aujourdhui, pharmacies, date, veille } = listeDuJour(data);
+  const { aujourdhui, pharmacies, date, veille, aConfirmer } = listeDuJour(data);
 
   let out = '';
   out += `<h2 class="pg-titre">Pharmacies de garde à ${esc(data.ville || cfg.ville)}</h2>`;
   out += `<p class="pg-titre-ar">${esc(cfg.titreAr)}</p>`;
   out += `<p class="pg-periode">Garde du ${esc(dateLisible(aujourdhui))}.</p>`;
-  if (pharmacies && !veille) out += `<p class="pg-resume">${esc(resume(pharmacies, date, data.ville || cfg.ville))}</p>`;
+  if (pharmacies && !veille) {
+    out += `<p class="pg-resume">${esc(resume(pharmacies, date, data.ville || cfg.ville))}</p>`;
+    const pq = parQuartier(pharmacies);
+    if (pq) out += `<p class="pg-quartiers">${esc(pq)}</p>`;
+  }
 
   if (data.exemple) {
     out += `<p class="pg-alerte">Données d'exemple : la liste réelle des pharmacies n'a pas encore été saisie.</p>`;
@@ -258,6 +320,7 @@ function render(data, cfg = CFG_AGADIR) {
   if (pharmacies) {
     out += outils(pharmacies, date, cfg);
     out += `<div class="pg-resultats">${listeParZone(pharmacies, cfg)}</div>`;
+    if (!veille) out += sectionAConfirmer(aConfirmer, cfg);
   }
 
   const majTxt = new Date(data.genere_le).toLocaleString('fr-FR', { timeZone: data.fuseau });
@@ -303,7 +366,9 @@ function renderLd(data, cfg = CFG_AGADIR) {
           };
           if (p.telephone) item.telephone = p.telephone;
           if (p.lat != null && p.lng != null) item.geo = { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng };
-          if (p.garde) item.description = `Pharmacie de garde ${p.garde} à ${cfg.ville} le ${dateLisible(date)}.`;
+          if (p.garde) item.description = `Pharmacie de garde ${p.garde} à ${cfg.ville}${p.secteur ? ' (quartier ' + p.secteur + ')' : ''} le ${dateLisible(date)}.`;
+          const h = horaires24(p, date);
+          if (h) item.specialOpeningHoursSpecification = h;
           return { '@type': 'ListItem', position: i + 1, item };
         }),
       },
@@ -436,6 +501,8 @@ function renderLdAr(data) {
           };
           if (p.telephone) item.telephone = p.telephone;
           if (p.lat != null && p.lng != null) item.geo = { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng };
+          const h = horaires24(p, date);
+          if (h) item.specialOpeningHoursSpecification = h;
           return { '@type': 'ListItem', position: i + 1, item };
         }),
       },
@@ -560,6 +627,8 @@ function renderLdEn(data) {
           if (p.telephone) item.telephone = p.telephone;
           if (p.lat != null && p.lng != null) item.geo = { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng };
           if (p.garde) item.description = `On-call pharmacy (${gardeEn(p.garde)}) in Agadir on ${dateLisibleEn(date)}.`;
+          const h = horaires24(p, date);
+          if (h) item.specialOpeningHoursSpecification = h;
           return { '@type': 'ListItem', position: i + 1, item };
         }),
       },
@@ -673,7 +742,7 @@ async function main() {
   const jour = listeDuJour(data);
   const targets = [
     { label: 'FR', url: FR_PAGE_URL, blogId: BLOGGER_BLOG_ID, pageId: BLOGGER_PAGE_ID, fallbackTitle: FR_PAGE_TITLE,
-      title: titreDuJour(jour, (d) => `Pharmacie de garde Agadir aujourd'hui (${dateLisible(d)}) | MOVO`, FR_PAGE_TITLE),
+      title: titreDuJour(jour, (d, j) => `Pharmacie de garde Agadir aujourd'hui (${dateLisible(d)}) : ${compteTitre(j.pharmacies)}`, FR_PAGE_TITLE),
       innerHtml: render(data), ldHtml: renderLd(data) },
     { label: 'AR', url: AR_PAGE_URL, blogId: AR_BLOG_ID, pageId: AR_PAGE_ID, fallbackTitle: AR_PAGE_TITLE,
       title: titreDuJour(jour, (d) => `صيدلية الحراسة أكادير اليوم (${dateLisibleAr(d)}) | MOVO`, AR_PAGE_TITLE),
@@ -687,7 +756,7 @@ async function main() {
     const dv = JSON.parse(fs.readFileSync(v.jsonPath, 'utf8'));
     targets.push({
       label: v.label, url: v.cfg.url, blogId: BLOGGER_BLOG_ID, pageId: v.pageId, fallbackTitle: v.fallbackTitle,
-      title: titreDuJour(listeDuJour(dv), (d) => `Pharmacie de garde ${v.cfg.ville} aujourd'hui (${dateLisible(d)}) | MOVO`, v.fallbackTitle),
+      title: titreDuJour(listeDuJour(dv), (d, j) => `Pharmacie de garde ${v.cfg.ville} aujourd'hui (${dateLisible(d)}) : ${compteTitre(j.pharmacies)}`, v.fallbackTitle),
       innerHtml: render(dv, v.cfg), ldHtml: renderLd(dv, v.cfg),
     });
   }
@@ -706,7 +775,12 @@ async function main() {
   if (failed) process.exit(1);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+export { render, renderLd, renderEn, renderLdEn, renderAr, renderLdAr, listeDuJour, compteTitre, parQuartier, dateLisible };
+
+// PG_NO_MAIN=1 lets tests and dry runs import the renderers without publishing anything.
+if (!process.env.PG_NO_MAIN) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
