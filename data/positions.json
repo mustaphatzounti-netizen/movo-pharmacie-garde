@@ -1,0 +1,22 @@
+{
+  "_lisez_moi": "Positions GPS vérifiées à la main sur Google Maps (fiche de la pharmacie). Elles remplacent la position donnée par les annuaires (Telecontact), parfois fausse de plusieurs centaines de mètres. Une position n'est ajoutée que si la fiche Google a le même téléphone que le planning officiel, ou à défaut le même nom à la même adresse (verifie l'indique). Clé de correspondance : les 9 derniers chiffres du téléphone. Utilisé par scripts/scrape.mjs et scripts/scrape-villes.mjs.",
+  "positions": [
+    { "nom": "Pharmacie Adlouni", "telephone": "0528321112", "lat": 30.3924369, "lng": -9.5409375, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Annasr", "telephone": "0528220307", "lat": 30.419685, "lng": -9.5644887, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Bensergao", "telephone": "0528280677", "lat": 30.3849705, "lng": -9.5713955, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Chellaoui", "telephone": "0528820552", "lat": 30.4107661, "lng": -9.5890907, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Erraji", "telephone": "0528236273", "lat": 30.4121512, "lng": -9.5711195, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Nouvelle Adrar", "telephone": "0528266933", "lat": 30.3931213, "lng": -9.5024647, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Ait Souss", "telephone": "0528292576", "lat": 30.4289826, "lng": -9.5536557, "verifie": "nom + adresse (Hay Mohammadi), à 20 m de Telecontact", "le": "2026-12-06" },
+    { "nom": "Pharmacie AlManzah", "telephone": "0528844443", "lat": 30.4272087, "lng": -9.5928347, "verifie": "nom + adresse (Av. des FAR), à 15 m de Telecontact", "le": "2026-12-06" },
+    { "nom": "Pharmacie Argana", "telephone": "0528336830", "lat": 30.3584166, "lng": -9.5386588, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Nass Jorf", "telephone": "0528337474", "lat": 30.3442817, "lng": -9.5393457, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Manar", "telephone": "0528836634", "lat": 30.3552841, "lng": -9.5374743, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Al Moggar", "telephone": "0528834848", "lat": 30.3565225, "lng": -9.5318922, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Agdal", "telephone": "0528246754", "lat": 30.3387776, "lng": -9.4999156, "verifie": "téléphone", "le": "2026-12-06" },
+    { "nom": "Pharmacie Alhakim", "telephone": "0528243703", "lat": 30.3390856, "lng": -9.495019, "verifie": "nom, à 15 m de Telecontact", "le": "2026-12-06" },
+    { "nom": "Pharmacie Assafa", "telephone": "0528245276", "lat": 30.3316581, "lng": -9.5068088, "verifie": "nom (Essafaa), à 5 m de Telecontact", "le": "2026-12-06" },
+    { "nom": "Pharmacie Chifa", "telephone": "0528240586", "lat": 30.3482799, "lng": -9.5035092, "verifie": "nom (Al Chifaa), à 25 m de Telecontact", "le": "2026-12-06" },
+    { "nom": "Pharmacie El Amal", "telephone": "0528242326", "lat": 30.3534618, "lng": -9.4940889, "verifie": "nom + à 60 m de la mosquée Hay El Amal (adresse du planning)", "le": "2026-12-06" }
+  ]
+}

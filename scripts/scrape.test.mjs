@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur, semaineDuPlanning, avecPlanning } from './scrape.mjs';
+import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur, semaineDuPlanning, avecPlanning, appliquerPositions } from './scrape.mjs';
 
 const TC = `<html><body><p>Gardes du mercredi 19 octobre 2026</p>
 <article class="pharma-carte">
@@ -248,5 +248,37 @@ test('data/garde-semaine.json (saisie manuelle) est cohérent', async () => {
         assert.ok(['Jour', 'Nuit', '24h/24', undefined].includes(e.garde), `${v} : garde de ${e.nom}`);
       }
     }
+  }
+});
+
+test('positions vérifiées : remplacent ou ajoutent lat/lng (même téléphone)', () => {
+  const liste = [
+    { nom: 'Pharmacie A', telephone: '+212528321112', lat: 30.39095, lng: -9.538817 },
+    { nom: 'Pharmacie B', telephone: '+212528242326', lat: null, lng: null },
+    { nom: 'Pharmacie C', telephone: '+212528000000', lat: 30.1, lng: -9.1 },
+  ];
+  const notes = appliquerPositions(liste, [
+    { telephone: '0528321112', lat: 30.3924369, lng: -9.5409375 },
+    { telephone: '0528242326', lat: 30.3534618, lng: -9.4940889 },
+  ]);
+  assert.deepEqual([liste[0].lat, liste[0].lng], [30.3924369, -9.5409375]);
+  assert.deepEqual([liste[1].lat, liste[1].lng], [30.3534618, -9.4940889]);
+  assert.deepEqual([liste[2].lat, liste[2].lng], [30.1, -9.1]);
+  assert.equal(notes.length, 2);
+  assert.match(notes[1], /ajoutée/);
+});
+
+test('data/positions.json (saisie manuelle) est cohérent', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { positions } = JSON.parse(await readFile(new URL('../data/positions.json', import.meta.url), 'utf8'));
+  const vus = new Set();
+  for (const x of positions) {
+    assert.match(x.nom, /^Pharmacie /, x.nom);
+    assert.match(x.telephone, /^05\d{8}$/, x.nom);
+    assert.ok(!vus.has(x.telephone), 'téléphone en double : ' + x.telephone);
+    vus.add(x.telephone);
+    // Région Agadir – Inezgane – Aït Melloul (garde-fou contre une faute de frappe)
+    assert.ok(x.lat > 30.2 && x.lat < 30.6 && x.lng > -9.8 && x.lng < -9.3, x.nom + ' hors région');
+    assert.ok(x.verifie && /^\d{4}-\d{2}-\d{2}$/.test(x.le), x.nom);
   }
 });

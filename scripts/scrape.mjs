@@ -319,6 +319,28 @@ export function avecPlanning({ pharmacies = [], aConfirmer = [] }, semaine, zone
   return { pharmacies: liste, aConfirmer: [], notes };
 }
 
+// ---- Positions GPS vérifiées à la main sur Google Maps (data/positions.json) ----
+const POSITIONS = new URL('../data/positions.json', import.meta.url);
+
+export async function lirePositions() {
+  try { return JSON.parse(await readFile(POSITIONS, 'utf8')).positions || []; } catch { return []; }
+}
+
+// Remplace lat/lng des annuaires par la position vérifiée (même téléphone, 9 derniers chiffres).
+// Modifie les objets de la liste ; renvoie les notes (positions corrigées ou ajoutées).
+export function appliquerPositions(liste, positions) {
+  const notes = [];
+  const parTel = new Map((positions || []).filter((x) => chiffres9(x.telephone).length === 9).map((x) => [chiffres9(x.telephone), x]));
+  for (const p of liste || []) {
+    const v = parTel.get(chiffres9(p.telephone));
+    if (!v || typeof v.lat !== 'number' || typeof v.lng !== 'number') continue;
+    if (p.lat !== v.lat || p.lng !== v.lng) notes.push(`${p.nom} : position ${p.lat == null ? 'ajoutée' : 'corrigée'} (vérifiée sur Google Maps)`);
+    p.lat = v.lat;
+    p.lng = v.lng;
+  }
+  return notes;
+}
+
 async function telecharger(url) {
   const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; movo-pharmacie-garde; +https://www.agadir-livraison.com/)', 'accept-language': 'fr' } });
   if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`);
@@ -358,6 +380,8 @@ async function main() {
   }
   console.log(semaine ? `Planning officiel : semaine du ${semaine.du} au ${semaine.au}, ${semaine.pharmacies.length} pharmacies` : 'Planning officiel : aucune semaine saisie pour ce jour.');
   const { pharmacies, aConfirmer, notes } = avecPlanning(fusion.erreurs.length ? {} : fusion, semaine, 'Agadir');
+  const positions = await lirePositions();
+  notes.push(...appliquerPositions(pharmacies, positions), ...appliquerPositions(aConfirmer, positions));
   notes.forEach((n) => console.log('::notice::' + n));
 
   let ancien = { jours: [] };
