@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-06T05:30:33.446Z",
+  "genere_le": "2026-12-06T17:27:33.153Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-06",
@@ -109,7 +109,9 @@
           "telephone": "+212528834848",
           "garde": "Nuit",
           "lat": 30.356567,
-          "lng": -9.531883
+          "lng": -9.531883,
+          "horaires": "22h00–9h00",
+          "officiel": true
         },
         {
           "id": "argana",
@@ -120,7 +122,9 @@
           "telephone": "+212528336830",
           "garde": "Jour",
           "lat": 30.357817,
-          "lng": -9.538033
+          "lng": -9.538033,
+          "horaires": "9h00–22h00",
+          "officiel": true
         },
         {
           "id": "manar",
@@ -131,7 +135,9 @@
           "telephone": "+212528836634",
           "garde": "Jour",
           "lat": 30.347267,
-          "lng": -9.550717
+          "lng": -9.550717,
+          "horaires": "9h00–22h00",
+          "officiel": true
         },
         {
           "id": "nassjorf",
@@ -142,9 +148,17 @@
           "telephone": "+212528337474",
           "garde": "Jour",
           "lat": 30.344283,
-          "lng": -9.53932
+          "lng": -9.53932,
+          "horaires": "9h00–22h00",
+          "officiel": true
         }
       ]
     }
-  ]
+  ],
+  "planning": {
+    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+    "url": "https://www.facebook.com/gardagadir",
+    "du": "2026-12-05",
+    "au": "2026-12-12"
+  }
 }

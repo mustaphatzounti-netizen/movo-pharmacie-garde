@@ -1,7 +1,7 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2026-12-06T16:44:36.853Z",
+  "genere_le": "2026-12-06T17:27:32.073Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-06",
@@ -298,6 +298,7 @@
           "garde": "24h/24",
           "lat": 30.39095,
           "lng": -9.538817,
+          "officiel": true,
           "secteur": "Al Houda"
         },
         {
@@ -310,6 +311,7 @@
           "garde": "24h/24",
           "lat": 30.429133,
           "lng": -9.553633,
+          "officiel": true,
           "secteur": "Hay Mohammadi"
         },
         {
@@ -322,6 +324,7 @@
           "garde": "24h/24",
           "lat": 30.414183,
           "lng": -9.5512,
+          "officiel": true,
           "secteur": "Dakhla"
         },
         {
@@ -334,6 +337,7 @@
           "garde": "24h/24",
           "lat": 30.4273,
           "lng": -9.592767,
+          "officiel": true,
           "secteur": ""
         },
         {
@@ -346,6 +350,7 @@
           "garde": "24h/24",
           "lat": 30.41965,
           "lng": -9.570817,
+          "officiel": true,
           "secteur": "Khiam"
         },
         {
@@ -358,7 +363,21 @@
           "garde": "24h/24",
           "lat": 30.385583,
           "lng": -9.572067,
+          "officiel": true,
           "secteur": "Bensergao"
+        },
+        {
+          "id": "biranzarane",
+          "nom": "Pharmacie Bir Anzarane",
+          "zone": "Tikiouine",
+          "quartier": "",
+          "adresse": "Bloc 12, N° 10, Quartier Bir Anzarane",
+          "telephone": "+212528290919",
+          "garde": "24h/24",
+          "lat": null,
+          "lng": null,
+          "officiel": true,
+          "secteur": ""
         },
         {
           "id": "chellaoui",
@@ -370,6 +389,7 @@
           "garde": "24h/24",
           "lat": 30.410983,
           "lng": -9.589083,
+          "officiel": true,
           "secteur": "Quartier industriel"
         },
         {
@@ -382,6 +402,7 @@
           "garde": "24h/24",
           "lat": 30.41235,
           "lng": -9.570933,
+          "officiel": true,
           "secteur": "Al Massira"
         },
         {
@@ -394,6 +415,7 @@
           "garde": "24h/24",
           "lat": 30.41645,
           "lng": -9.552167,
+          "officiel": true,
           "secteur": "Hay Salam"
         },
         {
@@ -406,56 +428,17 @@
           "garde": "24h/24",
           "lat": 30.393409,
           "lng": -9.502685,
+          "officiel": true,
           "secteur": "Adrar"
         }
       ],
-      "a_confirmer": [
-        {
-          "id": "attawhid",
-          "nom": "Pharmacie Attawhid",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "348 X hay Al Houda sect. E, Agadir",
-          "telephone": "+212528320002",
-          "garde": "24h/24",
-          "lat": 30.394917,
-          "lng": -9.5379,
-          "sources": [
-            "Telecontact"
-          ],
-          "secteur": "Al Houda"
-        },
-        {
-          "id": "centrale",
-          "nom": "Pharmacie Centrale",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "101 bd Moukaouama, Agadir",
-          "telephone": "+212528822101",
-          "garde": "24h/24",
-          "lat": 30.412867,
-          "lng": -9.588717,
-          "sources": [
-            "Telecontact"
-          ],
-          "secteur": ""
-        },
-        {
-          "id": "elhassania",
-          "nom": "Pharmacie ElHassania",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "56 lotiss. Hassania Bloc B, Agadir",
-          "telephone": "+212528205244",
-          "garde": "24h/24",
-          "lat": 30.457328,
-          "lng": -9.660423,
-          "sources": [
-            "Telecontact"
-          ],
-          "secteur": "Hassania"
-        }
-      ]
+      "a_confirmer": []
     }
-  ]
+  ],
+  "planning": {
+    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+    "url": "https://www.facebook.com/gardagadir",
+    "du": "2026-12-05",
+    "au": "2026-12-12"
+  }
 }

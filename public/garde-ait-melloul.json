@@ -1,7 +1,7 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-12-06T05:30:34.240Z",
+  "genere_le": "2026-12-06T17:27:33.883Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-06",
@@ -120,7 +120,9 @@
           "telephone": "+212528246754",
           "garde": "Nuit",
           "lat": 30.33865,
-          "lng": -9.499917
+          "lng": -9.499917,
+          "horaires": "22h00–9h00",
+          "officiel": true
         },
         {
           "id": "alhakim",
@@ -131,7 +133,9 @@
           "telephone": "+212528243703",
           "garde": "Jour",
           "lat": 30.3391,
-          "lng": -9.495133
+          "lng": -9.495133,
+          "horaires": "9h00–22h00",
+          "officiel": true
         },
         {
           "id": "assafa",
@@ -142,7 +146,9 @@
           "telephone": "+212528245276",
           "garde": "Jour",
           "lat": 30.331633,
-          "lng": -9.50685
+          "lng": -9.50685,
+          "horaires": "9h00–22h00",
+          "officiel": true
         },
         {
           "id": "chifa",
@@ -153,9 +159,30 @@
           "telephone": "+212528240586",
           "garde": "Jour",
           "lat": 30.348267,
-          "lng": -9.503767
+          "lng": -9.503767,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "elamal",
+          "nom": "Pharmacie El Amal",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "Quartier Al Amal Av Oued Souss, A Coté De Mosquée El Amal",
+          "telephone": "+212528242326",
+          "garde": "Jour",
+          "lat": null,
+          "lng": null,
+          "horaires": "9h00–22h00",
+          "officiel": true
         }
       ]
     }
-  ]
+  ],
+  "planning": {
+    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+    "url": "https://www.facebook.com/gardagadir",
+    "du": "2026-12-05",
+    "au": "2026-12-12"
+  }
 }
