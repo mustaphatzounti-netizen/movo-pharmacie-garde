@@ -1,64 +1,15 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-12-05T11:30:34.602Z",
+  "genere_le": "2026-12-06T05:30:34.240Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-05",
+  "aujourdhui": "2026-12-06",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone/ait-melloul/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-ait-melloul.html"
   ],
   "jours": [
-    {
-      "date": "2026-12-03",
-      "pharmacies": [
-        {
-          "id": "aitmelloul",
-          "nom": "Pharmacie Aït Melloul",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "1 bd AlMassira, Aït Melloul",
-          "telephone": null,
-          "garde": "Jour",
-          "lat": 30.343867,
-          "lng": -9.5025
-        },
-        {
-          "id": "elfarah",
-          "nom": "Pharmacie ElFarah",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "lot. ElFarah n°1 Agdal II, Aït Melloul",
-          "telephone": "+212528248109",
-          "garde": "Jour",
-          "lat": 30.333583,
-          "lng": -9.499983
-        },
-        {
-          "id": "granada",
-          "nom": "Pharmacie Granada",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "av. AlMoukaouma, Aït Melloul",
-          "telephone": "+212528240995",
-          "garde": "Jour",
-          "lat": 30.345433,
-          "lng": -9.495667
-        },
-        {
-          "id": "moderne",
-          "nom": "Pharmacie Moderne",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "Rue Du Pont, Près Du Pont Oued Souss",
-          "telephone": "+212528249165",
-          "garde": "Nuit",
-          "lat": 30.349,
-          "lng": -9.506
-        }
-      ]
-    },
     {
       "date": "2026-12-04",
       "pharmacies": [
@@ -110,6 +61,55 @@
     },
     {
       "date": "2026-12-05",
+      "pharmacies": [
+        {
+          "id": "agdal",
+          "nom": "Pharmacie Agdal",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "335 Hay Agdal 1 Rte Tiznit, En Face De La Mosquée Agdal",
+          "telephone": "+212528246754",
+          "garde": "Nuit",
+          "lat": 30.33865,
+          "lng": -9.499917
+        },
+        {
+          "id": "alhakim",
+          "nom": "Pharmacie Alhakim",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "Hay Lahrach bloc 4 n°90 rte. de Biougra, Aït Melloul",
+          "telephone": "+212528243703",
+          "garde": "Jour",
+          "lat": 30.3391,
+          "lng": -9.495133
+        },
+        {
+          "id": "assafa",
+          "nom": "Pharmacie Assafa",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "197 lotiss. AlHouda, Aït Melloul",
+          "telephone": "+212528245276",
+          "garde": "Jour",
+          "lat": 30.331633,
+          "lng": -9.50685
+        },
+        {
+          "id": "chifa",
+          "nom": "Pharmacie Chifa",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "81 Rte Tiznit pont du Souss, Aït Melloul",
+          "telephone": "+212528240586",
+          "garde": "Jour",
+          "lat": 30.348267,
+          "lng": -9.503767
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "pharmacies": [
         {
           "id": "agdal",
