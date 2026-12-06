@@ -53,3 +53,23 @@ test('liste de la veille en secours : pas de section à confirmer', () => {
   assert.match(html, /garde d'hier/);
   assert.ok(!html.includes('class="pg-ac"'));
 });
+
+test('offre de livraison au-dessus de la liste, sans prix ni délai', () => {
+  const html = P.render(donnees(AUJ));
+  const i = html.indexOf('class="pg-livraison"'), j = html.indexOf('class="pg-resultats"');
+  assert.ok(i > 0 && i < j, 'avant la liste');
+  assert.match(html, /wa\.me\/212605577990\?text=Bonjour%20MOVO/);
+  assert.ok(!/MAD|minutes/.test(html.slice(i, j)));
+});
+
+test('période : heure de vérification pour la liste du jour', () => {
+  const html = P.render(donnees(AUJ));
+  assert.match(html, /<p class="pg-periode">Garde du [^<]+ · liste vérifiée à \d\d:\d\d\.<\/p>/);
+});
+
+test('JSON-LD : page de type MedicalWebPage avec lastReviewed', () => {
+  const ld = P.renderLd(donnees(AUJ));
+  const w = JSON.parse(ld.replace(/^<script[^>]*>|<\/script>$/g, ''))['@graph'][0];
+  assert.deepEqual(w['@type'], ['WebPage', 'MedicalWebPage']);
+  assert.equal(w.lastReviewed, AUJ);
+});

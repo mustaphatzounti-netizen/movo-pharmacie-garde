@@ -277,6 +277,34 @@ function outils(pharmacies, date, cfg) {
   );
 }
 
+// "Garde du samedi 5 décembre (week-end) · liste vérifiée à 05:30." — the time only for today's list.
+function periode(jour, data) {
+  const wd = new Date(jour + 'T12:00:00Z').getUTCDay();
+  let t = `Garde du ${dateLisible(jour)}${wd === 0 || wd === 6 ? ' (week-end)' : ''}`;
+  if (data && data.genere_le) {
+    const h = new Date(data.genere_le).toLocaleTimeString('fr-FR', { timeZone: data.fuseau, hour: '2-digit', minute: '2-digit' });
+    t += ` · liste vérifiée à ${h}`;
+  }
+  return t + '.';
+}
+
+// Delivery offer above the list (the page's main goal: medicine delivery orders on WhatsApp).
+// Same wording as the delivery note already on the page; no price or delivery time.
+const TARIFS_URL = 'https://www.agadir-livraison.com/p/tarifs-livraison-agadir.html';
+function livraisonCta(cfg) {
+  const lien = `https://wa.me/${WHATSAPP_MOVO}?text=` + encodeURIComponent(
+    `Bonjour MOVO, je voudrais me faire livrer un médicament depuis une pharmacie de garde (${cfg.ville}).`);
+  return (
+    `<div class="pg-livraison">` +
+      `<p class="pg-livraison-txt"><strong>🛵 Pas envie de sortir ?</strong> Envoyez le nom du médicament ou une photo de l'ordonnance sur WhatsApp : MOVO va le chercher à la pharmacie de garde et vous le livre, de jour comme de nuit.</p>` +
+      `<div class="pg-actions">` +
+        `<a class="pg-btn pg-btn-livrer" href="${esc(lien)}" target="_blank" rel="noopener">Commander la livraison sur WhatsApp</a>` +
+        `<a class="pg-btn pg-btn-carte" href="${TARIFS_URL}">Tarifs selon la zone</a>` +
+      `</div>` +
+    `</div>`
+  );
+}
+
 // Which list is shown: today's, or yesterday's as a morning fallback.
 function listeDuJour(data) {
   const maintenant = localParts(data.fuseau);
@@ -301,7 +329,7 @@ function render(data, cfg = CFG_AGADIR) {
   let out = '';
   out += `<h2 class="pg-titre">Pharmacies de garde à ${esc(data.ville || cfg.ville)}</h2>`;
   out += `<p class="pg-titre-ar">${esc(cfg.titreAr)}</p>`;
-  out += `<p class="pg-periode">Garde du ${esc(dateLisible(aujourdhui))}.</p>`;
+  out += `<p class="pg-periode">${esc(periode(aujourdhui, pharmacies && !veille ? data : null))}</p>`;
   if (pharmacies && !veille) {
     out += `<p class="pg-resume">${esc(resume(pharmacies, date, data.ville || cfg.ville))}</p>`;
     const pq = parQuartier(pharmacies);
@@ -317,8 +345,9 @@ function render(data, cfg = CFG_AGADIR) {
   } else if (!pharmacies) {
     out += `<p class="pg-alerte">${esc(cfg.attenteTxt)}</p>`;
   }
+  if (pharmacies) out += outils(pharmacies, date, cfg);
+  out += livraisonCta(cfg);
   if (pharmacies) {
-    out += outils(pharmacies, date, cfg);
     out += `<div class="pg-resultats">${listeParZone(pharmacies, cfg)}</div>`;
     if (!veille) out += sectionAConfirmer(aConfirmer, cfg);
   }
@@ -342,8 +371,9 @@ function renderLd(data, cfg = CFG_AGADIR) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebPage',
+        '@type': ['WebPage', 'MedicalWebPage'],
         '@id': `${cfg.url}#webpage`,
+        lastReviewed: date,
         dateModified: data.genere_le,
         mainEntity: { '@id': listeId },
       },
