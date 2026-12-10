@@ -1,85 +1,15 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-12-09T12:30:38.688Z",
+  "genere_le": "2026-12-10T03:20:50.839Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-09",
+  "aujourdhui": "2026-12-10",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone/ait-melloul/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-ait-melloul.html"
   ],
   "jours": [
-    {
-      "date": "2026-12-07",
-      "pharmacies": [
-        {
-          "id": "agdal",
-          "nom": "Pharmacie Agdal",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "335, Hay Agdal 1, en face de la Mosquée Agdal, Rte Tiznit, Aït Melloul",
-          "telephone": "+212528246754",
-          "garde": "Nuit",
-          "lat": 30.3387776,
-          "lng": -9.4999156,
-          "horaires": "22h00–9h00",
-          "officiel": true
-        },
-        {
-          "id": "alhakim",
-          "nom": "Pharmacie Alhakim",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "N° 90 Bloc 04 Hay Lahrachi, Rte Biougra, Aït Melloul",
-          "telephone": "+212528243703",
-          "garde": "Jour",
-          "lat": 30.3390856,
-          "lng": -9.495019,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "assafa",
-          "nom": "Pharmacie Assafa",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "N° 197, Lot. Al Houda, Aït Melloul",
-          "telephone": "+212528245276",
-          "garde": "Jour",
-          "lat": 30.3316581,
-          "lng": -9.5068088,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "chifa",
-          "nom": "Pharmacie Chifa",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "Rue Tiznit",
-          "telephone": "+212528240586",
-          "garde": "Jour",
-          "lat": 30.3482799,
-          "lng": -9.5035092,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "elamal",
-          "nom": "Pharmacie El Amal",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "Hay Al Amal, à côté de la Mosquée El Amal (Aït Oujerar), Aït Melloul",
-          "telephone": "+212528242326",
-          "garde": "Jour",
-          "lat": 30.3534618,
-          "lng": -9.4940889,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        }
-      ]
-    },
     {
       "date": "2026-12-08",
       "pharmacies": [
@@ -152,6 +82,76 @@
     },
     {
       "date": "2026-12-09",
+      "pharmacies": [
+        {
+          "id": "agdal",
+          "nom": "Pharmacie Agdal",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "335 Hay Agdal 1 Rte Tiznit, En Face De La Mosquée Agdal",
+          "telephone": "+212528246754",
+          "garde": "Nuit",
+          "lat": 30.3387776,
+          "lng": -9.4999156,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        },
+        {
+          "id": "alhakim",
+          "nom": "Pharmacie Alhakim",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "Hay Lahrach bloc 4 n°90 rte. de Biougra, Aït Melloul",
+          "telephone": "+212528243703",
+          "garde": "Jour",
+          "lat": 30.3390856,
+          "lng": -9.495019,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "assafa",
+          "nom": "Pharmacie Assafa",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "197 lotiss. AlHouda, Aït Melloul",
+          "telephone": "+212528245276",
+          "garde": "Jour",
+          "lat": 30.3316581,
+          "lng": -9.5068088,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "chifa",
+          "nom": "Pharmacie Chifa",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "81 Rte Tiznit pont du Souss, Aït Melloul",
+          "telephone": "+212528240586",
+          "garde": "Jour",
+          "lat": 30.3482799,
+          "lng": -9.5035092,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "elamal",
+          "nom": "Pharmacie El Amal",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "Quartier Al Amal Av Oued Souss, A Coté De Mosquée El Amal",
+          "telephone": "+212528242326",
+          "garde": "Jour",
+          "lat": 30.3534618,
+          "lng": -9.4940889,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
       "pharmacies": [
         {
           "id": "agdal",
