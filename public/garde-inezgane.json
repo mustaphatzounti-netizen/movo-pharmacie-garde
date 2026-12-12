@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-12T13:30:37.389Z",
+  "genere_le": "2026-12-12T22:30:19.942Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-12",
@@ -136,7 +136,8 @@
           "telephone": "+212528838225",
           "garde": "Jour",
           "lat": 30.347496,
-          "lng": -9.545282
+          "lng": -9.545282,
+          "officiel": true
         },
         {
           "id": "conseil",
@@ -147,7 +148,8 @@
           "telephone": "+212528834797",
           "garde": "Jour",
           "lat": 30.35409,
-          "lng": -9.55957
+          "lng": -9.55957,
+          "officiel": true
         },
         {
           "id": "hagounia",
@@ -157,8 +159,9 @@
           "adresse": "1 Av Mokhtar Essoussi Imm. Hagounia",
           "telephone": "+212528832161",
           "garde": "Jour",
-          "lat": 30.360067,
-          "lng": -9.528083
+          "lat": 30.360124,
+          "lng": -9.5282967,
+          "officiel": true
         },
         {
           "id": "jorf",
@@ -169,10 +172,16 @@
           "telephone": "+212528836313",
           "garde": "Nuit",
           "lat": 30.349083,
-          "lng": -9.537817
+          "lng": -9.537817,
+          "officiel": true
         }
       ]
     }
   ],
-  "planning": null
+  "planning": {
+    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+    "url": "https://www.facebook.com/gardagadir",
+    "du": "2026-12-12",
+    "au": "2026-12-19"
+  }
 }
