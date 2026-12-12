@@ -1,85 +1,15 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-12-11T12:30:34.020Z",
+  "genere_le": "2026-12-12T05:00:37.434Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-11",
+  "aujourdhui": "2026-12-12",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone/ait-melloul/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-ait-melloul.html"
   ],
   "jours": [
-    {
-      "date": "2026-12-09",
-      "pharmacies": [
-        {
-          "id": "agdal",
-          "nom": "Pharmacie Agdal",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "335 Hay Agdal 1 Rte Tiznit, En Face De La Mosquée Agdal",
-          "telephone": "+212528246754",
-          "garde": "Nuit",
-          "lat": 30.3387776,
-          "lng": -9.4999156,
-          "horaires": "22h00–9h00",
-          "officiel": true
-        },
-        {
-          "id": "alhakim",
-          "nom": "Pharmacie Alhakim",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "Hay Lahrach bloc 4 n°90 rte. de Biougra, Aït Melloul",
-          "telephone": "+212528243703",
-          "garde": "Jour",
-          "lat": 30.3390856,
-          "lng": -9.495019,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "assafa",
-          "nom": "Pharmacie Assafa",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "197 lotiss. AlHouda, Aït Melloul",
-          "telephone": "+212528245276",
-          "garde": "Jour",
-          "lat": 30.3316581,
-          "lng": -9.5068088,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "chifa",
-          "nom": "Pharmacie Chifa",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "81 Rte Tiznit pont du Souss, Aït Melloul",
-          "telephone": "+212528240586",
-          "garde": "Jour",
-          "lat": 30.3482799,
-          "lng": -9.5035092,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "elamal",
-          "nom": "Pharmacie El Amal",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "Quartier Al Amal Av Oued Souss, A Coté De Mosquée El Amal",
-          "telephone": "+212528242326",
-          "garde": "Jour",
-          "lat": 30.3534618,
-          "lng": -9.4940889,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        }
-      ]
-    },
     {
       "date": "2026-12-10",
       "pharmacies": [
@@ -219,12 +149,56 @@
           "officiel": true
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "pharmacies": [
+        {
+          "id": "agdal",
+          "nom": "Pharmacie Agdal",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "335 Hay Agdal 1 Rte Tiznit, En Face De La Mosquée Agdal",
+          "telephone": "+212528246754",
+          "garde": "Nuit",
+          "lat": 30.3387776,
+          "lng": -9.4999156
+        },
+        {
+          "id": "alhakim",
+          "nom": "Pharmacie Alhakim",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "Hay Lahrach bloc 4 n°90 rte. de Biougra, Aït Melloul",
+          "telephone": "+212528243703",
+          "garde": "Jour",
+          "lat": 30.3390856,
+          "lng": -9.495019
+        },
+        {
+          "id": "assafa",
+          "nom": "Pharmacie Assafa",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "197 lotiss. AlHouda, Aït Melloul",
+          "telephone": "+212528245276",
+          "garde": "Jour",
+          "lat": 30.3316581,
+          "lng": -9.5068088
+        },
+        {
+          "id": "chifa",
+          "nom": "Pharmacie Chifa",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "81 Rte Tiznit pont du Souss, Aït Melloul",
+          "telephone": "+212528240586",
+          "garde": "Jour",
+          "lat": 30.3482799,
+          "lng": -9.5035092
+        }
+      ]
     }
   ],
-  "planning": {
-    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
-    "url": "https://www.facebook.com/gardagadir",
-    "du": "2026-12-05",
-    "au": "2026-12-12"
-  }
+  "planning": null
 }

@@ -1,165 +1,16 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2026-12-11T12:30:29.766Z",
+  "genere_le": "2026-12-12T05:00:32.747Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-11",
+  "aujourdhui": "2026-12-12",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone-jour/agadir/1/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-agadir.html",
     "https://lematin.ma/pharmacie-garde/agadir/jour/agadir"
   ],
   "jours": [
-    {
-      "date": "2026-12-09",
-      "pharmacies": [
-        {
-          "id": "adlouni",
-          "nom": "Pharmacie Adlouni",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "hay Al Houda bloc K n°370, Agadir",
-          "telephone": "+212528321112",
-          "garde": "24h/24",
-          "lat": 30.3924369,
-          "lng": -9.5409375,
-          "officiel": true,
-          "secteur": "Al Houda"
-        },
-        {
-          "id": "aitsouss",
-          "nom": "Pharmacie Ait Souss",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "N°2934, A L'entrée Hay Mohammadi (Continuité Quartier Erac), 1er Rondpoint À Droite",
-          "telephone": "+212528292576",
-          "garde": "24h/24",
-          "lat": 30.4289826,
-          "lng": -9.5536557,
-          "officiel": true,
-          "secteur": "Hay Mohammadi"
-        },
-        {
-          "id": "almansoureddahbi",
-          "nom": "Pharmacie AlMansour Eddahbi",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "61 bd Mansour Eddahbi cité Dakhla, Agadir",
-          "telephone": "+212528220145",
-          "garde": "24h/24",
-          "lat": 30.414183,
-          "lng": -9.5512,
-          "officiel": true,
-          "secteur": "Dakhla"
-        },
-        {
-          "id": "almanzah",
-          "nom": "Pharmacie AlManzah",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "Bd Cheikh Saadi Ang. Av Des Far, Entrée Charaf - Aswak Salam Et Belvie Talborjt",
-          "telephone": "+212528844443",
-          "garde": "24h/24",
-          "lat": 30.4272087,
-          "lng": -9.5928347,
-          "officiel": true,
-          "secteur": ""
-        },
-        {
-          "id": "annasr",
-          "nom": "Pharmacie Annasr",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "102 bd Mohamed Belhassan El Ouazzani Khiam II, Agadir",
-          "telephone": "+212528220307",
-          "garde": "24h/24",
-          "lat": 30.419685,
-          "lng": -9.5644887,
-          "officiel": true,
-          "secteur": "Khiam"
-        },
-        {
-          "id": "bensergao",
-          "nom": "Pharmacie Bensergao",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "50, Hay Bensergao, Bloc 1, Rte Principale, En Face Salle Des Fêtes Al Firdaous",
-          "telephone": "+212528280677",
-          "garde": "24h/24",
-          "lat": 30.3849705,
-          "lng": -9.5713955,
-          "officiel": true,
-          "secteur": "Bensergao"
-        },
-        {
-          "id": "biranzarane",
-          "nom": "Pharmacie Bir Anzarane",
-          "zone": "Tikiouine",
-          "quartier": "",
-          "adresse": "Bloc 12, N° 10, Quartier Bir Anzarane",
-          "telephone": "+212528290919",
-          "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "officiel": true,
-          "secteur": ""
-        },
-        {
-          "id": "chellaoui",
-          "nom": "Pharmacie Chellaoui",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "Pl. Des Taxis, Q.i., En Face Cinéma Salam, El Batoire",
-          "telephone": "+212528820552",
-          "garde": "24h/24",
-          "lat": 30.4107661,
-          "lng": -9.5890907,
-          "officiel": true,
-          "secteur": "Quartier industriel"
-        },
-        {
-          "id": "erraji",
-          "nom": "Pharmacie Erraji",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "12 bd Aboujihad cité AlMassira, Agadir",
-          "telephone": "+212528236273",
-          "garde": "24h/24",
-          "lat": 30.4121512,
-          "lng": -9.5711195,
-          "officiel": true,
-          "secteur": "Al Massira"
-        },
-        {
-          "id": "lecorailsalam",
-          "nom": "Pharmacie le Corail Salam",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "hay Essalam rue 914 n°554, Agadir",
-          "telephone": "+212528228866",
-          "garde": "24h/24",
-          "lat": 30.41645,
-          "lng": -9.552167,
-          "officiel": true,
-          "secteur": "Hay Salam"
-        },
-        {
-          "id": "nouvelleadrar",
-          "nom": "Pharmacie Nouvelle Adrar",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "1183 quartier Adrar - Autre ville rue 9 bloc 2, Agadir",
-          "telephone": "+212528266933",
-          "garde": "24h/24",
-          "lat": 30.3931213,
-          "lng": -9.5024647,
-          "officiel": true,
-          "secteur": "Adrar"
-        }
-      ],
-      "a_confirmer": []
-    },
     {
       "date": "2026-12-10",
       "pharmacies": [
@@ -457,12 +308,296 @@
         }
       ],
       "a_confirmer": []
+    },
+    {
+      "date": "2026-12-12",
+      "pharmacies": [
+        {
+          "id": "adlouni",
+          "nom": "Pharmacie Adlouni",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Al Houda bloc K n°370, Agadir",
+          "telephone": "+212528321112",
+          "garde": "24h/24",
+          "lat": 30.3924369,
+          "lng": -9.5409375,
+          "secteur": "Al Houda"
+        },
+        {
+          "id": "aitsouss",
+          "nom": "Pharmacie Ait Souss",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "N°2934, A L'entrée Hay Mohammadi (Continuité Quartier Erac), 1er Rondpoint À Droite",
+          "telephone": "+212528292576",
+          "garde": "24h/24",
+          "lat": 30.4289826,
+          "lng": -9.5536557,
+          "secteur": "Hay Mohammadi"
+        },
+        {
+          "id": "almansoureddahbi",
+          "nom": "Pharmacie AlMansour Eddahbi",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "61 bd Mansour Eddahbi cité Dakhla, Agadir",
+          "telephone": "+212528220145",
+          "garde": "24h/24",
+          "lat": 30.414183,
+          "lng": -9.5512,
+          "secteur": "Dakhla"
+        },
+        {
+          "id": "almanzah",
+          "nom": "Pharmacie AlManzah",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Bd Cheikh Saadi Ang. Av Des Far, Entrée Charaf - Aswak Salam Et Belvie Talborjt",
+          "telephone": "+212528844443",
+          "garde": "24h/24",
+          "lat": 30.4272087,
+          "lng": -9.5928347,
+          "secteur": ""
+        },
+        {
+          "id": "annasr",
+          "nom": "Pharmacie Annasr",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "102 bd Mohamed Belhassan El Ouazzani Khiam II, Agadir",
+          "telephone": "+212528220307",
+          "garde": "24h/24",
+          "lat": 30.419685,
+          "lng": -9.5644887,
+          "secteur": "Khiam"
+        },
+        {
+          "id": "bensergao",
+          "nom": "Pharmacie Bensergao",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "50, Hay Bensergao, Bloc 1, Rte Principale, En Face Salle Des Fêtes Al Firdaous",
+          "telephone": "+212528280677",
+          "garde": "24h/24",
+          "lat": 30.3849705,
+          "lng": -9.5713955,
+          "secteur": "Bensergao"
+        },
+        {
+          "id": "cadibendriss",
+          "nom": "Pharmacie Cadi Ben Driss",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Dakhla AL Fiddia I, Agadir",
+          "telephone": "+212528233939",
+          "garde": "24h/24",
+          "lat": 30.414633,
+          "lng": -9.563717,
+          "secteur": "Dakhla"
+        },
+        {
+          "id": "chellaoui",
+          "nom": "Pharmacie Chellaoui",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Pl. Des Taxis, Q.i., En Face Cinéma Salam, El Batoire",
+          "telephone": "+212528820552",
+          "garde": "24h/24",
+          "lat": 30.4107661,
+          "lng": -9.5890907,
+          "secteur": "Quartier industriel"
+        },
+        {
+          "id": "elwafa",
+          "nom": "Pharmacie El Wafa",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "25 X bd Abderrahim Bouabid cité El Wafa, Agadir",
+          "telephone": "+212528225946",
+          "garde": "24h/24",
+          "lat": 30.422567,
+          "lng": -9.557867,
+          "secteur": ""
+        },
+        {
+          "id": "erraji",
+          "nom": "Pharmacie Erraji",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "12 bd Aboujihad cité AlMassira, Agadir",
+          "telephone": "+212528236273",
+          "garde": "24h/24",
+          "lat": 30.4121512,
+          "lng": -9.5711195,
+          "secteur": "Al Massira"
+        },
+        {
+          "id": "iqbal",
+          "nom": "Pharmacie Iqbal",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "bd Mohamed Iqbal Amsernat, Agadir",
+          "telephone": null,
+          "garde": "24h/24",
+          "lat": 30.416133,
+          "lng": -9.575783,
+          "secteur": ""
+        },
+        {
+          "id": "jawhara",
+          "nom": "Pharmacie Jawhara",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Mohammadi résid. Islane, Agadir",
+          "telephone": "+212528210825",
+          "garde": "24h/24",
+          "lat": 30.430985,
+          "lng": -9.560989,
+          "secteur": "Hay Mohammadi"
+        },
+        {
+          "id": "lecorailsalam",
+          "nom": "Pharmacie le Corail Salam",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Essalam rue 914 n°554, Agadir",
+          "telephone": "+212528228866",
+          "garde": "24h/24",
+          "lat": 30.41645,
+          "lng": -9.552167,
+          "secteur": "Hay Salam"
+        },
+        {
+          "id": "nouvelleadrar",
+          "nom": "Pharmacie Nouvelle Adrar",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "1183 quartier Adrar - Autre ville rue 9 bloc 2, Agadir",
+          "telephone": "+212528266933",
+          "garde": "24h/24",
+          "lat": 30.3931213,
+          "lng": -9.5024647,
+          "secteur": "Adrar"
+        },
+        {
+          "id": "valtur",
+          "nom": "Pharmacie Valtur",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "1 Secteur Touristique et Balnéaire Hôtel Valtur, Agadir",
+          "telephone": "+212528822132",
+          "garde": "24h/24",
+          "lat": 30.4072,
+          "lng": -9.597517,
+          "secteur": ""
+        },
+        {
+          "id": "zhor",
+          "nom": "Pharmacie Zhor",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "4 X bd Moulay Youssef bloc 10 Ihchach C.p.h, Agadir",
+          "telephone": "+212528843778",
+          "garde": "24h/24",
+          "lat": 30.427,
+          "lng": -9.584367,
+          "secteur": "Ihchach"
+        }
+      ],
+      "a_confirmer": [
+        {
+          "id": "adouz",
+          "nom": "Pharmacie Adouz",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Essalam imm. Bicha cplxe Azrou, Agadir",
+          "telephone": "+212528211874",
+          "garde": "24h/24",
+          "lat": 30.396537,
+          "lng": -9.54973,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Hay Salam"
+        },
+        {
+          "id": "alakhawayne",
+          "nom": "Pharmacie Al Akhawayne",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "quartier Adrar n° parcelle 2034 Tikiouine, Agadir",
+          "telephone": "+212528262177",
+          "garde": "24h/24",
+          "lat": 30.389796,
+          "lng": -9.50058,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": ""
+        },
+        {
+          "id": "ayour",
+          "nom": "Pharmacie Ayour",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Lot.61 secteur A AlHouda, Agadir",
+          "telephone": "+212528321549",
+          "garde": "24h/24",
+          "lat": 30.398683,
+          "lng": -9.530883,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Al Houda"
+        },
+        {
+          "id": "quartiermilitaire",
+          "nom": "Pharmacie du Quartier Militaire",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Bensergao n°8 cité Al Anwar (Wifaq), Agadir",
+          "telephone": "+212528283946",
+          "garde": "24h/24",
+          "lat": 30.38875,
+          "lng": -9.55705,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": ""
+        },
+        {
+          "id": "lasante",
+          "nom": "Pharmacie la Santé",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "6 z.i Anza hay ElAmal, Agadir",
+          "telephone": "+212528204060",
+          "garde": "24h/24",
+          "lat": 30.443633,
+          "lng": -9.652683,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Anza"
+        },
+        {
+          "id": "taddart",
+          "nom": "Pharmacie Taddart",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "av Ait Mly Taddart Anza, Agadir",
+          "telephone": "+212528204577",
+          "garde": "24h/24",
+          "lat": 30.4588,
+          "lng": -9.648717,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Anza"
+        }
+      ]
     }
   ],
-  "planning": {
-    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
-    "url": "https://www.facebook.com/gardagadir",
-    "du": "2026-12-05",
-    "au": "2026-12-12"
-  }
+  "planning": null
 }
