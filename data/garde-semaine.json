@@ -37,6 +37,37 @@
         "inezgane": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" },
         "ait-melloul": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" }
       }
+    },
+    {
+      "du": "2026-12-12",
+      "au": "2026-12-19",
+      "saisi_le": "2026-12-12",
+      "agadir": [
+        { "nom": "Pharmacie Valtur", "telephone": "0528822132", "adresse": "N° 1, Hôtel Valtur, secteur Touristique, Agadir" },
+        { "nom": "Pharmacie Zhor", "telephone": "0528843778", "adresse": "Bloc 10 C.P.H, à côté du Collège Prince Héritier" },
+        { "nom": "Pharmacie Iqbal", "telephone": "0525200370", "adresse": "Avenue Med Iqbal, à côté du Hamam Amsernat" },
+        { "nom": "Pharmacie Al Wafa", "telephone": "0528225946", "adresse": "Bd Abderrahim Bouaabid, cité El Wafa E.R.A.C, près de CTM et Pulman" },
+        { "nom": "Pharmacie Cadi Ben Driss", "telephone": "0528233939", "adresse": "Al Fiddia 1, Dakhla, derrière la gare routière" },
+        { "nom": "Pharmacie Jawhara", "telephone": "0528210825", "adresse": "Hay Mohammadi, en face du lycée Al Majd (sur l'axe station Total - résidence Islane), pas loin de Hammam Taouss" },
+        { "nom": "Pharmacie Al Akhawayne", "telephone": "0528262177", "adresse": "Q. Adrar, n° parcelle 2034, Tikiouine Agadir" },
+        { "nom": "Pharmacie du Quartier Militaire", "telephone": "0528283946", "adresse": "N° 8 cité Anouar, lot Tifaque, route Salam" },
+        { "nom": "Pharmacie Adouz", "telephone": "0528211874", "adresse": "Cité Salam, Imm. Bicha, Complexe Azrou, près de Je Sakan N° 18-17 Tranche I" },
+        { "nom": "Pharmacie Ayour", "telephone": "0528321549", "adresse": "Lot. 61 Secteur A, Al Houda, Agadir" },
+        { "nom": "Pharmacie Masjid Assaka", "telephone": "0528290330", "adresse": "Bloc B, N° 104, Assaka, près de Masjid Assaka, Tikiouine", "zone": "Tikiouine" }
+      ],
+      "inezgane": [
+        { "nom": "Pharmacie Hagounia", "telephone": "0528832161", "adresse": "Avenue Mokhtar Soussi, Magasin n° 1", "garde": "Jour" },
+        { "nom": "Pharmacie Bouzgar", "telephone": "0528838225", "adresse": "Rue 640, N° 04, Bouzgar, Jorf, Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie Conseil", "telephone": "0528837263", "adresse": "Avenue Moulay Ali Charif, Taghzout 2 N° 16, Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie Jorf", "telephone": "0528836313", "adresse": "71 Route Principale de Jorf, Inezgane", "garde": "Nuit" }
+      ],
+      "ait-melloul": [
+        { "nom": "Pharmacie Nahda", "telephone": "0528241111", "adresse": "N° 13 Bloc C Rue 04, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Lmima", "telephone": "0528241818", "adresse": "Lot 59 Al Mousaoui, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Al Azhar", "telephone": "0528248318", "adresse": "Hay Chouhada, près de la Grande Mosquée, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Nour Al Imane", "telephone": "0528242434", "adresse": "426 Lot Essafa, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Grande Douar Laarab", "telephone": "0528240763", "adresse": "N° 92 Bis, Bloc 2, Douar Laarab", "garde": "Nuit" }
+      ]
     }
   ]
 }

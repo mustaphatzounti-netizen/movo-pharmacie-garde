@@ -19,6 +19,21 @@
     { "nom": "Pharmacie Alhakim", "telephone": "0528243703", "lat": 30.3390856, "lng": -9.495019, "verifie": "nom, à 15 m de Telecontact", "le": "2026-12-06" },
     { "nom": "Pharmacie Assafa", "telephone": "0528245276", "lat": 30.3316581, "lng": -9.5068088, "verifie": "nom (Essafaa), à 5 m de Telecontact", "le": "2026-12-06" },
     { "nom": "Pharmacie Chifa", "telephone": "0528240586", "lat": 30.3482799, "lng": -9.5035092, "verifie": "nom (Al Chifaa), à 25 m de Telecontact", "le": "2026-12-06" },
-    { "nom": "Pharmacie El Amal", "telephone": "0528242326", "lat": 30.3534618, "lng": -9.4940889, "verifie": "nom + à 60 m de la mosquée Hay El Amal (adresse du planning)", "le": "2026-12-06" }
+    { "nom": "Pharmacie El Amal", "telephone": "0528242326", "lat": 30.3534618, "lng": -9.4940889, "verifie": "nom + à 60 m de la mosquée Hay El Amal (adresse du planning)", "le": "2026-12-06" },
+    { "nom": "Pharmacie Valtur", "telephone": "0528822132", "lat": 30.4070225, "lng": -9.5975303, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Zhor", "telephone": "0528843778", "lat": 30.4271784, "lng": -9.5844544, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Iqbal", "telephone": "0525200370", "lat": 30.4161621, "lng": -9.5757866, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Al Wafa", "telephone": "0528225946", "lat": 30.4225873, "lng": -9.5577826, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Cadi Ben Driss", "telephone": "0528233939", "lat": 30.4144105, "lng": -9.5638099, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Al Akhawayne", "telephone": "0528262177", "lat": 30.3898262, "lng": -9.5006563, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Adouz", "telephone": "0528211874", "lat": 30.3965547, "lng": -9.5497102, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Ayour", "telephone": "0528321549", "lat": 30.3985701, "lng": -9.5308516, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Masjid Assaka", "telephone": "0528290330", "lat": 30.3810622, "lng": -9.5127971, "verifie": "nom (fiche sans téléphone) + à ~120 m du « Mossalla Assaka » sur Google Maps", "le": "2026-12-12" },
+    { "nom": "Pharmacie Hagounia", "telephone": "0528832161", "lat": 30.360124, "lng": -9.5282967, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Conseil", "telephone": "0528837263", "lat": 30.354231, "lng": -9.5591169, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Nahda", "telephone": "0528241111", "lat": 30.339614, "lng": -9.512821, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Lmima", "telephone": "0528241818", "lat": 30.3354931, "lng": -9.4954426, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Al Azhar", "telephone": "0528248318", "lat": 30.3484018, "lng": -9.4901269, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Nour Al Imane", "telephone": "0528242434", "lat": 30.3306266, "lng": -9.5098305, "verifie": "téléphone", "le": "2026-12-12" }
   ]
 }
