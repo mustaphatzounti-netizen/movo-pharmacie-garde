@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-16T11:00:38.315Z",
+  "genere_le": "2026-12-16T13:00:55.024Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-16",
@@ -124,11 +124,11 @@
           "nom": "Pharmacie Bouzgar",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Bouzgar rue 640 n°4, Inezgane",
+          "adresse": "Rue 640, N° 04, Bouzgar, Jorf, Inezgane",
           "telephone": "+212528838225",
           "garde": "Jour",
-          "lat": 30.347496,
-          "lng": -9.545282,
+          "lat": null,
+          "lng": null,
           "officiel": true
         },
         {
@@ -136,11 +136,11 @@
           "nom": "Pharmacie Conseil",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Avenue Moulay Ali Charif Taghzout 2 N° 16",
-          "telephone": "+212528834797",
+          "adresse": "Avenue Moulay Ali Charif, Taghzout 2 N° 16, Inezgane",
+          "telephone": "+212528837263",
           "garde": "Jour",
-          "lat": 30.35409,
-          "lng": -9.55957,
+          "lat": 30.354231,
+          "lng": -9.5591169,
           "officiel": true
         },
         {
@@ -148,7 +148,7 @@
           "nom": "Pharmacie Hagounia",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "1 Av Mokhtar Essoussi Imm. Hagounia",
+          "adresse": "Avenue Mokhtar Soussi, Magasin n° 1",
           "telephone": "+212528832161",
           "garde": "Jour",
           "lat": 30.360124,
@@ -160,11 +160,11 @@
           "nom": "Pharmacie Jorf",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "route pl de Jorf Derb Aliouat, Inezgane",
+          "adresse": "71 Route Principale de Jorf, Inezgane",
           "telephone": "+212528836313",
           "garde": "Nuit",
-          "lat": 30.349083,
-          "lng": -9.537817,
+          "lat": null,
+          "lng": null,
           "officiel": true
         }
       ]
