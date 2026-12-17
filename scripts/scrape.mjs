@@ -272,6 +272,37 @@ export async function lirePlanning(villeId, jour) {
   try { return semaineDuPlanning(JSON.parse(await readFile(PLANNING, 'utf8')), villeId, jour); } catch { return null; }
 }
 
+export async function lirePlanningComplet() {
+  try { return JSON.parse(await readFile(PLANNING, 'utf8')); } catch { return null; }
+}
+
+export function ajouterJours(jour, n) {
+  const d = new Date(jour + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+// Liste de DEMAIN, connue d'avance grâce au planning officiel de la semaine.
+// Sans elle, entre minuit et la première exécution du matin (vers 6 h), la page affichait
+// « La liste d'aujourd'hui n'est pas encore publiée », et Google l'a reprise dans son extrait.
+// Le premier passage du lendemain remplace cette entrée par la liste recoupée avec les annuaires.
+// - demain = fin de la semaine (samedi matin) : la garde de la semaine qui finit reste valable jusqu'à 9 h ;
+// - demain dans la même semaine : mêmes pharmacies officielles qu'aujourd'hui (avec leurs GPS et téléphones) ;
+// - demain dans une nouvelle semaine déjà saisie : la liste de cette semaine ;
+// - sinon (pas de planning) : rien n'est anticipé.
+export function jourAnticipe(planning, villeId, jour, pharmaciesDuJour, zoneDefaut) {
+  const demain = ajouterJours(jour, 1);
+  const semJour = semaineDuPlanning(planning, villeId, jour);
+  const semDemain = semaineDuPlanning(planning, villeId, demain);
+  const officielles = (pharmaciesDuJour || []).filter((p) => p.officiel);
+  let pharmacies = null;
+  if (semJour && demain === semJour.au) pharmacies = officielles;
+  else if (semJour && semDemain && semDemain.du === semJour.du) pharmacies = officielles;
+  else if (semDemain) pharmacies = avecPlanning({}, semDemain, zoneDefaut).pharmacies;
+  if (!pharmacies || !pharmacies.length) return null;
+  return { date: demain, pharmacies: pharmacies.map((p) => ({ ...p })) };
+}
+
 const chiffres9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
 const telIntl = (t) => { const c = chiffres9(t); return c.length === 9 ? '+212' + c : null; };
 
@@ -389,9 +420,18 @@ async function main() {
   const jours = (ancien.exemple ? [] : ancien.jours || []).filter((j) => j.date < jour).slice(-2);
   for (const p of [...pharmacies, ...aConfirmer]) p.secteur = secteur(p.adresse);
   jours.push({ date: jour, pharmacies, a_confirmer: aConfirmer });
+  const demain = jourAnticipe(await lirePlanningComplet(), 'agadir', jour, pharmacies, 'Agadir');
+  if (demain) {
+    appliquerPositions(demain.pharmacies, positions);
+    for (const p of demain.pharmacies) p.secteur = secteur(p.adresse);
+    jours.push({ date: demain.date, pharmacies: demain.pharmacies, a_confirmer: [], anticipe: true });
+    console.log(`Liste de demain (${demain.date}) écrite d'avance depuis le planning officiel : ${demain.pharmacies.length} pharmacies.`);
+  }
   const ancienJour = (ancien.jours || []).find((j) => j.date === jour);
   const avant = ancienJour ? JSON.stringify([ancienJour.pharmacies, ancienJour.a_confirmer || null]) : '';
-  if (avant === JSON.stringify([pharmacies, aConfirmer]) && !ancien.exemple && ancien.heure_bascule === '00:00') { console.log('Déjà à jour.'); return; }
+  const ancienDemain = (ancien.jours || []).find((j) => j.date === ajouterJours(jour, 1));
+  const demainInchange = JSON.stringify(ancienDemain ? ancienDemain.pharmacies : null) === JSON.stringify(demain ? demain.pharmacies : null);
+  if (avant === JSON.stringify([pharmacies, aConfirmer]) && demainInchange && !ancien.exemple && ancien.heure_bascule === '00:00') { console.log('Déjà à jour.'); return; }
 
   const sortie = {
     ville: 'Agadir', exemple: false, genere_le: new Date().toISOString(), fuseau: FUSEAU,

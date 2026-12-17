@@ -6,7 +6,7 @@
 // jamais inventée. Si une ville échoue, son fichier n'est pas modifié (la page garde la liste
 // précédente et affiche l'avertissement « liste d'hier »). Ce script ne touche pas à garde.json.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { parseTelecontact, parseAg, fusionnerPlusieurs, aujourdhui, lirePlanning, avecPlanning, lirePositions, appliquerPositions } from './scrape.mjs';
+import { parseTelecontact, parseAg, fusionnerPlusieurs, aujourdhui, lirePlanning, lirePlanningComplet, avecPlanning, jourAnticipe, ajouterJours, lirePositions, appliquerPositions } from './scrape.mjs';
 
 const FUSEAU = 'Africa/Casablanca';
 
@@ -32,9 +32,11 @@ async function telecharger(url) {
 }
 
 // Construit le contenu du fichier JSON d'une ville (même format que public/garde.json).
-export function construireSortie(v, jour, pharmacies, ancien, maintenant = new Date(), semaine = null) {
+// `demain` (facultatif) = liste de demain écrite d'avance depuis le planning officiel (voir jourAnticipe).
+export function construireSortie(v, jour, pharmacies, ancien, maintenant = new Date(), semaine = null, demain = null) {
   const jours = (ancien.jours || []).filter((j) => j.date < jour).slice(-2);
   jours.push({ date: jour, pharmacies: pharmacies.map((p) => ({ ...p, zone: v.ville })) });
+  if (demain) jours.push({ date: demain.date, pharmacies: demain.pharmacies.map((p) => ({ ...p, zone: v.ville })), anticipe: true });
   return {
     ville: v.ville, exemple: false, genere_le: maintenant.toISOString(), fuseau: FUSEAU,
     heure_bascule: '00:00', aujourdhui: jour,
@@ -66,15 +68,22 @@ async function traiterVille(v, jour) {
     console.log(`[${v.id}] Annuaires insuffisants : planning officiel de la semaine seul.`);
   }
   const { pharmacies, notes } = avecPlanning(fusion.erreurs.length ? {} : fusion, semaine, v.ville);
-  notes.push(...appliquerPositions(pharmacies, await lirePositions()));
+  const positions = await lirePositions();
+  notes.push(...appliquerPositions(pharmacies, positions));
   notes.forEach((n) => console.log(`::notice::[${v.id}] ${n}`));
+  const demain = jourAnticipe(await lirePlanningComplet(), v.id, jour, pharmacies, v.ville);
+  if (demain) {
+    appliquerPositions(demain.pharmacies, positions);
+    console.log(`[${v.id}] Liste de demain (${demain.date}) écrite d'avance depuis le planning officiel : ${demain.pharmacies.length} pharmacies.`);
+  }
 
   const fichier = new URL(`../public/garde-${v.id}.json`, import.meta.url);
   let ancien = { jours: [] };
   try { ancien = JSON.parse(await readFile(fichier, 'utf8')); } catch {}
-  const avant = JSON.stringify((ancien.jours || []).find((j) => j.date === jour)?.pharmacies);
-  const sortie = construireSortie(v, jour, pharmacies, ancien, new Date(), semaine);
-  if (avant === JSON.stringify(sortie.jours[sortie.jours.length - 1].pharmacies)) {
+  const versJson = (date, liste) => JSON.stringify((liste || []).find((j) => j.date === date)?.pharmacies);
+  const sortie = construireSortie(v, jour, pharmacies, ancien, new Date(), semaine, demain);
+  const lendemain = ajouterJours(jour, 1);
+  if (versJson(jour, ancien.jours) === versJson(jour, sortie.jours) && versJson(lendemain, ancien.jours) === versJson(lendemain, sortie.jours)) {
     console.log(`[${v.id}] Déjà à jour.`);
     return true;
   }

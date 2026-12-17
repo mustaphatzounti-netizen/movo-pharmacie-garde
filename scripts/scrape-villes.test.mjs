@@ -40,6 +40,18 @@ test('le fichier de la ville garde 2 jours précédents et met la ville comme zo
   assert.equal(s.heure_bascule, '00:00');
 });
 
+test('le fichier de la ville ajoute la liste de demain écrite d\'avance', () => {
+  const v = VILLES.find((x) => x.id === 'ait-melloul');
+  const demain = { date: '2026-11-16', pharmacies: [{ id: 'delta', nom: 'Pharmacie Delta', zone: 'Agadir', garde: 'Nuit' }] };
+  const s = construireSortie(v, '2026-11-15', [{ id: 'delta', nom: 'Pharmacie Delta', zone: 'Agadir' }], { jours: [] }, new Date('2026-11-15T06:00:00Z'), null, demain);
+  assert.deepEqual(s.jours.map((j) => j.date), ['2026-11-15', '2026-11-16']);
+  assert.equal(s.jours[1].anticipe, true);
+  assert.equal(s.jours[1].pharmacies[0].zone, 'Aït Melloul');
+  const s2 = construireSortie(v, '2026-11-16', [], s, new Date('2026-11-16T06:00:00Z'));
+  assert.deepEqual(s2.jours.map((j) => j.date), ['2026-11-15', '2026-11-16'], 'le lendemain, l\'entrée anticipée est remplacée');
+  assert.equal(s2.jours[1].anticipe, undefined);
+});
+
 test('même pharmacie reconnue malgré les lettres cyrilliques et le « de »', async () => {
   const { cle } = await import('./scrape.mjs');
   assert.equal(cle('Pharmacie AL OUMАНАТЕ'), cle('Pharmacie Al Oumahate'));

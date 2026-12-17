@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur, semaineDuPlanning, avecPlanning, appliquerPositions } from './scrape.mjs';
+import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur, semaineDuPlanning, avecPlanning, appliquerPositions, jourAnticipe, ajouterJours } from './scrape.mjs';
 
 const TC = `<html><body><p>Gardes du mercredi 19 octobre 2026</p>
 <article class="pharma-carte">
@@ -227,6 +227,45 @@ test('planning officiel : garde et horaires des villes', () => {
   const r = avecPlanning({ pharmacies: [{ nom: 'Pharmacie Delta', telephone: '+212528444444', garde: 'Jour' }] }, s, 'Aït Melloul');
   assert.equal(r.pharmacies[0].garde, 'Nuit', 'le planning officiel fait foi');
   assert.equal(r.pharmacies[0].horaires, '22h00–9h00');
+});
+
+test('liste de demain écrite d\'avance : même semaine = mêmes pharmacies officielles (GPS gardé)', () => {
+  const s = semaineDuPlanning(PLANNING, 'agadir', '2026-12-06');
+  const { pharmacies } = avecPlanning({
+    pharmacies: [
+      { nom: 'Pharmacie Alpha (TC)', telephone: '+212528111111', garde: '24h/24', lat: 30.4, lng: -9.5, zone: 'Agadir' },
+      { nom: 'Pharmacie Omega', telephone: '+212528999999', garde: '24h/24', zone: 'Agadir' },
+    ],
+  }, s, 'Agadir');
+  const d = jourAnticipe(PLANNING, 'agadir', '2026-12-06', pharmacies, 'Agadir');
+  assert.equal(d.date, '2026-12-07');
+  assert.deepEqual(d.pharmacies.map((p) => p.nom).sort(), ['Pharmacie Alpha (TC)', 'Pharmacie Beta', 'Pharmacie Gamma Nouvelle']);
+  assert.ok(!d.pharmacies.some((p) => p.nom === 'Pharmacie Omega'), 'hors planning (annuaires du jour seulement) : pas anticipée');
+  assert.equal(d.pharmacies.find((p) => p.nom === 'Pharmacie Alpha (TC)').lat, 30.4);
+  d.pharmacies[0].nom = 'modifiée';
+  assert.notEqual(pharmacies[0].nom, 'modifiée', 'copie, la liste du jour n\'est pas touchée');
+});
+
+test('liste de demain : samedi matin = semaine qui finit (valable jusqu\'à 9 h)', () => {
+  const s = semaineDuPlanning(PLANNING, 'agadir', '2026-12-11');
+  const { pharmacies } = avecPlanning({}, s, 'Agadir');
+  const d = jourAnticipe(PLANNING, 'agadir', '2026-12-11', pharmacies, 'Agadir');
+  assert.equal(d.date, '2026-12-12');
+  assert.equal(d.pharmacies.length, 3);
+});
+
+test('liste de demain : nouvelle semaine déjà saisie, ou rien sans planning', () => {
+  const p2 = { ...PLANNING, semaines: [{ du: '2026-12-12', au: '2026-12-19', agadir: [{ nom: 'Pharmacie Zeta', telephone: '0528777777' }] }] };
+  const d = jourAnticipe(p2, 'agadir', '2026-12-11', [], 'Agadir');
+  assert.deepEqual(d.pharmacies.map((p) => p.nom), ['Pharmacie Zeta']);
+  assert.equal(jourAnticipe(PLANNING, 'agadir', '2026-12-12', [], 'Agadir'), null, 'aucune semaine saisie');
+  assert.equal(jourAnticipe(null, 'agadir', '2026-12-06', [], 'Agadir'), null);
+  assert.equal(jourAnticipe(PLANNING, 'inezgane', '2026-12-06', [], 'Inezgane'), null, 'ville absente du planning');
+});
+
+test('ajouterJours : passe les fins de mois et d\'année', () => {
+  assert.equal(ajouterJours('2026-12-31', 1), '2027-01-01');
+  assert.equal(ajouterJours('2026-11-30', 1), '2026-12-01');
 });
 
 test('sans planning : rien ne change', () => {

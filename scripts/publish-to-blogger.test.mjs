@@ -54,6 +54,26 @@ test('liste de la veille en secours : pas de section à confirmer', () => {
   assert.ok(!html.includes('class="pg-ac"'));
 });
 
+test('à minuit, la liste écrite d\'avance la veille est affichée sans « pas encore publiée »', () => {
+  const d = donnees(AUJ);
+  d.jours[0].anticipe = true;
+  d.jours[0].a_confirmer = [];
+  d.jours.unshift({ date: new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'Africa/Casablanca' }), pharmacies: [] });
+  const html = P.render(d);
+  assert.ok(!html.includes("garde d'hier"));
+  assert.ok(!html.includes('pas encore publiée'));
+  assert.match(html, /Pharmacie A/);
+});
+
+test('l\'entrée de demain ne remplace pas la liste du jour', () => {
+  const d = donnees(AUJ);
+  const demain = new Date(Date.now() + 864e5).toLocaleDateString('en-CA', { timeZone: 'Africa/Casablanca' });
+  d.jours.push({ date: demain, anticipe: true, a_confirmer: [], pharmacies: [{ nom: 'Pharmacie Demain', zone: 'Agadir', quartier: '', adresse: '', telephone: '+212500000009', garde: '24h/24', lat: null, lng: null, secteur: '' }] });
+  const html = P.render(d);
+  assert.match(html, /Pharmacie A/);
+  assert.ok(!html.includes('Pharmacie Demain'));
+});
+
 test('offre de livraison au-dessus de la liste, sans prix ni délai', () => {
   const html = P.render(donnees(AUJ));
   const i = html.indexOf('class="pg-livraison"'), j = html.indexOf('class="pg-resultats"');
