@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-18T05:00:33.955Z",
+  "genere_le": "2026-12-18T05:37:52.221Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-18",
@@ -124,11 +124,11 @@
           "nom": "Pharmacie Bouzgar",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Rue 640, N° 04, Bouzgar, Jorf, Inezgane",
+          "adresse": "Bouzgar rue 640 n°4, Inezgane",
           "telephone": "+212528838225",
           "garde": "Jour",
-          "lat": null,
-          "lng": null,
+          "lat": 30.347496,
+          "lng": -9.545282,
           "officiel": true
         },
         {
@@ -136,11 +136,11 @@
           "nom": "Pharmacie Conseil",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Avenue Moulay Ali Charif, Taghzout 2 N° 16, Inezgane",
-          "telephone": "+212528837263",
+          "adresse": "Avenue Moulay Ali Charif Taghzout 2 N° 16",
+          "telephone": "+212528834797",
           "garde": "Jour",
-          "lat": 30.354231,
-          "lng": -9.5591169,
+          "lat": 30.35409,
+          "lng": -9.55957,
           "officiel": true
         },
         {
@@ -148,7 +148,7 @@
           "nom": "Pharmacie Hagounia",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Avenue Mokhtar Soussi, Magasin n° 1",
+          "adresse": "1 Av Mokhtar Essoussi Imm. Hagounia",
           "telephone": "+212528832161",
           "garde": "Jour",
           "lat": 30.360124,
@@ -160,11 +160,11 @@
           "nom": "Pharmacie Jorf",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "71 Route Principale de Jorf, Inezgane",
+          "adresse": "route pl de Jorf Derb Aliouat, Inezgane",
           "telephone": "+212528836313",
           "garde": "Nuit",
-          "lat": null,
-          "lng": null,
+          "lat": 30.349083,
+          "lng": -9.537817,
           "officiel": true
         }
       ]
@@ -177,11 +177,11 @@
           "nom": "Pharmacie Bouzgar",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Rue 640, N° 04, Bouzgar, Jorf, Inezgane",
+          "adresse": "Bouzgar rue 640 n°4, Inezgane",
           "telephone": "+212528838225",
           "garde": "Jour",
-          "lat": null,
-          "lng": null,
+          "lat": 30.347496,
+          "lng": -9.545282,
           "officiel": true
         },
         {
@@ -189,11 +189,11 @@
           "nom": "Pharmacie Conseil",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Avenue Moulay Ali Charif, Taghzout 2 N° 16, Inezgane",
-          "telephone": "+212528837263",
+          "adresse": "Avenue Moulay Ali Charif Taghzout 2 N° 16",
+          "telephone": "+212528834797",
           "garde": "Jour",
-          "lat": 30.354231,
-          "lng": -9.5591169,
+          "lat": 30.35409,
+          "lng": -9.55957,
           "officiel": true
         },
         {
@@ -201,7 +201,7 @@
           "nom": "Pharmacie Hagounia",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Avenue Mokhtar Soussi, Magasin n° 1",
+          "adresse": "1 Av Mokhtar Essoussi Imm. Hagounia",
           "telephone": "+212528832161",
           "garde": "Jour",
           "lat": 30.360124,
@@ -213,11 +213,11 @@
           "nom": "Pharmacie Jorf",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "71 Route Principale de Jorf, Inezgane",
+          "adresse": "route pl de Jorf Derb Aliouat, Inezgane",
           "telephone": "+212528836313",
           "garde": "Nuit",
-          "lat": null,
-          "lng": null,
+          "lat": 30.349083,
+          "lng": -9.537817,
           "officiel": true
         }
       ],
