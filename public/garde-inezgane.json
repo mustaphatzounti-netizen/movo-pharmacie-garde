@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-19T05:00:38.586Z",
+  "genere_le": "2026-12-19T13:00:39.885Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-19",
@@ -120,37 +120,15 @@
       "date": "2026-12-19",
       "pharmacies": [
         {
-          "id": "bouzgar",
-          "nom": "Pharmacie Bouzgar",
+          "id": "assais",
+          "nom": "Pharmacie Assaïs",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Bouzgar rue 640 n°4, Inezgane",
-          "telephone": "+212528838225",
-          "garde": "Jour",
-          "lat": 30.347496,
-          "lng": -9.545282
-        },
-        {
-          "id": "conseil",
-          "nom": "Pharmacie Conseil",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Avenue Moulay Ali Charif Taghzout 2 N° 16",
-          "telephone": "+212528834797",
-          "garde": "Jour",
-          "lat": 30.35409,
-          "lng": -9.55957
-        },
-        {
-          "id": "hagounia",
-          "nom": "Pharmacie Hagounia",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "1 Av Mokhtar Essoussi Imm. Hagounia",
-          "telephone": "+212528832161",
-          "garde": "Jour",
-          "lat": 30.360124,
-          "lng": -9.5282967
+          "adresse": "12 rue Chtouka place Assaïs, Inezgane",
+          "telephone": "+212528333683",
+          "garde": "Nuit",
+          "lat": 30.355467,
+          "lng": -9.535167
         },
         {
           "id": "jorf",
@@ -159,9 +137,31 @@
           "quartier": "",
           "adresse": "route pl de Jorf Derb Aliouat, Inezgane",
           "telephone": "+212528836313",
-          "garde": "Nuit",
+          "garde": "Jour",
           "lat": 30.349083,
           "lng": -9.537817
+        },
+        {
+          "id": "populaire",
+          "nom": "Pharmacie populaire",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "132 Rue Ksima, Inezgane",
+          "telephone": "+212528834927",
+          "garde": "Jour",
+          "lat": 30.356983,
+          "lng": -9.536117
+        },
+        {
+          "id": "rahalbenahmed",
+          "nom": "Pharmacie Rahal Ben Ahmed",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "103, Lot Amlal, En Face Lycée Rahal Ben Ahmed",
+          "telephone": "+212528836747",
+          "garde": "Jour",
+          "lat": 30.358642,
+          "lng": -9.545815
         }
       ]
     }
