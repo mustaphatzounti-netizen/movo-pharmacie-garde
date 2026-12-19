@@ -1,68 +1,15 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-18T13:01:42.801Z",
+  "genere_le": "2026-12-19T05:00:38.586Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-18",
+  "aujourdhui": "2026-12-19",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone/inezgane/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-inezgane.html"
   ],
   "jours": [
-    {
-      "date": "2026-12-16",
-      "pharmacies": [
-        {
-          "id": "bouzgar",
-          "nom": "Pharmacie Bouzgar",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Bouzgar rue 640 n°4, Inezgane",
-          "telephone": "+212528838225",
-          "garde": "Jour",
-          "lat": 30.347496,
-          "lng": -9.545282,
-          "officiel": true
-        },
-        {
-          "id": "conseil",
-          "nom": "Pharmacie Conseil",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Avenue Moulay Ali Charif Taghzout 2 N° 16",
-          "telephone": "+212528834797",
-          "garde": "Jour",
-          "lat": 30.35409,
-          "lng": -9.55957,
-          "officiel": true
-        },
-        {
-          "id": "hagounia",
-          "nom": "Pharmacie Hagounia",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "1 Av Mokhtar Essoussi Imm. Hagounia",
-          "telephone": "+212528832161",
-          "garde": "Jour",
-          "lat": 30.360124,
-          "lng": -9.5282967,
-          "officiel": true
-        },
-        {
-          "id": "jorf",
-          "nom": "Pharmacie Jorf",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "route pl de Jorf Derb Aliouat, Inezgane",
-          "telephone": "+212528836313",
-          "garde": "Nuit",
-          "lat": 30.349083,
-          "lng": -9.537817,
-          "officiel": true
-        }
-      ]
-    },
     {
       "date": "2026-12-17",
       "pharmacies": [
@@ -181,8 +128,7 @@
           "telephone": "+212528838225",
           "garde": "Jour",
           "lat": 30.347496,
-          "lng": -9.545282,
-          "officiel": true
+          "lng": -9.545282
         },
         {
           "id": "conseil",
@@ -193,8 +139,7 @@
           "telephone": "+212528834797",
           "garde": "Jour",
           "lat": 30.35409,
-          "lng": -9.55957,
-          "officiel": true
+          "lng": -9.55957
         },
         {
           "id": "hagounia",
@@ -205,8 +150,7 @@
           "telephone": "+212528832161",
           "garde": "Jour",
           "lat": 30.360124,
-          "lng": -9.5282967,
-          "officiel": true
+          "lng": -9.5282967
         },
         {
           "id": "jorf",
@@ -217,17 +161,10 @@
           "telephone": "+212528836313",
           "garde": "Nuit",
           "lat": 30.349083,
-          "lng": -9.537817,
-          "officiel": true
+          "lng": -9.537817
         }
-      ],
-      "anticipe": true
+      ]
     }
   ],
-  "planning": {
-    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
-    "url": "https://www.facebook.com/gardagadir",
-    "du": "2026-12-12",
-    "au": "2026-12-19"
-  }
+  "planning": null
 }
