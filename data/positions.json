@@ -34,6 +34,25 @@
     { "nom": "Pharmacie Nahda", "telephone": "0528241111", "lat": 30.339614, "lng": -9.512821, "verifie": "téléphone", "le": "2026-12-12" },
     { "nom": "Pharmacie Lmima", "telephone": "0528241818", "lat": 30.3354931, "lng": -9.4954426, "verifie": "téléphone", "le": "2026-12-12" },
     { "nom": "Pharmacie Al Azhar", "telephone": "0528248318", "lat": 30.3484018, "lng": -9.4901269, "verifie": "téléphone", "le": "2026-12-12" },
-    { "nom": "Pharmacie Nour Al Imane", "telephone": "0528242434", "lat": 30.3306266, "lng": -9.5098305, "verifie": "téléphone", "le": "2026-12-12" }
+    { "nom": "Pharmacie Nour Al Imane", "telephone": "0528242434", "lat": 30.3306266, "lng": -9.5098305, "verifie": "téléphone", "le": "2026-12-12" },
+    { "nom": "Pharmacie Quartier", "telephone": "0528821315", "lat": 30.4158856, "lng": -9.5920041, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Charaf", "telephone": "0528843889", "lat": 30.4324209, "lng": -9.5897265, "verifie": "nom (fiche sans téléphone) + à ~25 m du « Marché de Charaf » sur Google Maps (adresse du planning)", "le": "2026-12-20" },
+    { "nom": "Pharmacie Ryad Salam", "telephone": "0528220598", "lat": 30.4097654, "lng": -9.5763582, "verifie": "nom (Riad Salam, fiche sans téléphone) + à ~35 m de l'arrêt « Sidi Youssef Mosquée » (adresse du planning)", "le": "2026-12-20" },
+    { "nom": "Pharmacie Bouargane", "telephone": "0528231145", "lat": 30.423619, "lng": -9.5716395, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Université", "telephone": "0528230387", "lat": 30.4096426, "lng": -9.5483656, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Hay Mohammadi", "telephone": "0528217292", "lat": 30.4331581, "lng": -9.5511745, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie El Mira", "telephone": "0528285959", "lat": 30.3939184, "lng": -9.5159691, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Souika", "telephone": "0528280580", "lat": 30.3873433, "lng": -9.5687888, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Raja", "telephone": "0528235670", "lat": 30.3972208, "lng": -9.546005, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Anir", "telephone": "0528324383", "lat": 30.3885986, "lng": -9.5376075, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Sefrihi", "telephone": "0528290939", "lat": 30.3822753, "lng": -9.4967752, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Populaire", "telephone": "0528834927", "lat": 30.3568065, "lng": -9.5361254, "verifie": "nom (الصيدلة الشعبية, fiche sans téléphone) + même rue (Guessima / Ksima), à 20 m de Telecontact", "le": "2026-12-20" },
+    { "nom": "Pharmacie Rahal Ben Hmed", "telephone": "0528836747", "lat": 30.3585605, "lng": -9.54617, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Assais", "telephone": "0528333683", "lat": 30.3554859, "lng": -9.5353979, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Berrada", "telephone": "0528242419", "lat": 30.343453, "lng": -9.5060077, "verifie": "nom (Berada, fiche sans téléphone), à 20 m de Telecontact", "le": "2026-12-20" },
+    { "nom": "Pharmacie Lamine", "telephone": "0528308206", "lat": 30.3281743, "lng": -9.4985724, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Les Chalets", "telephone": "0528243425", "lat": 30.3415838, "lng": -9.5021009, "verifie": "nom + Av. Hassan II / Rte de Tiznit (fiche sans téléphone), à 20 m de Telecontact", "le": "2026-12-20" },
+    { "nom": "Pharmacie Essenhaji Agadir", "telephone": "0528302130", "lat": 30.317216, "lng": -9.5027291, "verifie": "téléphone", "le": "2026-12-20" },
+    { "nom": "Pharmacie Essaada", "telephone": "0528308250", "lat": 30.3428659, "lng": -9.4839549, "verifie": "nom (fiche sans téléphone), à 10 m de Telecontact (Lot. Admine)", "le": "2026-12-20" }
   ]
 }

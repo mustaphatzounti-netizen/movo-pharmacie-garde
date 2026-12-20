@@ -68,6 +68,41 @@
         { "nom": "Pharmacie Nour Al Imane", "telephone": "0528242434", "adresse": "426 Lot Essafa, Aït Melloul", "garde": "Jour" },
         { "nom": "Pharmacie Grande Douar Laarab", "telephone": "0528240763", "adresse": "N° 92 Bis, Bloc 2, Douar Laarab", "garde": "Nuit" }
       ]
+    },
+    {
+      "du": "2026-12-19",
+      "au": "2026-12-26",
+      "saisi_le": "2026-12-20",
+      "agadir": [
+        { "nom": "Pharmacie Quartier", "telephone": "0528821315", "adresse": "Boutchakat, angle Av. Mly Abdellah et Rue Sidi Bouknadel, Agadir" },
+        { "nom": "Pharmacie Charaf", "telephone": "0528843889", "adresse": "Marché Charaf, à côté de la mosquée, Quartier Charaf, Agadir" },
+        { "nom": "Pharmacie Ryad Salam", "telephone": "0528220598", "adresse": "N° 2, Centre Commercial Sidi Youssef, près du Souk Al Had, en face de la mosquée Sidi Youssef" },
+        { "nom": "Pharmacie Bouargane", "telephone": "0528231145", "adresse": "831 Khiem II, en face de la Rep, près de la Poste" },
+        { "nom": "Pharmacie Université", "telephone": "0528230387", "adresse": "Av. 11 Janvier, Quartier Dakhla, place des Taxis Rouges" },
+        { "nom": "Pharmacie Hay Mohammadi", "telephone": "0528217292", "adresse": "187, Hay Mohammadi, près Amana et Souika" },
+        { "nom": "Pharmacie El Mira", "telephone": "0528285959", "adresse": "Rue Arreda N° 932, Tilila, Agadir" },
+        { "nom": "Pharmacie Souika", "telephone": "0528280580", "adresse": "Bloc 4 N° 178, Masjid El Mouhssinine, Ben Sergao" },
+        { "nom": "Pharmacie Raja", "telephone": "0528235670", "adresse": "N° 13, Av. Abderrahmane Ben Zidane, près Hammam Salam" },
+        { "nom": "Pharmacie Anir", "telephone": "0528324383", "adresse": "162, imm. 16, Programme Anir, El Houda (près de l'institut Al Waha)" },
+        { "nom": "Pharmacie Sefrihi", "telephone": "0528290939", "adresse": "N° 9, Bloc F, Hay Zaitoune, Tikiouine, à côté école Ajial El Houda", "zone": "Tikiouine" }
+      ],
+      "inezgane": [
+        { "nom": "Pharmacie Populaire", "telephone": "0528834927", "adresse": "132, Rue Ksima", "garde": "Jour" },
+        { "nom": "Pharmacie Jorf", "telephone": "0528836313", "adresse": "71 Route Principale de Jorf, Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie Rahal Ben Hmed", "telephone": "0528836747", "adresse": "I, 103, Lot. Amlal, en face Lycée Rehal Ben Ahmed, Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie Assais", "telephone": "0528333683", "adresse": "12, 14 Rue Chtouka, place Assaïs", "garde": "Nuit" }
+      ],
+      "ait-melloul": [
+        { "nom": "Pharmacie Berrada", "telephone": "0528242419", "adresse": "Quartier Mly Omar, Bloc 8, N° 137, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Lamine", "telephone": "0528308206", "adresse": "Lot. Argana, BH, Aït Melloul, en face du grand jardin d'Argana", "garde": "Jour" },
+        { "nom": "Pharmacie Les Chalets", "telephone": "0528243425", "adresse": "Route de Tiznit", "garde": "Jour" },
+        { "nom": "Pharmacie Essenhaji Agadir", "telephone": "0528302130", "adresse": "Complexe Souss, Av. Hassan II, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Essaada", "telephone": "0528308250", "adresse": "A/8, Lotissement Admine", "garde": "Nuit" }
+      ],
+      "horaires": {
+        "inezgane": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" },
+        "ait-melloul": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" }
+      }
     }
   ]
 }
