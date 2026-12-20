@@ -1,7 +1,7 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-12-20T05:19:30.506Z",
+  "genere_le": "2026-12-20T11:44:19.633Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-20",
@@ -146,8 +146,10 @@
           "adresse": "q. Mly Omar bloc 8 n°137, Aït Melloul",
           "telephone": "+212528242419",
           "garde": "Jour",
-          "lat": 30.343633,
-          "lng": -9.506067
+          "lat": 30.343453,
+          "lng": -9.5060077,
+          "horaires": "9h00–22h00",
+          "officiel": true
         },
         {
           "id": "essaada",
@@ -157,8 +159,10 @@
           "adresse": "lot. Admine n° A/8, Aït Melloul",
           "telephone": "+212528308250",
           "garde": "Nuit",
-          "lat": 30.342917,
-          "lng": -9.484017
+          "lat": 30.3428659,
+          "lng": -9.4839549,
+          "horaires": "22h00–9h00",
+          "officiel": true
         },
         {
           "id": "essenhajiagadir",
@@ -168,8 +172,10 @@
           "adresse": "bd Hassan II - Autre ville, Aït Melloul",
           "telephone": "+212528302130",
           "garde": "Jour",
-          "lat": 30.317211,
-          "lng": -9.502627
+          "lat": 30.317216,
+          "lng": -9.5027291,
+          "horaires": "9h00–22h00",
+          "officiel": true
         },
         {
           "id": "lamine",
@@ -179,8 +185,10 @@
           "adresse": "lot Argana BH, Aït Melloul",
           "telephone": "+212528308206",
           "garde": "Jour",
-          "lat": 30.328226,
-          "lng": -9.498576
+          "lat": 30.3281743,
+          "lng": -9.4985724,
+          "horaires": "9h00–22h00",
+          "officiel": true
         },
         {
           "id": "leschalets",
@@ -190,11 +198,89 @@
           "adresse": "388 av. Hassan II rte de Tiznit, Aït Melloul",
           "telephone": "+212528243425",
           "garde": "Jour",
-          "lat": 30.341683,
-          "lng": -9.50225
+          "lat": 30.3415838,
+          "lng": -9.5021009,
+          "horaires": "9h00–22h00",
+          "officiel": true
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "pharmacies": [
+        {
+          "id": "berrada",
+          "nom": "Pharmacie Berrada",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "q. Mly Omar bloc 8 n°137, Aït Melloul",
+          "telephone": "+212528242419",
+          "garde": "Jour",
+          "lat": 30.343453,
+          "lng": -9.5060077,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "essaada",
+          "nom": "Pharmacie Essaada",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "lot. Admine n° A/8, Aït Melloul",
+          "telephone": "+212528308250",
+          "garde": "Nuit",
+          "lat": 30.3428659,
+          "lng": -9.4839549,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        },
+        {
+          "id": "essenhajiagadir",
+          "nom": "Pharmacie Essenhaji Agadir",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "bd Hassan II - Autre ville, Aït Melloul",
+          "telephone": "+212528302130",
+          "garde": "Jour",
+          "lat": 30.317216,
+          "lng": -9.5027291,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "lamine",
+          "nom": "Pharmacie Lamine",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "lot Argana BH, Aït Melloul",
+          "telephone": "+212528308206",
+          "garde": "Jour",
+          "lat": 30.3281743,
+          "lng": -9.4985724,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "leschalets",
+          "nom": "Pharmacie Les Chalets",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "388 av. Hassan II rte de Tiznit, Aït Melloul",
+          "telephone": "+212528243425",
+          "garde": "Jour",
+          "lat": 30.3415838,
+          "lng": -9.5021009,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        }
+      ],
+      "anticipe": true
     }
   ],
-  "planning": null
+  "planning": {
+    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+    "url": "https://www.facebook.com/gardagadir",
+    "du": "2026-12-19",
+    "au": "2026-12-26"
+  }
 }
