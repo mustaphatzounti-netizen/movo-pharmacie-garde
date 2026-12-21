@@ -1,80 +1,15 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-12-20T13:30:41.943Z",
+  "genere_le": "2026-12-21T05:00:46.568Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-20",
+  "aujourdhui": "2026-12-21",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone/ait-melloul/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-ait-melloul.html"
   ],
   "jours": [
-    {
-      "date": "2026-12-18",
-      "pharmacies": [
-        {
-          "id": "grandelaarab",
-          "nom": "Grande Pharmacie Laarab",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "92 douar Laarab bloc 2, Aït Melloul",
-          "telephone": "+212528240763",
-          "garde": "Nuit",
-          "lat": 30.362147,
-          "lng": -9.479289,
-          "officiel": true
-        },
-        {
-          "id": "alazhar",
-          "nom": "Pharmacie Alazhar",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "105, Bloc F, Hay Elmassira",
-          "telephone": "+212528248318",
-          "garde": "Jour",
-          "lat": 30.3484018,
-          "lng": -9.4901269,
-          "officiel": true
-        },
-        {
-          "id": "ennahda",
-          "nom": "Pharmacie Ennahda",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "Bloc C rue 4 n°13, Aït Melloul",
-          "telephone": "+212528241111",
-          "garde": "Jour",
-          "lat": 30.339614,
-          "lng": -9.512821,
-          "officiel": true
-        },
-        {
-          "id": "lmima",
-          "nom": "Pharmacie Lmima",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "59 rue El Moussaoui, Aït Melloul",
-          "telephone": "+212528241818",
-          "garde": "Jour",
-          "lat": 30.3354931,
-          "lng": -9.4954426,
-          "officiel": true
-        },
-        {
-          "id": "nouralimane",
-          "nom": "Pharmacie Nour Al Imane",
-          "zone": "Aït Melloul",
-          "quartier": "",
-          "adresse": "426 q. Essafa lot blad salama, Aït Melloul",
-          "telephone": "+212528242434",
-          "garde": "Jour",
-          "lat": 30.3306266,
-          "lng": -9.5098305,
-          "officiel": true
-        }
-      ]
-    },
     {
       "date": "2026-12-19",
       "pharmacies": [
@@ -207,6 +142,76 @@
     },
     {
       "date": "2026-12-21",
+      "pharmacies": [
+        {
+          "id": "berrada",
+          "nom": "Pharmacie Berrada",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "q. Mly Omar bloc 8 n°137, Aït Melloul",
+          "telephone": "+212528242419",
+          "garde": "Jour",
+          "lat": 30.343453,
+          "lng": -9.5060077,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "essaada",
+          "nom": "Pharmacie Essaada",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "lot. Admine n° A/8, Aït Melloul",
+          "telephone": "+212528308250",
+          "garde": "Nuit",
+          "lat": 30.3428659,
+          "lng": -9.4839549,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        },
+        {
+          "id": "essenhajiagadir",
+          "nom": "Pharmacie Essenhaji Agadir",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "bd Hassan II - Autre ville, Aït Melloul",
+          "telephone": "+212528302130",
+          "garde": "Jour",
+          "lat": 30.317216,
+          "lng": -9.5027291,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "lamine",
+          "nom": "Pharmacie Lamine",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "lot Argana BH, Aït Melloul",
+          "telephone": "+212528308206",
+          "garde": "Jour",
+          "lat": 30.3281743,
+          "lng": -9.4985724,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "leschalets",
+          "nom": "Pharmacie Les Chalets",
+          "zone": "Aït Melloul",
+          "quartier": "",
+          "adresse": "388 av. Hassan II rte de Tiznit, Aït Melloul",
+          "telephone": "+212528243425",
+          "garde": "Jour",
+          "lat": 30.3415838,
+          "lng": -9.5021009,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "pharmacies": [
         {
           "id": "berrada",
