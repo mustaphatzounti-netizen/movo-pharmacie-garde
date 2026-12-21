@@ -306,46 +306,35 @@ export function jourAnticipe(planning, villeId, jour, pharmaciesDuJour, zoneDefa
 const chiffres9 = (t) => String(t || '').replace(/\D/g, '').slice(-9);
 const telIntl = (t) => { const c = chiffres9(t); return c.length === 9 ? '+212' + c : null; };
 
-// Le planning officiel est la référence de la semaine :
-// - une pharmacie du planning déjà trouvée par les annuaires garde leurs données (GPS, téléphone) ;
-// - une pharmacie « à confirmer » (une seule source) présente au planning passe dans la liste ;
-// - une pharmacie du planning absente des annuaires est ajoutée (sans GPS) ;
-// - les « à confirmer » absentes du planning sont écartées (le planning officiel ne les cite pas).
-// Les pharmacies confirmées par 2 annuaires mais absentes du planning restent (règle des 2 sources), avec un avertissement.
+// Le planning officiel (page Facebook des pharmaciens, saisi chaque samedi) est LA référence de la semaine :
+// - la liste publiée = exactement les pharmacies du planning, avec le nom, l'adresse, le téléphone et la garde
+//   écrits dans le planning (texte stable : il ne change plus selon que les annuaires répondent ou non) ;
+// - les annuaires ne servent qu'à retrouver la position GPS (même téléphone, sinon même nom) ;
+// - les pharmacies des annuaires absentes du planning sont écartées (note seulement).
+// Avant (jusqu'au 2026-12-21), la liste reprenait le texte des annuaires quand ils répondaient et celui du
+// planning quand ils étaient bloqués : les noms changeaient d'une exécution à l'autre (Ryad / Riad Salam…).
 export function avecPlanning({ pharmacies = [], aConfirmer = [] }, semaine, zoneDefaut) {
   const notes = [];
   if (!semaine) return { pharmacies, aConfirmer, notes };
-  const pool = [...pharmacies.map((p) => ({ p, conf: true })), ...aConfirmer.map((p) => ({ p, conf: false }))];
+  const pool = [...pharmacies, ...aConfirmer];
   const pris = new Set();
   const liste = [];
   for (const e of semaine.pharmacies) {
     const tel = chiffres9(e.telephone);
-    let m = pool.find((x) => !pris.has(x) && tel && chiffres9(x.p.telephone) === tel);
-    if (!m) m = pool.find((x) => !pris.has(x) && cleSouple(x.p.nom) === cleSouple(e.nom));
-    let r;
-    if (m) {
-      pris.add(m);
-      r = { ...m.p };
-      delete r.sources;
-      if (!m.conf) notes.push(`${r.nom} : une seule source, confirmée par le planning officiel`);
-    } else {
-      r = { id: cle(e.nom), nom: e.nom, zone: zoneDefaut, quartier: '', adresse: e.adresse || '', telephone: telIntl(e.telephone), garde: '', lat: null, lng: null };
-      notes.push(`${e.nom} : ajoutée depuis le planning officiel (absente des annuaires)`);
-    }
-    if (!r.telephone) r.telephone = telIntl(e.telephone);
-    if (!r.adresse && e.adresse) r.adresse = e.adresse;
-    if (e.zone) r.zone = e.zone;
-    if (e.garde) r.garde = e.garde;
-    else if (!r.garde) r.garde = '24h/24'; // planning d'Agadir : garde continue du samedi 13h au samedi 9h
+    let m = pool.find((x) => !pris.has(x) && tel && chiffres9(x.telephone) === tel);
+    if (!m) m = pool.find((x) => !pris.has(x) && cleSouple(x.nom) === cleSouple(e.nom));
+    if (m) pris.add(m);
+    const r = {
+      id: cle(e.nom), nom: e.nom, zone: e.zone || zoneDefaut, quartier: '', adresse: e.adresse || '',
+      telephone: telIntl(e.telephone) || (m && m.telephone) || null,
+      garde: e.garde || '24h/24', // planning d'Agadir : garde continue du samedi 13h au samedi 9h
+      lat: m && m.lat != null ? m.lat : null, lng: m && m.lng != null ? m.lng : null,
+    };
     if (semaine.horaires[r.garde]) r.horaires = semaine.horaires[r.garde];
     r.officiel = true;
     liste.push(r);
   }
-  for (const x of pool) {
-    if (pris.has(x)) continue;
-    if (x.conf) { liste.push(x.p); notes.push(`${x.p.nom} : confirmée par 2 annuaires mais absente du planning officiel`); }
-    else notes.push(`${x.p.nom} : écartée (une seule source, absente du planning officiel)`);
-  }
+  for (const x of pool) if (!pris.has(x)) notes.push(`${x.nom} : écartée (absente du planning officiel)`);
   liste.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
   return { pharmacies: liste, aConfirmer: [], notes };
 }
@@ -370,6 +359,23 @@ export function appliquerPositions(liste, positions) {
     p.lng = v.lng;
   }
   return notes;
+}
+
+// Position GPS déjà publiée pour le même téléphone (fichier précédent) quand ni positions.json ni les
+// annuaires du moment ne la donnent : évite qu'une carte apparaisse puis disparaisse selon les exécutions.
+export function gpsPrecedents(liste, ancien) {
+  const connus = new Map();
+  for (const j of (ancien && ancien.jours) || []) {
+    for (const p of [...(j.pharmacies || []), ...(j.a_confirmer || [])]) {
+      const t = chiffres9(p.telephone);
+      if (t.length === 9 && typeof p.lat === 'number' && typeof p.lng === 'number') connus.set(t, p);
+    }
+  }
+  for (const p of liste || []) {
+    if (p.lat != null) continue;
+    const v = connus.get(chiffres9(p.telephone));
+    if (v) { p.lat = v.lat; p.lng = v.lng; }
+  }
 }
 
 async function telecharger(url) {
@@ -417,12 +423,14 @@ async function main() {
 
   let ancien = { jours: [] };
   try { ancien = JSON.parse(await readFile(SORTIE, 'utf8')); } catch {}
+  if (!ancien.exemple) gpsPrecedents([...pharmacies, ...aConfirmer], ancien);
   const jours = (ancien.exemple ? [] : ancien.jours || []).filter((j) => j.date < jour).slice(-2);
   for (const p of [...pharmacies, ...aConfirmer]) p.secteur = secteur(p.adresse);
   jours.push({ date: jour, pharmacies, a_confirmer: aConfirmer });
   const demain = jourAnticipe(await lirePlanningComplet(), 'agadir', jour, pharmacies, 'Agadir');
   if (demain) {
     appliquerPositions(demain.pharmacies, positions);
+    if (!ancien.exemple) gpsPrecedents(demain.pharmacies, ancien);
     for (const p of demain.pharmacies) p.secteur = secteur(p.adresse);
     jours.push({ date: demain.date, pharmacies: demain.pharmacies, a_confirmer: [], anticipe: true });
     console.log(`Liste de demain (${demain.date}) écrite d'avance depuis le planning officiel : ${demain.pharmacies.length} pharmacies.`);

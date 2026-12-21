@@ -6,7 +6,7 @@
 // jamais inventée. Si une ville échoue, son fichier n'est pas modifié (la page garde la liste
 // précédente et affiche l'avertissement « liste d'hier »). Ce script ne touche pas à garde.json.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { parseTelecontact, parseAg, fusionnerPlusieurs, aujourdhui, lirePlanning, lirePlanningComplet, avecPlanning, jourAnticipe, ajouterJours, lirePositions, appliquerPositions } from './scrape.mjs';
+import { parseTelecontact, parseAg, fusionnerPlusieurs, aujourdhui, lirePlanning, lirePlanningComplet, avecPlanning, jourAnticipe, ajouterJours, lirePositions, appliquerPositions, gpsPrecedents } from './scrape.mjs';
 
 const FUSEAU = 'Africa/Casablanca';
 
@@ -80,6 +80,8 @@ async function traiterVille(v, jour) {
   const fichier = new URL(`../public/garde-${v.id}.json`, import.meta.url);
   let ancien = { jours: [] };
   try { ancien = JSON.parse(await readFile(fichier, 'utf8')); } catch {}
+  gpsPrecedents(pharmacies, ancien);
+  if (demain) gpsPrecedents(demain.pharmacies, ancien);
   const versJson = (date, liste) => JSON.stringify((liste || []).find((j) => j.date === date)?.pharmacies);
   const sortie = construireSortie(v, jour, pharmacies, ancien, new Date(), semaine, demain);
   const lendemain = ajouterJours(jour, 1);

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur, semaineDuPlanning, avecPlanning, appliquerPositions, jourAnticipe, ajouterJours } from './scrape.mjs';
+import { parseTelecontact, parseAg, parseLematin, fusionnerPlusieurs, dateFr, aujourdhui, secteur, semaineDuPlanning, avecPlanning, appliquerPositions, jourAnticipe, ajouterJours, gpsPrecedents } from './scrape.mjs';
 
 const TC = `<html><body><p>Gardes du mercredi 19 octobre 2026</p>
 <article class="pharma-carte">
@@ -209,17 +209,32 @@ test('planning officiel : recoupe les annuaires, ajoute, confirme et écarte', (
     ],
   }, s, 'Agadir');
   const parNom = Object.fromEntries(r.pharmacies.map((p) => [p.nom, p]));
-  assert.equal(parNom['Pharmacie Alpha (TC)'].lat, 30.4, 'trouvée par téléphone : garde le GPS des annuaires');
-  assert.equal(parNom['Pharmacie Alpha (TC)'].officiel, true);
-  assert.equal(parNom['Pharmacie Beta'].officiel, true, 'une seule source + planning = publiée');
+  assert.deepEqual(Object.keys(parNom).sort(), ['Pharmacie Alpha', 'Pharmacie Beta', 'Pharmacie Gamma Nouvelle'], 'exactement le planning, avec ses noms');
+  assert.equal(parNom['Pharmacie Alpha'].lat, 30.4, 'trouvée par téléphone : prend seulement le GPS des annuaires');
+  assert.equal(parNom['Pharmacie Alpha'].telephone, '+212528111111');
+  assert.equal(parNom['Pharmacie Alpha'].garde, '24h/24');
+  assert.equal(parNom['Pharmacie Alpha'].officiel, true);
   assert.equal(parNom['Pharmacie Beta'].sources, undefined);
   assert.equal(parNom['Pharmacie Gamma Nouvelle'].zone, 'Tikiouine');
-  assert.equal(parNom['Pharmacie Gamma Nouvelle'].telephone, '+212528333333');
+  assert.equal(parNom['Pharmacie Gamma Nouvelle'].adresse, 'Bloc 1');
   assert.equal(parNom['Pharmacie Gamma Nouvelle'].lat, null, 'pas de GPS inventé');
-  assert.ok(parNom['Pharmacie Omega'] && !parNom['Pharmacie Omega'].officiel, '2 annuaires : gardée');
-  assert.ok(!parNom['Pharmacie Seule'], 'une seule source et absente du planning : écartée');
   assert.deepEqual(r.aConfirmer, []);
   assert.ok(r.notes.some((n) => /Omega.*absente du planning/.test(n)));
+  assert.ok(r.notes.some((n) => /Seule.*absente du planning/.test(n)));
+});
+
+test('planning officiel : même texte que les annuaires répondent ou non (pas de va-et-vient)', () => {
+  const s = semaineDuPlanning(PLANNING, 'agadir', '2026-12-06');
+  const avec = avecPlanning({ pharmacies: [{ nom: 'Pharmacie ALPHA du centre', telephone: '+212528111111', adresse: 'autre texte', garde: '24h/24', lat: 30.4, lng: -9.5 }] }, s, 'Agadir');
+  const sans = avecPlanning({}, s, 'Agadir');
+  const texte = (l) => l.pharmacies.map(({ lat, lng, ...p }) => p);
+  assert.deepEqual(texte(avec), texte(sans));
+});
+
+test('GPS déjà publié repris pour le même téléphone, jamais remplacé', () => {
+  const liste = [{ nom: 'A', telephone: '+212528111111', lat: null, lng: null }, { nom: 'B', telephone: '+212528222222', lat: 1, lng: 2 }, { nom: 'C', telephone: '+212528333333', lat: null, lng: null }];
+  gpsPrecedents(liste, { jours: [{ date: '2026-12-05', pharmacies: [{ telephone: '0528111111', lat: 30.1, lng: -9.1 }, { telephone: '0528222222', lat: 9, lng: 9 }] }] });
+  assert.deepEqual(liste.map((p) => [p.lat, p.lng]), [[30.1, -9.1], [1, 2], [null, null]]);
 });
 
 test('planning officiel : garde et horaires des villes', () => {
@@ -239,9 +254,9 @@ test('liste de demain écrite d\'avance : même semaine = mêmes pharmacies offi
   }, s, 'Agadir');
   const d = jourAnticipe(PLANNING, 'agadir', '2026-12-06', pharmacies, 'Agadir');
   assert.equal(d.date, '2026-12-07');
-  assert.deepEqual(d.pharmacies.map((p) => p.nom).sort(), ['Pharmacie Alpha (TC)', 'Pharmacie Beta', 'Pharmacie Gamma Nouvelle']);
+  assert.deepEqual(d.pharmacies.map((p) => p.nom).sort(), ['Pharmacie Alpha', 'Pharmacie Beta', 'Pharmacie Gamma Nouvelle']);
   assert.ok(!d.pharmacies.some((p) => p.nom === 'Pharmacie Omega'), 'hors planning (annuaires du jour seulement) : pas anticipée');
-  assert.equal(d.pharmacies.find((p) => p.nom === 'Pharmacie Alpha (TC)').lat, 30.4);
+  assert.equal(d.pharmacies.find((p) => p.nom === 'Pharmacie Alpha').lat, 30.4);
   d.pharmacies[0].nom = 'modifiée';
   assert.notEqual(pharmacies[0].nom, 'modifiée', 'copie, la liste du jour n\'est pas touchée');
 });
