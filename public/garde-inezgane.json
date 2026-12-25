@@ -1,72 +1,15 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-24T05:00:44.397Z",
+  "genere_le": "2026-12-25T05:00:40.790Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-24",
+  "aujourdhui": "2026-12-25",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone/inezgane/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-inezgane.html"
   ],
   "jours": [
-    {
-      "date": "2026-12-22",
-      "pharmacies": [
-        {
-          "id": "assais",
-          "nom": "Pharmacie Assais",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "12, 14 Rue Chtouka, place Assaïs",
-          "telephone": "+212528333683",
-          "garde": "Nuit",
-          "lat": 30.3554859,
-          "lng": -9.5353979,
-          "horaires": "22h00–9h00",
-          "officiel": true
-        },
-        {
-          "id": "jorf",
-          "nom": "Pharmacie Jorf",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "71 Route Principale de Jorf, Inezgane",
-          "telephone": "+212528836313",
-          "garde": "Jour",
-          "lat": 30.349083,
-          "lng": -9.537817,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "populaire",
-          "nom": "Pharmacie Populaire",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "132, Rue Ksima",
-          "telephone": "+212528834927",
-          "garde": "Jour",
-          "lat": 30.3568065,
-          "lng": -9.5361254,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "rahalbenhmed",
-          "nom": "Pharmacie Rahal Ben Hmed",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "I, 103, Lot. Amlal, en face Lycée Rehal Ben Ahmed, Inezgane",
-          "telephone": "+212528836747",
-          "garde": "Jour",
-          "lat": 30.3585605,
-          "lng": -9.54617,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        }
-      ]
-    },
     {
       "date": "2026-12-23",
       "pharmacies": [
@@ -183,6 +126,63 @@
     },
     {
       "date": "2026-12-25",
+      "pharmacies": [
+        {
+          "id": "assais",
+          "nom": "Pharmacie Assais",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "12, 14 Rue Chtouka, place Assaïs",
+          "telephone": "+212528333683",
+          "garde": "Nuit",
+          "lat": 30.3554859,
+          "lng": -9.5353979,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        },
+        {
+          "id": "jorf",
+          "nom": "Pharmacie Jorf",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "71 Route Principale de Jorf, Inezgane",
+          "telephone": "+212528836313",
+          "garde": "Jour",
+          "lat": 30.349083,
+          "lng": -9.537817,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "populaire",
+          "nom": "Pharmacie Populaire",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "132, Rue Ksima",
+          "telephone": "+212528834927",
+          "garde": "Jour",
+          "lat": 30.3568065,
+          "lng": -9.5361254,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "rahalbenhmed",
+          "nom": "Pharmacie Rahal Ben Hmed",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "I, 103, Lot. Amlal, en face Lycée Rehal Ben Ahmed, Inezgane",
+          "telephone": "+212528836747",
+          "garde": "Jour",
+          "lat": 30.3585605,
+          "lng": -9.54617,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "pharmacies": [
         {
           "id": "assais",
