@@ -53,6 +53,20 @@
     { "nom": "Pharmacie Lamine", "telephone": "0528308206", "lat": 30.3281743, "lng": -9.4985724, "verifie": "téléphone", "le": "2026-12-20" },
     { "nom": "Pharmacie Les Chalets", "telephone": "0528243425", "lat": 30.3415838, "lng": -9.5021009, "verifie": "nom + Av. Hassan II / Rte de Tiznit (fiche sans téléphone), à 20 m de Telecontact", "le": "2026-12-20" },
     { "nom": "Pharmacie Essenhaji Agadir", "telephone": "0528302130", "lat": 30.317216, "lng": -9.5027291, "verifie": "téléphone", "le": "2026-12-20" },
-    { "nom": "Pharmacie Essaada", "telephone": "0528308250", "lat": 30.3428659, "lng": -9.4839549, "verifie": "nom (fiche sans téléphone), à 10 m de Telecontact (Lot. Admine)", "le": "2026-12-20" }
+    { "nom": "Pharmacie Essaada", "telephone": "0528308250", "lat": 30.3428659, "lng": -9.4839549, "verifie": "nom (fiche sans téléphone), à 10 m de Telecontact (Lot. Admine)", "le": "2026-12-20" },
+    { "nom": "Pharmacie Palace", "telephone": "0525432492", "lat": 30.4262924, "lng": -9.5998773, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Al Hana", "telephone": "0528228894", "lat": 30.4284367, "lng": -9.5807165, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Mekka", "telephone": "0528236732", "lat": 30.407617, "lng": -9.5808134, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Aboussaid", "telephone": "0528222492", "lat": 30.4181323, "lng": -9.5646745, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Al Fath", "telephone": "0528239595", "lat": 30.4130664, "lng": -9.5542798, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Adoha", "telephone": "0528238595", "lat": 30.4310798, "lng": -9.5654298, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Carrefour Sela", "telephone": "0528288587", "lat": 30.3895177, "lng": -9.5107499, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Le Complexe", "telephone": "0528282307", "lat": 30.3929645, "lng": -9.560883, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Leghzaoui", "telephone": "0525634614", "lat": 30.3907448, "lng": -9.5455543, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Al Walidayne", "telephone": "0528288971", "lat": 30.3731799, "lng": -9.4884826, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Taghzout", "telephone": "0528335556", "lat": 30.3600238, "lng": -9.5339789, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Les Hôpitaux", "telephone": "0528834201", "lat": 30.3522129, "lng": -9.5376131, "verifie": "nom (fiche en arabe « صيدلية المستشفيات », sans téléphone) + tout près de l'Hôpital Provincial d'Inezgane", "le": "2026-12-26" },
+    { "nom": "Pharmacie La Grande Mosquée", "telephone": "0528330767", "lat": 30.3494996, "lng": -9.5488908, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Al Mostaqbal", "telephone": "0528249105", "lat": 30.3474716, "lng": -9.4944622, "verifie": "téléphone", "le": "2026-12-26" }
   ]
 }

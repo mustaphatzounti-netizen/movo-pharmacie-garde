@@ -103,6 +103,41 @@
         "inezgane": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" },
         "ait-melloul": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" }
       }
+    },
+    {
+      "du": "2026-12-26",
+      "au": "2027-01-02",
+      "saisi_le": "2026-12-26",
+      "agadir": [
+        { "nom": "Pharmacie Palace", "telephone": "0525432492", "adresse": "Mag. 07, résidence Petit Palace, secteur résidentiel, Cité Suisse, Agadir" },
+        { "nom": "Pharmacie Al Hana", "telephone": "0528228894", "adresse": "Bd Haj Lahbib, en face complexe Kheir-eddine et près Itissalat Al Maghreb Ihchach, Les Amicales" },
+        { "nom": "Pharmacie Mekka", "telephone": "0528236732", "adresse": "Imm. Ibn Zohr, N° 21, Quartier Sidi Youssef, en face du Lycée technique Al Idrissi" },
+        { "nom": "Pharmacie Aboussaid", "telephone": "0528222492", "adresse": "Bd Abderrahim Bouabid (ex. Al Hamra), Immeuble Zerktouni 22, à côté de Cristal Strass" },
+        { "nom": "Pharmacie Al Fath", "telephone": "0528239595", "adresse": "En face de la Grande Mosquée, Cité Dakhla" },
+        { "nom": "Pharmacie Adoha", "telephone": "0528238595", "adresse": "Derrière Club Moving et station Total, Hay Mohammadi, Agadir" },
+        { "nom": "Pharmacie Carrefour Sela", "telephone": "0528288587", "adresse": "Centre commercial Sela Park (Carrefour Adrar)" },
+        { "nom": "Pharmacie Le Complexe", "telephone": "0528282307", "adresse": "Hay Al Wifaq N° A/478, près Hammam Al Wifaq, Bensergao" },
+        { "nom": "Pharmacie Leghzaoui", "telephone": "0525634614", "adresse": "Mag. 62, Imm. 47, Attadamoune 2, Cité Salam, Agadir" },
+        { "nom": "Pharmacie Alma Vita", "telephone": "0528323377", "adresse": "N° 8, Immeuble Atlas Manazil I, Bd Al Mahdi Ben Abboud, en face d'Al Masjid Al Kabir, Hay El Houda" },
+        { "nom": "Pharmacie Al Walidayne", "telephone": "0528288971", "adresse": "Quartier El Hajeb, Bloc 10, rue 25, n° 2, Tikiouine", "zone": "Tikiouine" }
+      ],
+      "inezgane": [
+        { "nom": "Pharmacie Taghzout", "telephone": "0528335556", "adresse": "Av. 3 Mars, Cité Hassani, Taghzoute, Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie Les Hôpitaux", "telephone": "0528834201", "adresse": "Près de l'Hôpital d'Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie L'Unité", "telephone": "0607480735", "adresse": "Av. Mly Ali Cherif, Agrour Oumazzar, Tarrast, Terminus Bus N° 7", "garde": "Jour" },
+        { "nom": "Pharmacie La Grande Mosquée", "telephone": "0528330767", "adresse": "Place de la Grande Mosquée, Quartier Tarrast", "garde": "Nuit" }
+      ],
+      "ait-melloul": [
+        { "nom": "Pharmacie La Santé", "telephone": "0528242551", "adresse": "Rte de Biougra", "garde": "Jour" },
+        { "nom": "Pharmacie Al Masjid", "telephone": "0528249632", "adresse": "Lot. A11, Quartier Argana, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Masjid Admine", "telephone": "0700011313", "adresse": "Près École SAMA Admine et la mosquée Salam, Hay Admine, rue 6, Bloc A, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Taha", "telephone": "0528302121", "adresse": "N° 40, rue 03, Bloc D, Quartier Ennahda, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Al Mostaqbal", "telephone": "0528249105", "adresse": "Quartier Al Mostakbal, N° 142, en face de la Mosquée Al Mostakbal", "garde": "Nuit" }
+      ],
+      "horaires": {
+        "inezgane": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" },
+        "ait-melloul": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" }
+      }
     }
   ]
 }
