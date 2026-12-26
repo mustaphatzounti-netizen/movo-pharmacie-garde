@@ -1,7 +1,7 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2026-12-26T05:00:49.551Z",
+  "genere_le": "2026-12-26T05:30:36.182Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-26",
@@ -313,15 +313,63 @@
       "date": "2026-12-26",
       "pharmacies": [
         {
+          "id": "abousaid",
+          "nom": "Pharmacie Abousaid",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "22 bd Abderrahim Bouabid imm. Zerktouni bloc F, Agadir",
+          "telephone": "+212528222492",
+          "garde": "24h/24",
+          "lat": 30.418194,
+          "lng": -9.564547,
+          "secteur": ""
+        },
+        {
+          "id": "alfath",
+          "nom": "Pharmacie Al Fath",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "bd Ferhat Hachad, Agadir",
+          "telephone": "+212528239595",
+          "garde": "24h/24",
+          "lat": 30.413055,
+          "lng": -9.554299,
+          "secteur": ""
+        },
+        {
+          "id": "alhanaa",
+          "nom": "Pharmacie AlHanaa",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "114 X bd Hadj Lahbib les Amicales, Agadir",
+          "telephone": "+212528228894",
+          "garde": "24h/24",
+          "lat": 30.428483,
+          "lng": -9.580717,
+          "secteur": "Les Amicales"
+        },
+        {
+          "id": "anir",
+          "nom": "Pharmacie Anir",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Programme Anir El Houda, Imm.16 N°162, Près De L'institut Al Waha",
+          "telephone": "+212528324383",
+          "garde": "24h/24",
+          "lat": 30.3885986,
+          "lng": -9.5376075,
+          "secteur": "Al Houda"
+        },
+        {
           "id": "bouargane",
           "nom": "Pharmacie Bouargane",
           "zone": "Agadir",
           "quartier": "",
           "adresse": "831, Hay Khiam 2, En Face De La Rep Près De La Poste",
-          "telephone": null,
+          "telephone": "+212528231145",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.423619,
+          "lng": -9.5716395,
           "secteur": "Khiam"
         },
         {
@@ -330,66 +378,34 @@
           "zone": "Agadir",
           "quartier": "",
           "adresse": "Hay Charaf, Marché Charaf N°8 A Coté De La Mosquée",
-          "telephone": null,
+          "telephone": "+212528843889",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.4324209,
+          "lng": -9.5897265,
           "secteur": "Charaf"
         },
         {
           "id": "quartier",
-          "nom": "Pharmacie du quartier",
+          "nom": "Pharmacie du Quartier",
           "zone": "Agadir",
           "quartier": "",
           "adresse": "Angle Av. Mly Abdellah, Et Rue Sidi Bouknadel, Q.i. Num 32. A Coté De L'etat Major",
-          "telephone": null,
+          "telephone": "+212528821315",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.4158856,
+          "lng": -9.5920041,
           "secteur": "Quartier industriel"
-        },
-        {
-          "id": "luniversite",
-          "nom": "Pharmacie L'université",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "139, Bd Onze Janvier, Cité Dakhla",
-          "telephone": null,
-          "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "secteur": "Dakhla"
-        }
-      ],
-      "a_confirmer": [
-        {
-          "id": "anir",
-          "nom": "Pharmacie Anir",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "Programme Anir El Houda, Imm.16 N°162, Près De L'institut Al Waha",
-          "telephone": null,
-          "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
-          "secteur": "Al Houda"
         },
         {
           "id": "elmira",
           "nom": "Pharmacie El Mira",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "Lotiss. Tilila, Rue Arreda N°932",
-          "telephone": null,
+          "adresse": "lotiss. Tilila rue Arreda n°932, Agadir",
+          "telephone": "+212528285959",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
+          "lat": 30.3939184,
+          "lng": -9.5159691,
           "secteur": "Tilila"
         },
         {
@@ -397,29 +413,47 @@
           "nom": "Pharmacie Hay Mohammadi",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "187 Hay Mohammadi",
-          "telephone": null,
+          "adresse": "187 Hay Mohammadi, Agadir",
+          "telephone": "+212528217292",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
+          "lat": 30.4331581,
+          "lng": -9.5511745,
           "secteur": "Hay Mohammadi"
+        },
+        {
+          "id": "luniversite",
+          "nom": "Pharmacie l'Université",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "139 bd Onze Janvier cité Dakhla, Agadir",
+          "telephone": "+212528230387",
+          "garde": "24h/24",
+          "lat": 30.4096426,
+          "lng": -9.5483656,
+          "secteur": "Dakhla"
+        },
+        {
+          "id": "mekka",
+          "nom": "Pharmacie Mekka",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Sidi Youssef imm. Ibn Zohr n°21, Agadir",
+          "telephone": "+212528236732",
+          "garde": "24h/24",
+          "lat": 30.407498,
+          "lng": -9.580793,
+          "secteur": ""
         },
         {
           "id": "rajaa",
           "nom": "Pharmacie Rajaa",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "1026, Bd Abderrahman Benzidane, Cité Salam",
-          "telephone": null,
+          "adresse": "13 bd Abderrahman Benzidane quartier Salam, Agadir",
+          "telephone": "+212528235670",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
+          "lat": 30.3972208,
+          "lng": -9.546005,
           "secteur": "Hay Salam"
         },
         {
@@ -428,12 +462,143 @@
           "zone": "Agadir",
           "quartier": "",
           "adresse": "C. Com. Sidi Youssef, N°2, Près Du Souk Al Had En Face De La Mosquée Sidi Youssef",
-          "telephone": null,
+          "telephone": "+212528220598",
+          "garde": "24h/24",
+          "lat": 30.4097654,
+          "lng": -9.5763582,
+          "secteur": ""
+        },
+        {
+          "id": "souika",
+          "nom": "Pharmacie Souika",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "217 Hay Bensergao bloc 4 Ben Sergao, Agadir",
+          "telephone": "+212528280580",
+          "garde": "24h/24",
+          "lat": 30.3873433,
+          "lng": -9.5687888,
+          "secteur": "Bensergao"
+        }
+      ],
+      "a_confirmer": [
+        {
+          "id": "adoha",
+          "nom": "Pharmacie Adoha",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Mohammadi cplxe Adoha, Agadir",
+          "telephone": "+212528238595",
+          "garde": "24h/24",
+          "lat": 30.431078,
+          "lng": -9.565479,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Hay Mohammadi"
+        },
+        {
+          "id": "almavita",
+          "nom": "Pharmacie Alma Vita",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Al Houda bd Almahdi Ben Abboud, Agadir",
+          "telephone": "+212528323377",
+          "garde": "24h/24",
+          "lat": 30.400127,
+          "lng": -9.53517,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Al Houda"
+        },
+        {
+          "id": "carrefoursela",
+          "nom": "Pharmacie Carrefour Sela",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "7 quartier Adrar - Autre ville c. commercial Sela Park, Agadir",
+          "telephone": "+212528288587",
+          "garde": "24h/24",
+          "lat": 30.389347,
+          "lng": -9.510813,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Adrar"
+        },
+        {
+          "id": "sommet",
+          "nom": "Pharmacie du Sommet",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "422 hay Al Wahda - Autre ville Anza, Agadir",
+          "telephone": "+212528206161",
+          "garde": "24h/24",
+          "lat": 30.445462,
+          "lng": -9.657598,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Anza"
+        },
+        {
+          "id": "kaddinew",
+          "nom": "Pharmacie Kaddi New",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "rue Tedghine n°810 Anza Oulia Bloc A, Agadir",
+          "telephone": "+212635197856",
           "garde": "24h/24",
           "lat": null,
           "lng": null,
           "sources": [
-            "Annuaire Gratuit"
+            "Telecontact"
+          ],
+          "secteur": "Anza"
+        },
+        {
+          "id": "lecomplexe",
+          "nom": "Pharmacie le Complexe",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Al Wifaq n° A/478 Ben Sergao, Agadir",
+          "telephone": "+212528282307",
+          "garde": "24h/24",
+          "lat": 30.393033,
+          "lng": -9.561033,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Al Wifaq"
+        },
+        {
+          "id": "leghzaoui",
+          "nom": "Pharmacie Leghzaoui",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Essalam résid. Attadamoune 2 imm. 47 mag 62, Agadir",
+          "telephone": "+212528324343",
+          "garde": "24h/24",
+          "lat": 30.390649,
+          "lng": -9.545503,
+          "sources": [
+            "Telecontact"
+          ],
+          "secteur": "Hay Salam"
+        },
+        {
+          "id": "palace",
+          "nom": "Pharmacie Palace",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "1 quartier Résidetiel résid. Petit Palace mag. n°7 Cité Suisse, Agadir",
+          "telephone": "+212525432492",
+          "garde": "24h/24",
+          "lat": 30.426345,
+          "lng": -9.599881,
+          "sources": [
+            "Telecontact"
           ],
           "secteur": ""
         },
@@ -451,21 +616,6 @@
             "Annuaire Gratuit"
           ],
           "secteur": "Tikiouine"
-        },
-        {
-          "id": "souika",
-          "nom": "Pharmacie Souika",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "217, Hay Bensergao Bloc 4, Ben Sergao",
-          "telephone": null,
-          "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
-          "secteur": "Bensergao"
         }
       ]
     }
