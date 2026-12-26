@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-26T12:00:43.990Z",
+  "genere_le": "2026-12-26T12:11:23.504Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-26",
@@ -128,40 +128,122 @@
       "date": "2026-12-26",
       "pharmacies": [
         {
-          "id": "lagrandemosquee",
-          "nom": "Pharmacie de la Grande Mosquée",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "place de la grande mosquée q. Tarraste, Inezgane",
-          "telephone": "+212528330767",
-          "garde": "Nuit",
-          "lat": 30.265808,
-          "lng": -9.548936
-        },
-        {
-          "id": "hopitaux",
-          "nom": "Pharmacie des Hopitaux",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Av. Mly Ali Chrif Bounaman, Près De L'hopital D'inezgane",
-          "telephone": "+212528832011",
-          "garde": "Jour",
-          "lat": 30.3521,
-          "lng": -9.537717
-        },
-        {
           "id": "lunite",
-          "nom": "Pharmacie l'Unité",
+          "nom": "Pharmacie L'Unité",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "Bd Moulay Ali Cherif Agrour Oumazzar, Tarrast, Terminus Bus N°7",
-          "telephone": "+212527880765",
+          "adresse": "Av. Mly Ali Cherif, Agrour Oumazzar, Tarrast, Terminus Bus N° 7",
+          "telephone": "+212607480735",
           "garde": "Jour",
           "lat": 30.35248,
-          "lng": -9.55172
+          "lng": -9.55172,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "lagrandemosquee",
+          "nom": "Pharmacie La Grande Mosquée",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Place de la Grande Mosquée, Quartier Tarrast",
+          "telephone": "+212528330767",
+          "garde": "Nuit",
+          "lat": 30.3494996,
+          "lng": -9.5488908,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        },
+        {
+          "id": "leshopitaux",
+          "nom": "Pharmacie Les Hôpitaux",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Près de l'Hôpital d'Inezgane",
+          "telephone": "+212528834201",
+          "garde": "Jour",
+          "lat": 30.3522129,
+          "lng": -9.5376131,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "taghzout",
+          "nom": "Pharmacie Taghzout",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Av. 3 Mars, Cité Hassani, Taghzoute, Inezgane",
+          "telephone": "+212528335556",
+          "garde": "Jour",
+          "lat": 30.3600238,
+          "lng": -9.5339789,
+          "horaires": "9h00–22h00",
+          "officiel": true
         }
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "pharmacies": [
+        {
+          "id": "lunite",
+          "nom": "Pharmacie L'Unité",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Av. Mly Ali Cherif, Agrour Oumazzar, Tarrast, Terminus Bus N° 7",
+          "telephone": "+212607480735",
+          "garde": "Jour",
+          "lat": 30.35248,
+          "lng": -9.55172,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "lagrandemosquee",
+          "nom": "Pharmacie La Grande Mosquée",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Place de la Grande Mosquée, Quartier Tarrast",
+          "telephone": "+212528330767",
+          "garde": "Nuit",
+          "lat": 30.3494996,
+          "lng": -9.5488908,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        },
+        {
+          "id": "leshopitaux",
+          "nom": "Pharmacie Les Hôpitaux",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Près de l'Hôpital d'Inezgane",
+          "telephone": "+212528834201",
+          "garde": "Jour",
+          "lat": 30.3522129,
+          "lng": -9.5376131,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "taghzout",
+          "nom": "Pharmacie Taghzout",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Av. 3 Mars, Cité Hassani, Taghzoute, Inezgane",
+          "telephone": "+212528335556",
+          "garde": "Jour",
+          "lat": 30.3600238,
+          "lng": -9.5339789,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        }
+      ],
+      "anticipe": true
     }
   ],
-  "planning": null
+  "planning": {
+    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+    "url": "https://www.facebook.com/gardagadir",
+    "du": "2026-12-26",
+    "au": "2027-01-02"
+  }
 }
