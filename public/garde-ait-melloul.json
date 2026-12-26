@@ -1,7 +1,7 @@
 {
   "ville": "Aït Melloul",
   "exemple": false,
-  "genere_le": "2026-12-26T05:30:40.925Z",
+  "genere_le": "2026-12-26T12:00:45.785Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2026-12-26",
@@ -154,59 +154,59 @@
       "date": "2026-12-26",
       "pharmacies": [
         {
-          "id": "berrada",
-          "nom": "Pharmacie Berrada",
+          "id": "almasjid",
+          "nom": "Pharmacie AlMasjid",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "q. Mly Omar bloc 8 n°137, Aït Melloul",
-          "telephone": "+212528242419",
+          "adresse": "Av Mohamed V Près De Mosquee Khadija Oum El Mouminine (Al Adel)",
+          "telephone": "+212528249632",
           "garde": "Jour",
-          "lat": 30.343453,
-          "lng": -9.5060077
+          "lat": 30.330967,
+          "lng": -9.497417
         },
         {
-          "id": "essaada",
-          "nom": "Pharmacie Essaada",
+          "id": "almostakbal",
+          "nom": "Pharmacie AlMostakbal",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "lot. Admine n° A/8, Aït Melloul",
-          "telephone": "+212528308250",
+          "adresse": "Lotissement Almostakbal N°142 Bloc 2 N°28, En Face De La Mosquée Al Mostakbal",
+          "telephone": "+212528249105",
           "garde": "Nuit",
-          "lat": 30.3428659,
-          "lng": -9.4839549
+          "lat": 30.347483,
+          "lng": -9.4944
         },
         {
-          "id": "essenhajiagadir",
-          "nom": "Pharmacie Essenhaji Agadir",
+          "id": "lasante",
+          "nom": "Pharmacie de la Santé",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "bd Hassan II - Autre ville, Aït Melloul",
-          "telephone": "+212528302130",
+          "adresse": "Rte biougra, Aït Melloul",
+          "telephone": "+212528242551",
           "garde": "Jour",
-          "lat": 30.317216,
-          "lng": -9.5027291
+          "lat": 30.344667,
+          "lng": -9.499783
         },
         {
-          "id": "lamine",
-          "nom": "Pharmacie Lamine",
+          "id": "masjidadmine",
+          "nom": "Pharmacie Masjid Admine",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "lot Argana BH, Aït Melloul",
-          "telephone": "+212528308206",
+          "adresse": "Près École Sama Admine, Et La Mosquée Salam, Hay Admine Rue 6 Bloc A",
+          "telephone": "+212700011313",
           "garde": "Jour",
-          "lat": 30.3281743,
-          "lng": -9.4985724
+          "lat": 30.350217,
+          "lng": -9.485343
         },
         {
-          "id": "leschalets",
-          "nom": "Pharmacie Les Chalets",
+          "id": "taha",
+          "nom": "Pharmacie Taha",
           "zone": "Aït Melloul",
           "quartier": "",
-          "adresse": "388 av. Hassan II rte de Tiznit, Aït Melloul",
-          "telephone": "+212528243425",
+          "adresse": "40 hay Nahda - Autre ville, Aït Melloul",
+          "telephone": "+212528302121",
           "garde": "Jour",
-          "lat": 30.3415838,
-          "lng": -9.5021009
+          "lat": 30.345485,
+          "lng": -9.503591
         }
       ]
     }
