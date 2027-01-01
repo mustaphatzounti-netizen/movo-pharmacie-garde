@@ -1,72 +1,15 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2026-12-31T05:00:35.538Z",
+  "genere_le": "2027-01-01T05:00:34.081Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
-  "aujourdhui": "2026-12-31",
+  "aujourdhui": "2027-01-01",
   "sources": [
     "https://www.telecontact.ma/pharmacie-de-garde-zone/inezgane/autre.html",
     "https://www.annuaire-gratuit.ma/pharmacie-garde-inezgane.html"
   ],
   "jours": [
-    {
-      "date": "2026-12-29",
-      "pharmacies": [
-        {
-          "id": "lunite",
-          "nom": "Pharmacie L'Unité",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Av. Mly Ali Cherif, Agrour Oumazzar, Tarrast, Terminus Bus N° 7",
-          "telephone": "+212607480735",
-          "garde": "Jour",
-          "lat": 30.35248,
-          "lng": -9.55172,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "lagrandemosquee",
-          "nom": "Pharmacie La Grande Mosquée",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Place de la Grande Mosquée, Quartier Tarrast",
-          "telephone": "+212528330767",
-          "garde": "Nuit",
-          "lat": 30.3494996,
-          "lng": -9.5488908,
-          "horaires": "22h00–9h00",
-          "officiel": true
-        },
-        {
-          "id": "leshopitaux",
-          "nom": "Pharmacie Les Hôpitaux",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Près de l'Hôpital d'Inezgane",
-          "telephone": "+212528834201",
-          "garde": "Jour",
-          "lat": 30.3522129,
-          "lng": -9.5376131,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        },
-        {
-          "id": "taghzout",
-          "nom": "Pharmacie Taghzout",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Av. 3 Mars, Cité Hassani, Taghzoute, Inezgane",
-          "telephone": "+212528335556",
-          "garde": "Jour",
-          "lat": 30.3600238,
-          "lng": -9.5339789,
-          "horaires": "9h00–22h00",
-          "officiel": true
-        }
-      ]
-    },
     {
       "date": "2026-12-30",
       "pharmacies": [
@@ -183,6 +126,63 @@
     },
     {
       "date": "2027-01-01",
+      "pharmacies": [
+        {
+          "id": "lunite",
+          "nom": "Pharmacie L'Unité",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Av. Mly Ali Cherif, Agrour Oumazzar, Tarrast, Terminus Bus N° 7",
+          "telephone": "+212607480735",
+          "garde": "Jour",
+          "lat": 30.35248,
+          "lng": -9.55172,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "lagrandemosquee",
+          "nom": "Pharmacie La Grande Mosquée",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Place de la Grande Mosquée, Quartier Tarrast",
+          "telephone": "+212528330767",
+          "garde": "Nuit",
+          "lat": 30.3494996,
+          "lng": -9.5488908,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        },
+        {
+          "id": "leshopitaux",
+          "nom": "Pharmacie Les Hôpitaux",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Près de l'Hôpital d'Inezgane",
+          "telephone": "+212528834201",
+          "garde": "Jour",
+          "lat": 30.3522129,
+          "lng": -9.5376131,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "taghzout",
+          "nom": "Pharmacie Taghzout",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Av. 3 Mars, Cité Hassani, Taghzoute, Inezgane",
+          "telephone": "+212528335556",
+          "garde": "Jour",
+          "lat": 30.3600238,
+          "lng": -9.5339789,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
       "pharmacies": [
         {
           "id": "lunite",
