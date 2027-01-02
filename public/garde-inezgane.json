@@ -1,7 +1,7 @@
 {
   "ville": "Inezgane",
   "exemple": false,
-  "genere_le": "2027-01-02T05:00:35.857Z",
+  "genere_le": "2027-01-02T10:23:48.252Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2027-01-02",
@@ -128,40 +128,122 @@
       "date": "2027-01-02",
       "pharmacies": [
         {
-          "id": "lagrandemosquee",
-          "nom": "Pharmacie de la Grande Mosquée",
+          "id": "almoggar",
+          "nom": "Pharmacie Al Moggar",
           "zone": "Inezgane",
           "quartier": "",
-          "adresse": "place de la grande mosquée q. Tarraste, Inezgane",
-          "telephone": "+212528330767",
+          "adresse": "45, Bd Mokhtar Soussi",
+          "telephone": "+212528834848",
+          "garde": "Jour",
+          "lat": 30.3565225,
+          "lng": -9.5318922,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "chahir",
+          "nom": "Pharmacie Chahir",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Rue Bouzagar Squaa, Jorf",
+          "telephone": "+212528330101",
+          "garde": "Jour",
+          "lat": 30.3475164,
+          "lng": -9.5420067,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "rmel",
+          "nom": "Pharmacie Rmel",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Lot. Rmel 2 N° 515, Tarrast, Inezgane",
+          "telephone": "+212528337314",
+          "garde": "Jour",
+          "lat": null,
+          "lng": null,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "taj",
+          "nom": "Pharmacie Taj",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Av. Mly Ali Cherif, Messdoura (Rte principale de Tarrast)",
+          "telephone": "+212528334242",
           "garde": "Nuit",
-          "lat": 30.3494996,
-          "lng": -9.5488908
-        },
-        {
-          "id": "hopitaux",
-          "nom": "Pharmacie des Hopitaux",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Av. Mly Ali Chrif Bounaman, Près De L'hopital D'inezgane",
-          "telephone": "+212528832011",
-          "garde": "Jour",
-          "lat": 30.3521,
-          "lng": -9.537717
-        },
-        {
-          "id": "lunite",
-          "nom": "Pharmacie l'Unité",
-          "zone": "Inezgane",
-          "quartier": "",
-          "adresse": "Bd Moulay Ali Cherif Agrour Oumazzar, Tarrast, Terminus Bus N°7",
-          "telephone": "+212527880765",
-          "garde": "Jour",
-          "lat": 30.35248,
-          "lng": -9.55172
+          "lat": 30.3519296,
+          "lng": -9.5411908,
+          "horaires": "22h00–9h00",
+          "officiel": true
         }
       ]
+    },
+    {
+      "date": "2027-01-03",
+      "pharmacies": [
+        {
+          "id": "almoggar",
+          "nom": "Pharmacie Al Moggar",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "45, Bd Mokhtar Soussi",
+          "telephone": "+212528834848",
+          "garde": "Jour",
+          "lat": 30.3565225,
+          "lng": -9.5318922,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "chahir",
+          "nom": "Pharmacie Chahir",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Rue Bouzagar Squaa, Jorf",
+          "telephone": "+212528330101",
+          "garde": "Jour",
+          "lat": 30.3475164,
+          "lng": -9.5420067,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "rmel",
+          "nom": "Pharmacie Rmel",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Lot. Rmel 2 N° 515, Tarrast, Inezgane",
+          "telephone": "+212528337314",
+          "garde": "Jour",
+          "lat": null,
+          "lng": null,
+          "horaires": "9h00–22h00",
+          "officiel": true
+        },
+        {
+          "id": "taj",
+          "nom": "Pharmacie Taj",
+          "zone": "Inezgane",
+          "quartier": "",
+          "adresse": "Av. Mly Ali Cherif, Messdoura (Rte principale de Tarrast)",
+          "telephone": "+212528334242",
+          "garde": "Nuit",
+          "lat": 30.3519296,
+          "lng": -9.5411908,
+          "horaires": "22h00–9h00",
+          "officiel": true
+        }
+      ],
+      "anticipe": true
     }
   ],
-  "planning": null
+  "planning": {
+    "source": "Planning officiel du syndicat des pharmaciens d'officine de la Wilaya d'Agadir",
+    "url": "https://www.facebook.com/gardagadir",
+    "du": "2027-01-02",
+    "au": "2027-01-09"
+  }
 }
