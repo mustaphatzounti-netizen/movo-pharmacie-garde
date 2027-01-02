@@ -67,6 +67,23 @@
     { "nom": "Pharmacie Taghzout", "telephone": "0528335556", "lat": 30.3600238, "lng": -9.5339789, "verifie": "téléphone", "le": "2026-12-26" },
     { "nom": "Pharmacie Les Hôpitaux", "telephone": "0528834201", "lat": 30.3522129, "lng": -9.5376131, "verifie": "nom (fiche en arabe « صيدلية المستشفيات », sans téléphone) + tout près de l'Hôpital Provincial d'Inezgane", "le": "2026-12-26" },
     { "nom": "Pharmacie La Grande Mosquée", "telephone": "0528330767", "lat": 30.3494996, "lng": -9.5488908, "verifie": "téléphone", "le": "2026-12-26" },
-    { "nom": "Pharmacie Al Mostaqbal", "telephone": "0528249105", "lat": 30.3474716, "lng": -9.4944622, "verifie": "téléphone", "le": "2026-12-26" }
+    { "nom": "Pharmacie Al Mostaqbal", "telephone": "0528249105", "lat": 30.3474716, "lng": -9.4944622, "verifie": "téléphone", "le": "2026-12-26" },
+    { "nom": "Pharmacie Founty", "telephone": "0528844023", "lat": 30.4174945, "lng": -9.5963284, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Cadi Ayad", "telephone": "0528221694", "lat": 30.4204341, "lng": -9.5806911, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Les Parents", "telephone": "0528230942", "lat": 30.4088285, "lng": -9.5702292, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Laazib", "telephone": "0528220974", "lat": 30.4155603, "lng": -9.5717625, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Ibn Sina", "telephone": "0528223424", "lat": 30.4168701, "lng": -9.5517572, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Zineb", "telephone": "0528231044", "lat": 30.4405323, "lng": -9.56022, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Africane", "telephone": "0528288616", "lat": 30.3941427, "lng": -9.5080174, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Borj Founty", "telephone": "0528381539", "lat": 30.3989155, "lng": -9.5771913, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Al Ikhlass", "telephone": "0529124393", "lat": 30.4021355, "lng": -9.5457659, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Mejjane", "telephone": "0528320604", "lat": 30.3951422, "lng": -9.5443591, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Bella", "telephone": "0528284084", "lat": 30.3745885, "lng": -9.5110684, "verifie": "nom (fiche sans téléphone) + quartier Hay Bir Anzarane, Tikiouine", "le": "2027-01-02" },
+    { "nom": "Pharmacie Chahir", "telephone": "0528330101", "lat": 30.3475164, "lng": -9.5420067, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Taj", "telephone": "0528334242", "lat": 30.3519296, "lng": -9.5411908, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Tamazarte", "telephone": "0528246942", "lat": 30.3479998, "lng": -9.5134723, "verifie": "nom (fiche « Pharmacie Tamazart », sans téléphone) + Av. Laayoune à Aït Melloul ; une autre fiche a le bon téléphone mais son point est placé par erreur au centre d'Agadir", "le": "2027-01-02" },
+    { "nom": "Pharmacie Amarir", "telephone": "0528245139", "lat": 30.3355017, "lng": -9.5020611, "verifie": "nom (fiche sans téléphone) + quartier Agdal, Aït Melloul, à environ 400 m de la mosquée Agdal", "le": "2027-01-02" },
+    { "nom": "Pharmacie De La Poste", "telephone": "0528243473", "lat": 30.346568, "lng": -9.4987587, "verifie": "téléphone", "le": "2027-01-02" },
+    { "nom": "Pharmacie Atter", "telephone": "0528249188", "lat": 30.3361901, "lng": -9.5066614, "verifie": "téléphone", "le": "2027-01-02" }
   ]
 }

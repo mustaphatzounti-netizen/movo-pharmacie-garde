@@ -138,6 +138,41 @@
         "inezgane": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" },
         "ait-melloul": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" }
       }
+    },
+    {
+      "du": "2027-01-02",
+      "au": "2027-01-09",
+      "saisi_le": "2027-01-02",
+      "agadir": [
+        { "nom": "Pharmacie Founty", "telephone": "0528844023", "adresse": "Av. Hassan II, à côté pâtisserie Tafarnoute, Agadir" },
+        { "nom": "Pharmacie Cadi Ayad", "telephone": "0528221694", "adresse": "Avenue Cadi Ayad, Q. Industriel (près de la Maison Renault)" },
+        { "nom": "Pharmacie Les Parents", "telephone": "0528230942", "adresse": "28, Av. Mehdi Ben Berka, Riad Salam, près de la Cité Al Massira, derrière l'école hôtelière" },
+        { "nom": "Pharmacie Laazib", "telephone": "0528220974", "adresse": "Bloc 304 N° 22, face au Dispensaire Laazib" },
+        { "nom": "Pharmacie Ibn Sina", "telephone": "0528223424", "adresse": "48, Rue Zaizafoune, entre la mosquée Aboubaker Essidik et la Sté SOREPHA, vers École INBIAAT" },
+        { "nom": "Pharmacie Zineb", "telephone": "0528231044", "adresse": "Av. Errachidia, à côté de l'école Denis Diderot, Hay Mohammadi" },
+        { "nom": "Pharmacie Africane", "telephone": "0528288616", "adresse": "Hay Adrar Al Baraka, Imm. GH1 N° 5, Adrar" },
+        { "nom": "Pharmacie Borj Founty", "telephone": "0528381539", "adresse": "N° 5, Immeuble Borj Founty, Haut Founty" },
+        { "nom": "Pharmacie Al Ikhlass", "telephone": "0529124393", "adresse": "N° 24 bis, avenue Sidi Abdellah Ben Hssain, Quartier Essalam, Agadir" },
+        { "nom": "Pharmacie Mejjane", "telephone": "0528320604", "adresse": "Secteur L N° 32, Cité El Houda, Agadir, derrière le Lycée Ajdir" },
+        { "nom": "Pharmacie Bella", "telephone": "0528284084", "adresse": "Bloc 13, rue 2, N° 20, Bir Anzarane, Tikiouine", "zone": "Tikiouine" }
+      ],
+      "inezgane": [
+        { "nom": "Pharmacie Al Moggar", "telephone": "0528834848", "adresse": "45, Bd Mokhtar Soussi", "garde": "Jour" },
+        { "nom": "Pharmacie Chahir", "telephone": "0528330101", "adresse": "Rue Bouzagar Squaa, Jorf", "garde": "Jour" },
+        { "nom": "Pharmacie Rmel", "telephone": "0528337314", "adresse": "Lot. Rmel 2 N° 515, Tarrast, Inezgane", "garde": "Jour" },
+        { "nom": "Pharmacie Taj", "telephone": "0528334242", "adresse": "Av. Mly Ali Cherif, Messdoura (Rte principale de Tarrast)", "garde": "Nuit" }
+      ],
+      "ait-melloul": [
+        { "nom": "Pharmacie Tamazarte", "telephone": "0528246942", "adresse": "72 A, Av. Laayoune, Hay Tamazarte, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie Amarir", "telephone": "0528245139", "adresse": "Agdal 743, Aït Melloul", "garde": "Jour" },
+        { "nom": "Pharmacie De La Poste", "telephone": "0528243473", "adresse": "Rte Admine, près de la Poste", "garde": "Jour" },
+        { "nom": "Pharmacie Atter", "telephone": "0528249188", "adresse": "N° 244, Lot El Fath (en face de la mosquée), Cité Al Massira", "garde": "Jour" },
+        { "nom": "Pharmacie Nahda", "telephone": "0528241111", "adresse": "N° 13 Bloc C Rue 04, Aït Melloul", "garde": "Nuit" }
+      ],
+      "horaires": {
+        "inezgane": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" },
+        "ait-melloul": { "Jour": "9h00–22h00", "Nuit": "22h00–9h00" }
+      }
     }
   ]
 }
