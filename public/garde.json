@@ -1,7 +1,7 @@
 {
   "ville": "Agadir",
   "exemple": false,
-  "genere_le": "2027-01-02T05:30:30.928Z",
+  "genere_le": "2027-01-02T06:00:33.077Z",
   "fuseau": "Africa/Casablanca",
   "heure_bascule": "00:00",
   "aujourdhui": "2027-01-02",
@@ -318,11 +318,23 @@
           "zone": "Agadir",
           "quartier": "",
           "adresse": "22, Bd Abderrahim Bouabid, Imm. Zerktouni Bloc F, A Coté De Cristal Strass",
-          "telephone": null,
+          "telephone": "+212528222492",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.4181323,
+          "lng": -9.5646745,
           "secteur": ""
+        },
+        {
+          "id": "adoha",
+          "nom": "Pharmacie Adoha",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Mohammadi cplxe Adoha, Agadir",
+          "telephone": "+212528238595",
+          "garde": "24h/24",
+          "lat": 30.4310798,
+          "lng": -9.5654298,
+          "secteur": "Hay Mohammadi"
         },
         {
           "id": "alfath",
@@ -330,23 +342,59 @@
           "zone": "Agadir",
           "quartier": "",
           "adresse": "Bd Ferhat Hachad, En Face De La Grande Mosquée",
-          "telephone": null,
+          "telephone": "+212528239595",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.4130664,
+          "lng": -9.5542798,
           "secteur": ""
         },
         {
           "id": "alhanaa",
-          "nom": "Pharmacie Al Hanaa",
+          "nom": "Pharmacie AlHanaa",
           "zone": "Agadir",
           "quartier": "",
           "adresse": "Bd Haj Lahbib, Les Amicales ( En Face Complexe Kheir Eddine Et Près Itissalat Almaghreb Ihchech)",
-          "telephone": null,
+          "telephone": "+212528228894",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.4284367,
+          "lng": -9.5807165,
           "secteur": "Les Amicales"
+        },
+        {
+          "id": "almavita",
+          "nom": "Pharmacie Alma Vita",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Al Houda Bd Almahdi Ben Abboud, En Face Grande Mosquée",
+          "telephone": "+212528323377",
+          "garde": "24h/24",
+          "lat": 30.400127,
+          "lng": -9.53517,
+          "secteur": "Al Houda"
+        },
+        {
+          "id": "lecomplexe",
+          "nom": "Pharmacie le Complexe",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "Hay Al Wifaq, N° A/478 Ben Sergao, Près De Hamam Al Wifaq",
+          "telephone": "+212528282307",
+          "garde": "24h/24",
+          "lat": 30.3929645,
+          "lng": -9.560883,
+          "secteur": "Al Wifaq"
+        },
+        {
+          "id": "leghzaoui",
+          "nom": "Pharmacie Leghzaoui",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "hay Essalam résid. Attadamoune 2 imm. 47 mag 62, Agadir",
+          "telephone": "+212528324343",
+          "garde": "24h/24",
+          "lat": 30.390649,
+          "lng": -9.545503,
+          "secteur": "Hay Salam"
         },
         {
           "id": "mekka",
@@ -359,38 +407,35 @@
           "lat": null,
           "lng": null,
           "secteur": ""
+        },
+        {
+          "id": "palace",
+          "nom": "Pharmacie Palace",
+          "zone": "Agadir",
+          "quartier": "",
+          "adresse": "1 quartier Résidetiel résid. Petit Palace mag. n°7 Cité Suisse, Agadir",
+          "telephone": "+212525432492",
+          "garde": "24h/24",
+          "lat": 30.4262924,
+          "lng": -9.5998773,
+          "secteur": ""
         }
       ],
       "a_confirmer": [
         {
-          "id": "adoha",
-          "nom": "Pharmacie Adoha",
+          "id": "assoul",
+          "nom": "Pharmacie Assoul",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "Hay Mohammadi, Cplxe Adoha",
-          "telephone": null,
+          "adresse": "128 lot El Hassania bloc A Anza, Agadir",
+          "telephone": "+212528214671",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.458221,
+          "lng": -9.659932,
           "sources": [
-            "Annuaire Gratuit"
+            "Telecontact"
           ],
-          "secteur": "Hay Mohammadi"
-        },
-        {
-          "id": "almavita",
-          "nom": "Pharmacie Alma Vita",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "Hay Al Houda Bd Almahdi Ben Abboud, En Face Grande Mosquée",
-          "telephone": null,
-          "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
-          "secteur": "Al Houda"
+          "secteur": ""
         },
         {
           "id": "carrefour",
@@ -408,49 +453,19 @@
           "secteur": "Adrar"
         },
         {
-          "id": "lecomplexe",
-          "nom": "Pharmacie le Complexe",
+          "id": "carrefoursela",
+          "nom": "Pharmacie Carrefour Sela",
           "zone": "Agadir",
           "quartier": "",
-          "adresse": "Hay Al Wifaq, N° A/478 Ben Sergao, Près De Hamam Al Wifaq",
-          "telephone": null,
+          "adresse": "7 quartier Adrar - Autre ville c. commercial Sela Park, Agadir",
+          "telephone": "+212528288587",
           "garde": "24h/24",
-          "lat": null,
-          "lng": null,
+          "lat": 30.3895177,
+          "lng": -9.5107499,
           "sources": [
-            "Annuaire Gratuit"
+            "Telecontact"
           ],
-          "secteur": "Al Wifaq"
-        },
-        {
-          "id": "leghzaoui",
-          "nom": "Pharmacie Leghzaoui",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "Hay Essalam, Résid. Attadamoune 2, Imm. 47, Mag 62",
-          "telephone": null,
-          "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
-          "secteur": "Hay Salam"
-        },
-        {
-          "id": "palace",
-          "nom": "Pharmacie Palace",
-          "zone": "Agadir",
-          "quartier": "",
-          "adresse": "Mag 7 Residence Petite Palace, Secteur Résidentiel Cité Suisse",
-          "telephone": null,
-          "garde": "24h/24",
-          "lat": null,
-          "lng": null,
-          "sources": [
-            "Annuaire Gratuit"
-          ],
-          "secteur": ""
+          "secteur": "Adrar"
         }
       ]
     }
